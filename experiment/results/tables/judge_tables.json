@@ -1,0 +1,894 @@
+{
+ "checks": [
+  [
+   "Kappa Qwen 27B 0.91",
+   "0.9123 (all items 0.9217)",
+   "yes",
+   "mcb_kappa.csv (rated only)"
+  ],
+  [
+   "Kappa MoE 0.92",
+   "0.9217",
+   "yes",
+   "mcb_kappa.csv (rated only)"
+  ],
+  [
+   "Kappa Llama 0.66",
+   "0.6612",
+   "yes",
+   "mcb_kappa.csv (rated only)"
+  ],
+  [
+   "Kappa OBL 0.25",
+   "0.2469",
+   "yes",
+   "mcb_kappa.csv (rated only)"
+  ],
+  [
+   "Kappa OBL 0.71 without the system-prompt copies",
+   "0.7126 (n = 100)",
+   "yes",
+   "recomputed (not stored before): rated responses minus the copies"
+  ],
+  [
+   "Qwen models: judge and range check disagree on fewer than 3% of responses",
+   "Qwen3.6-27B 2.7%, Qwen3.6-35B-A3B 2.5% (rated responses)",
+   "yes",
+   "mcb_kappa.csv (rated only)"
+  ],
+  [
+   "Range check accepts 66 Llama answers the judge does not rate Correct; judge accepts none the range check rejects",
+   "range only 66, judge only 0",
+   "yes",
+   "mcb_kappa.csv (rated only)"
+  ],
+  [
+   "OBL: 58 of 158 labelled MedCalcBench responses copy the system prompt",
+   "58 of 158",
+   "yes",
+   "recomputed: response contains the system prompt's opening words"
+  ],
+  [
+   "OBL: 3 of 29 on MedCaseReasoning",
+   "3 of 29",
+   "yes",
+   "recomputed, same rule"
+  ],
+  [
+   "Strict judge rated 16 of the copies Correct (none in range)",
+   "16 Correct, 0 within range",
+   "yes",
+   "recomputed"
+  ],
+  [
+   "Strict Correct 20 -> 4 without the copies",
+   "20 -> 4",
+   "yes",
+   "recomputed"
+  ],
+  [
+   "Lenient Correct 93 -> 76 without those 16 and one few-shot echo",
+   "93 -> 76 (echo items rated Correct: ['medcalcbench:8eb30075fb3bfda9'])",
+   "yes",
+   "recomputed; echo items from results.json"
+  ],
+  [
+   "PubMedSum documents 923 common / 985 Qwen",
+   "923 common; Qwen 985",
+   "yes",
+   "judge records / stats.json common_n"
+  ],
+  [
+   "No summary: Qwen3.6-27B pubmedsum 42",
+   "42",
+   "yes",
+   "src_judge_strict.csv"
+  ],
+  [
+   "No summary: Qwen3.6-27B multiclinsum 73",
+   "73",
+   "yes",
+   "src_judge_strict.csv"
+  ],
+  [
+   "No summary: Qwen3.6-35B-A3B pubmedsum 3",
+   "3",
+   "yes",
+   "src_judge_strict.csv"
+  ],
+  [
+   "No summary: Qwen3.6-35B-A3B multiclinsum 3",
+   "3",
+   "yes",
+   "src_judge_strict.csv"
+  ],
+  [
+   "OBL PubMedSum 13.5% cut off at the 512-token budget",
+   "125 of 923 = 13.5%",
+   "yes",
+   "pubmedsum_cutoff.csv"
+  ],
+  [
+   "Mean BERTScore cut-off -0.055 vs complete 0.031 (scale: raw rescaled F1, not x100)",
+   "-0.0550 vs 0.0307; raw scale",
+   "yes",
+   "pubmedsum_cutoff_bertscore.csv"
+  ],
+  [
+   "57 of 923 restate the instruction (27 verbatim)",
+   "57 restate, 27 verbatim",
+   "yes",
+   "pubmedsum_cutoff.csv"
+  ],
+  [
+   "Qwen pair PubMedSum BERTScore p = 0.07 (common IDs)",
+   "p raw 0.0720, Holm 0.0720",
+   "yes",
+   "src_bertscore_pairs.csv"
+  ],
+  [
+   "MedXpertQA MoE vs dense: 2.0 points, Holm p = 0.039",
+   "dense 0.4037 vs MoE 0.3841 = 2.0 points (dense higher); p Holm 0.0388",
+   "yes",
+   "stats.json primary.medxpertqa"
+  ],
+  [
+   "MedCaseReasoning judge Correct (strict) MoE vs dense, Holm p < 0.001",
+   "dense 0.4007 vs MoE 0.4732; p Holm 7.35e-06",
+   "yes",
+   "stats.json primary.medcasereasoning"
+  ],
+  [
+   "OBL MedCalcBench Correct 1.8% (strict) -> 8.5% (lenient)",
+   "1.8% -> 8.5% (of 1100)",
+   "yes",
+   "recomputed from verdicts"
+  ],
+  [
+   "OBL MedCaseReasoning Correct 0.1% -> 15.1%",
+   "0.1% -> 15.1% (of 897; 15.07% of the 896 test IDs)",
+   "yes",
+   "recomputed from verdicts"
+  ],
+  [
+   "Llama 6.8% (MedCalcBench) and 16.9% (MedCaseReasoning), unchanged by the lenient pass",
+   "6.8%/6.8%; 16.9%/16.9%",
+   "yes",
+   "recomputed from verdicts"
+  ],
+  [
+   "Lenient OBL vs Llama medcalcbench: unadjusted p = 0.16",
+   "p raw 0.1563, Holm 0.3127 (n 1100)",
+   "yes",
+   "section 2 (matches stored stats.json lenient correct_mcnemar)"
+  ],
+  [
+   "Lenient OBL vs Llama medcasereasoning: unadjusted p = 0.17",
+   "p raw 0.1745, Holm 0.1745 (n 896)",
+   "yes",
+   "section 2 (matches stored stats.json lenient correct_mcnemar)"
+  ]
+ ],
+ "src:pubmedsum:faithfulness_excellent": {
+  "dataset": "pubmedsum",
+  "per_arm": {
+   "instruct_chat": {
+    "k": 532,
+    "n": 923,
+    "rate": 0.5763813651137595,
+    "wilson_low": 0.5442514419993606,
+    "wilson_high": 0.6078781359970825
+   },
+   "openbiollm_chat": {
+    "k": 477,
+    "n": 923,
+    "rate": 0.5167930660888408,
+    "wilson_low": 0.4845519650785313,
+    "wilson_high": 0.5488949634171406
+   },
+   "qwen27b": {
+    "k": 699,
+    "n": 923,
+    "rate": 0.7573131094257854,
+    "wilson_low": 0.7286262117430297,
+    "wilson_high": 0.7838670474648463
+   },
+   "qwen35b_moe": {
+    "k": 710,
+    "n": 923,
+    "rate": 0.7692307692307693,
+    "wilson_low": 0.740967395195754,
+    "wilson_high": 0.7952623939122763
+   }
+  },
+  "tests": [
+   {
+    "x": "instruct_chat",
+    "y": "openbiollm_chat",
+    "n": 923,
+    "rate_x": 0.5763813651137595,
+    "rate_y": 0.5167930660888408,
+    "both": 297,
+    "x_only": 235,
+    "y_only": 180,
+    "neither": 211,
+    "p": 0.007954796489430779,
+    "p_holm": 0.015909592978861558
+   },
+   {
+    "x": "instruct_chat",
+    "y": "qwen27b",
+    "n": 923,
+    "rate_x": 0.5763813651137595,
+    "rate_y": 0.7573131094257854,
+    "both": 431,
+    "x_only": 101,
+    "y_only": 268,
+    "neither": 123,
+    "p": 1.403739836418324e-18,
+    "p_holm": 4.2112195092549725e-18
+   },
+   {
+    "x": "instruct_chat",
+    "y": "qwen35b_moe",
+    "n": 923,
+    "rate_x": 0.5763813651137595,
+    "rate_y": 0.7692307692307693,
+    "both": 419,
+    "x_only": 113,
+    "y_only": 291,
+    "neither": 100,
+    "p": 3.3728412967179e-19,
+    "p_holm": 1.34913651868716e-18
+   },
+   {
+    "x": "openbiollm_chat",
+    "y": "qwen27b",
+    "n": 923,
+    "rate_x": 0.5167930660888408,
+    "rate_y": 0.7573131094257854,
+    "both": 372,
+    "x_only": 105,
+    "y_only": 327,
+    "neither": 119,
+    "p": 1.317825810714714e-27,
+    "p_holm": 6.58912905357357e-27
+   },
+   {
+    "x": "openbiollm_chat",
+    "y": "qwen35b_moe",
+    "n": 923,
+    "rate_x": 0.5167930660888408,
+    "rate_y": 0.7692307692307693,
+    "both": 380,
+    "x_only": 97,
+    "y_only": 330,
+    "neither": 116,
+    "p": 8.713406591549722e-31,
+    "p_holm": 5.2280439549298334e-30
+   },
+   {
+    "x": "qwen27b",
+    "y": "qwen35b_moe",
+    "n": 923,
+    "rate_x": 0.7573131094257854,
+    "rate_y": 0.7692307692307693,
+    "both": 557,
+    "x_only": 142,
+    "y_only": 153,
+    "neither": 71,
+    "p": 0.5604905845766431,
+    "p_holm": 0.5604905845766431
+   }
+  ],
+  "excluded_unrated": []
+ },
+ "src:pubmedsum:coverage_excellent": {
+  "dataset": "pubmedsum",
+  "per_arm": {
+   "instruct_chat": {
+    "k": 243,
+    "n": 923,
+    "rate": 0.26327193932827736,
+    "wilson_low": 0.2358829830964833,
+    "wilson_high": 0.29262321843227074
+   },
+   "openbiollm_chat": {
+    "k": 149,
+    "n": 923,
+    "rate": 0.16143011917659805,
+    "wilson_low": 0.13910500396829759,
+    "wilson_high": 0.18656176023186546
+   },
+   "qwen27b": {
+    "k": 647,
+    "n": 923,
+    "rate": 0.7009750812567714,
+    "wilson_low": 0.670655571887353,
+    "wilson_high": 0.7296286368834302
+   },
+   "qwen35b_moe": {
+    "k": 620,
+    "n": 923,
+    "rate": 0.6717226435536294,
+    "wilson_low": 0.6407709532185827,
+    "wilson_high": 0.7012508639790945
+   }
+  },
+  "tests": [
+   {
+    "x": "instruct_chat",
+    "y": "openbiollm_chat",
+    "n": 923,
+    "rate_x": 0.26327193932827736,
+    "rate_y": 0.16143011917659805,
+    "both": 76,
+    "x_only": 167,
+    "y_only": 73,
+    "neither": 607,
+    "p": 1.198460405377722e-09
+   },
+   {
+    "x": "instruct_chat",
+    "y": "qwen27b",
+    "n": 923,
+    "rate_x": 0.26327193932827736,
+    "rate_y": 0.7009750812567714,
+    "both": 208,
+    "x_only": 35,
+    "y_only": 439,
+    "neither": 241,
+    "p": 5.34356853975103e-90
+   },
+   {
+    "x": "instruct_chat",
+    "y": "qwen35b_moe",
+    "n": 923,
+    "rate_x": 0.26327193932827736,
+    "rate_y": 0.6717226435536294,
+    "both": 215,
+    "x_only": 28,
+    "y_only": 405,
+    "neither": 275,
+    "p": 8.631474698881789e-87
+   },
+   {
+    "x": "openbiollm_chat",
+    "y": "qwen27b",
+    "n": 923,
+    "rate_x": 0.16143011917659805,
+    "rate_y": 0.7009750812567714,
+    "both": 131,
+    "x_only": 18,
+    "y_only": 516,
+    "neither": 258,
+    "p": 5.369785770348213e-128
+   },
+   {
+    "x": "openbiollm_chat",
+    "y": "qwen35b_moe",
+    "n": 923,
+    "rate_x": 0.16143011917659805,
+    "rate_y": 0.6717226435536294,
+    "both": 129,
+    "x_only": 20,
+    "y_only": 491,
+    "neither": 283,
+    "p": 1.292423714902055e-118
+   },
+   {
+    "x": "qwen27b",
+    "y": "qwen35b_moe",
+    "n": 923,
+    "rate_x": 0.7009750812567714,
+    "rate_y": 0.6717226435536294,
+    "both": 520,
+    "x_only": 127,
+    "y_only": 100,
+    "neither": 176,
+    "p": 0.08417904579043026
+   }
+  ],
+  "excluded_unrated": []
+ },
+ "src:multiclinsum:faithfulness_excellent": {
+  "dataset": "multiclinsum",
+  "per_arm": {
+   "instruct_chat": {
+    "k": 664,
+    "n": 999,
+    "rate": 0.6646646646646647,
+    "wilson_low": 0.6348075886386547,
+    "wilson_high": 0.6932602201921573
+   },
+   "openbiollm_chat": {
+    "k": 547,
+    "n": 999,
+    "rate": 0.5475475475475475,
+    "wilson_low": 0.5165592980162854,
+    "wilson_high": 0.5781715282418518
+   },
+   "qwen27b": {
+    "k": 682,
+    "n": 999,
+    "rate": 0.6826826826826827,
+    "wilson_low": 0.6531680514220752,
+    "wilson_high": 0.7107977547276099
+   },
+   "qwen35b_moe": {
+    "k": 772,
+    "n": 999,
+    "rate": 0.7727727727727728,
+    "wilson_low": 0.7457717500098554,
+    "wilson_high": 0.7976840427341948
+   }
+  },
+  "tests": [
+   {
+    "x": "instruct_chat",
+    "y": "openbiollm_chat",
+    "n": 999,
+    "rate_x": 0.6646646646646647,
+    "rate_y": 0.5475475475475475,
+    "both": 387,
+    "x_only": 277,
+    "y_only": 160,
+    "neither": 175,
+    "p": 2.3860483925276026e-08,
+    "p_holm": 9.54419357011041e-08
+   },
+   {
+    "x": "instruct_chat",
+    "y": "qwen27b",
+    "n": 999,
+    "rate_x": 0.6646646646646647,
+    "rate_y": 0.6826826826826827,
+    "both": 464,
+    "x_only": 200,
+    "y_only": 218,
+    "neither": 117,
+    "p": 0.40572202699492876,
+    "p_holm": 0.40572202699492876
+   },
+   {
+    "x": "instruct_chat",
+    "y": "qwen35b_moe",
+    "n": 999,
+    "rate_x": 0.6646646646646647,
+    "rate_y": 0.7727727727727728,
+    "both": 519,
+    "x_only": 145,
+    "y_only": 253,
+    "neither": 82,
+    "p": 6.835123117683797e-08,
+    "p_holm": 2.0505369353051392e-07
+   },
+   {
+    "x": "openbiollm_chat",
+    "y": "qwen27b",
+    "n": 999,
+    "rate_x": 0.5475475475475475,
+    "rate_y": 0.6826826826826827,
+    "both": 378,
+    "x_only": 169,
+    "y_only": 304,
+    "neither": 148,
+    "p": 5.551640489802324e-10,
+    "p_holm": 2.775820244901162e-09
+   },
+   {
+    "x": "openbiollm_chat",
+    "y": "qwen35b_moe",
+    "n": 999,
+    "rate_x": 0.5475475475475475,
+    "rate_y": 0.7727727727727728,
+    "both": 431,
+    "x_only": 116,
+    "y_only": 341,
+    "neither": 111,
+    "p": 9.466892004798342e-27,
+    "p_holm": 5.680135202879005e-26
+   },
+   {
+    "x": "qwen27b",
+    "y": "qwen35b_moe",
+    "n": 999,
+    "rate_x": 0.6826826826826827,
+    "rate_y": 0.7727727727727728,
+    "both": 553,
+    "x_only": 129,
+    "y_only": 219,
+    "neither": 98,
+    "p": 1.6156659349930821e-06,
+    "p_holm": 3.2313318699861642e-06
+   }
+  ],
+  "excluded_unrated": [
+   "multiclinsum:331"
+  ]
+ },
+ "src:multiclinsum:coverage_excellent": {
+  "dataset": "multiclinsum",
+  "per_arm": {
+   "instruct_chat": {
+    "k": 403,
+    "n": 999,
+    "rate": 0.4034034034034034,
+    "wilson_low": 0.37340834853185173,
+    "wilson_high": 0.4341384991753012
+   },
+   "openbiollm_chat": {
+    "k": 309,
+    "n": 999,
+    "rate": 0.30930930930930933,
+    "wilson_low": 0.2814235761224425,
+    "wilson_high": 0.33865595225281797
+   },
+   "qwen27b": {
+    "k": 637,
+    "n": 999,
+    "rate": 0.6376376376376376,
+    "wilson_low": 0.6073554956610594,
+    "wilson_high": 0.6668653171914429
+   },
+   "qwen35b_moe": {
+    "k": 654,
+    "n": 999,
+    "rate": 0.6546546546546547,
+    "wilson_low": 0.624627995842961,
+    "wilson_high": 0.6834964811440325
+   }
+  },
+  "tests": [
+   {
+    "x": "instruct_chat",
+    "y": "openbiollm_chat",
+    "n": 999,
+    "rate_x": 0.4034034034034034,
+    "rate_y": 0.30930930930930933,
+    "both": 221,
+    "x_only": 182,
+    "y_only": 88,
+    "neither": 508,
+    "p": 1.0875055935276321e-08
+   },
+   {
+    "x": "instruct_chat",
+    "y": "qwen27b",
+    "n": 999,
+    "rate_x": 0.4034034034034034,
+    "rate_y": 0.6376376376376376,
+    "both": 341,
+    "x_only": 62,
+    "y_only": 296,
+    "neither": 300,
+    "p": 1.0921916317960528e-37
+   },
+   {
+    "x": "instruct_chat",
+    "y": "qwen35b_moe",
+    "n": 999,
+    "rate_x": 0.4034034034034034,
+    "rate_y": 0.6546546546546547,
+    "both": 371,
+    "x_only": 32,
+    "y_only": 283,
+    "neither": 313,
+    "p": 2.2190967514262086e-51
+   },
+   {
+    "x": "openbiollm_chat",
+    "y": "qwen27b",
+    "n": 999,
+    "rate_x": 0.30930930930930933,
+    "rate_y": 0.6376376376376376,
+    "both": 261,
+    "x_only": 48,
+    "y_only": 376,
+    "neither": 314,
+    "p": 3.481531486464651e-64
+   },
+   {
+    "x": "openbiollm_chat",
+    "y": "qwen35b_moe",
+    "n": 999,
+    "rate_x": 0.30930930930930933,
+    "rate_y": 0.6546546546546547,
+    "both": 274,
+    "x_only": 35,
+    "y_only": 380,
+    "neither": 310,
+    "p": 2.4664457274500096e-74
+   },
+   {
+    "x": "qwen27b",
+    "y": "qwen35b_moe",
+    "n": 999,
+    "rate_x": 0.6376376376376376,
+    "rate_y": 0.6546546546546547,
+    "both": 531,
+    "x_only": 106,
+    "y_only": 123,
+    "neither": 239,
+    "p": 0.29035049599010826
+   }
+  ],
+  "excluded_unrated": [
+   "multiclinsum:331"
+  ]
+ },
+ "lenient:medcalcbench:correct": {
+  "dataset": "medcalcbench",
+  "per_arm": {
+   "instruct_chat": {
+    "k": 75,
+    "n": 1100,
+    "rate": 0.06818181818181818,
+    "wilson_low": 0.054739396084752374,
+    "wilson_high": 0.08462976566520852
+   },
+   "openbiollm_chat": {
+    "k": 93,
+    "n": 1100,
+    "rate": 0.08454545454545455,
+    "wilson_low": 0.06951583102015729,
+    "wilson_high": 0.1024667098634893
+   },
+   "qwen27b": {
+    "k": 868,
+    "n": 1100,
+    "rate": 0.7890909090909091,
+    "wilson_low": 0.7639977188141259,
+    "wilson_high": 0.8121719792143213
+   },
+   "qwen35b_moe": {
+    "k": 886,
+    "n": 1100,
+    "rate": 0.8054545454545454,
+    "wilson_low": 0.7810152640954452,
+    "wilson_high": 0.8277678130666878
+   }
+  },
+  "tests": [
+   {
+    "x": "instruct_chat",
+    "y": "openbiollm_chat",
+    "n": 1100,
+    "rate_x": 0.06818181818181818,
+    "rate_y": 0.08454545454545455,
+    "both": 12,
+    "x_only": 63,
+    "y_only": 81,
+    "neither": 944,
+    "p": 0.15633984208003965,
+    "p_holm": 0.3126796841600793
+   },
+   {
+    "x": "instruct_chat",
+    "y": "qwen27b",
+    "n": 1100,
+    "rate_x": 0.06818181818181818,
+    "rate_y": 0.7890909090909091,
+    "both": 64,
+    "x_only": 11,
+    "y_only": 804,
+    "neither": 221,
+    "p": 2.289255881461124e-221,
+    "p_holm": 1.1446279407305619e-220
+   },
+   {
+    "x": "instruct_chat",
+    "y": "qwen35b_moe",
+    "n": 1100,
+    "rate_x": 0.06818181818181818,
+    "rate_y": 0.8054545454545454,
+    "both": 63,
+    "x_only": 12,
+    "y_only": 823,
+    "neither": 202,
+    "p": 1.9622819095961965e-225,
+    "p_holm": 1.177369145757718e-224
+   },
+   {
+    "x": "openbiollm_chat",
+    "y": "qwen27b",
+    "n": 1100,
+    "rate_x": 0.08454545454545455,
+    "rate_y": 0.7890909090909091,
+    "both": 84,
+    "x_only": 9,
+    "y_only": 784,
+    "neither": 223,
+    "p": 1.2681011510407223e-218,
+    "p_holm": 3.804303453122167e-218
+   },
+   {
+    "x": "openbiollm_chat",
+    "y": "qwen35b_moe",
+    "n": 1100,
+    "rate_x": 0.08454545454545455,
+    "rate_y": 0.8054545454545454,
+    "both": 81,
+    "x_only": 12,
+    "y_only": 805,
+    "neither": 202,
+    "p": 3.954648534045915e-220,
+    "p_holm": 1.581859413618366e-219
+   },
+   {
+    "x": "qwen27b",
+    "y": "qwen35b_moe",
+    "n": 1100,
+    "rate_x": 0.7890909090909091,
+    "rate_y": 0.8054545454545454,
+    "both": 800,
+    "x_only": 68,
+    "y_only": 86,
+    "neither": 146,
+    "p": 0.1705165486081881,
+    "p_holm": 0.3126796841600793
+   }
+  ],
+  "excluded_unrated": []
+ },
+ "lenient:medcasereasoning:correct": {
+  "dataset": "medcasereasoning",
+  "per_arm": {
+   "instruct_chat": {
+    "k": 152,
+    "n": 896,
+    "rate": 0.16964285714285715,
+    "wilson_low": 0.14649011055458971,
+    "wilson_high": 0.19561621918058625
+   },
+   "openbiollm_chat": {
+    "k": 135,
+    "n": 896,
+    "rate": 0.15066964285714285,
+    "wilson_low": 0.12874032165127527,
+    "wilson_high": 0.17558157431869117
+   },
+   "qwen27b": {
+    "k": 359,
+    "n": 896,
+    "rate": 0.40066964285714285,
+    "wilson_low": 0.36907308299712865,
+    "wilson_high": 0.4331142931732453
+   },
+   "qwen35b_moe": {
+    "k": 424,
+    "n": 896,
+    "rate": 0.4732142857142857,
+    "wilson_low": 0.44070640256190474,
+    "wilson_high": 0.5059508674166231
+   }
+  },
+  "tests": [
+   {
+    "x": "instruct_chat",
+    "y": "openbiollm_chat",
+    "n": 896,
+    "rate_x": 0.16964285714285715,
+    "rate_y": 0.15066964285714285,
+    "both": 74,
+    "x_only": 78,
+    "y_only": 61,
+    "neither": 683,
+    "p": 0.17453244937059034,
+    "p_holm": 0.17453244937059034
+   },
+   {
+    "x": "instruct_chat",
+    "y": "qwen27b",
+    "n": 896,
+    "rate_x": 0.16964285714285715,
+    "rate_y": 0.40066964285714285,
+    "both": 94,
+    "x_only": 58,
+    "y_only": 265,
+    "neither": 479,
+    "p": 9.320211180051135e-33,
+    "p_holm": 2.7960633540153404e-32
+   },
+   {
+    "x": "instruct_chat",
+    "y": "qwen35b_moe",
+    "n": 896,
+    "rate_x": 0.16964285714285715,
+    "rate_y": 0.4732142857142857,
+    "both": 124,
+    "x_only": 28,
+    "y_only": 300,
+    "neither": 444,
+    "p": 1.1236814448848963e-58,
+    "p_holm": 5.618407224424481e-58
+   },
+   {
+    "x": "openbiollm_chat",
+    "y": "qwen27b",
+    "n": 896,
+    "rate_x": 0.15066964285714285,
+    "rate_y": 0.40066964285714285,
+    "both": 86,
+    "x_only": 49,
+    "y_only": 273,
+    "neither": 488,
+    "p": 7.637176918352129e-39,
+    "p_holm": 3.0548707673408515e-38
+   },
+   {
+    "x": "openbiollm_chat",
+    "y": "qwen35b_moe",
+    "n": 896,
+    "rate_x": 0.15066964285714285,
+    "rate_y": 0.4732142857142857,
+    "both": 111,
+    "x_only": 24,
+    "y_only": 313,
+    "neither": 448,
+    "p": 2.4801703458962438e-65,
+    "p_holm": 1.4881022075377462e-64
+   },
+   {
+    "x": "qwen27b",
+    "y": "qwen35b_moe",
+    "n": 896,
+    "rate_x": 0.40066964285714285,
+    "rate_y": 0.4732142857142857,
+    "both": 288,
+    "x_only": 71,
+    "y_only": 136,
+    "neither": 401,
+    "p": 7.3541129376775995e-06,
+    "p_holm": 1.4708225875355199e-05
+   }
+  ],
+  "excluded_unrated": [
+   "medcasereasoning:7f6279a6f2bc2010"
+  ]
+ },
+ "moe_vs_dense": [
+  [
+   "medcasereasoning",
+   "reasoning_validity Excellent vs rest",
+   896,
+   0.37388392857142855,
+   0.3203125,
+   0.05357142857142855,
+   129,
+   81,
+   0.0011307965119772495,
+   "<0.0001 (dense \u2212 MoE mean -0.257)"
+  ],
+  [
+   "medcalcbench",
+   "reasoning_validity Excellent vs rest",
+   1100,
+   0.7172727272727273,
+   0.6881818181818182,
+   0.029090909090909056,
+   129,
+   97,
+   0.038963142990740315,
+   "0.0700 (dense \u2212 MoE mean -0.055)"
+  ],
+  [
+   "medcalcbench",
+   "diagnosis_correctness Correct vs rest",
+   1100,
+   0.8054545454545454,
+   0.7890909090909091,
+   0.016363636363636358,
+   86,
+   68,
+   0.1705165486081881,
+   "(same test stored in stats.json)"
+  ]
+ ],
+ "skipped_labels": {
+  "medcalcbench|{'diagnosis_correctness': 'Incorrect', 'reasoning_validity': 'Poor'}": 1080,
+  "medcasereasoning|{'diagnosis_correctness': 'Incorrect', 'reasoning_validity': 'Poor'}": 990,
+  "multiclinsum|{'coverage': 'Poor', 'faithfulness': 'Poor'}": 76,
+  "pubmedsum|{'coverage': 'Poor', 'faithfulness': 'Poor'}": 45
+ }
+}

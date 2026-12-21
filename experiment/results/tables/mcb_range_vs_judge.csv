@@ -1,0 +1,9 @@
+model,scope,n,in range & judge Correct,in range & not Correct,out of range & judge Correct,out of range & not Correct
+Llama-3-8B-Instruct,all items,1100,75,66,0,959
+Llama-3-8B-Instruct,rated only,998,75,66,0,857
+OpenBioLLM-8B (chat),all items,1100,4,3,16,1077
+OpenBioLLM-8B (chat),rated only,158,4,3,16,135
+Qwen3.6-27B,all items,1100,850,11,18,221
+Qwen3.6-27B,rated only,1069,850,11,18,190
+Qwen3.6-35B-A3B,all items,1100,867,8,19,206
+Qwen3.6-35B-A3B,rated only,1095,867,8,19,201

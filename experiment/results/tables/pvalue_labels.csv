@@ -1,0 +1,3 @@
+dataset,pair,n,p raw,p Holm
+multiclinsum,Llama-3-8B-Instruct vs Qwen3.6-27B,999,0.4057,0.4057
+pubmedsum,Qwen3.6-27B vs Qwen3.6-35B-A3B,923,0.5605,0.5605

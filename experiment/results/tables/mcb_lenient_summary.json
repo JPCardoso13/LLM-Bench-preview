@@ -1,0 +1,25 @@
+{
+ "lenient_correct": 93,
+ "number_within_limits": 76,
+ "no_number_within_limits": 17,
+ "sent_whole": 73,
+ "sent_whole_ok": 72,
+ "last_number_in_range": 74,
+ "fewshot_echo_items_rated_correct": [
+  "medcalcbench:8eb30075fb3bfda9"
+ ],
+ "by_type": {
+  "decimal": [
+   41,
+   55
+  ],
+  "integer": [
+   32,
+   34
+  ],
+  "date": [
+   3,
+   4
+  ]
+ }
+}

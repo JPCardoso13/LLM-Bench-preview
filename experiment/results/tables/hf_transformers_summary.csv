@@ -1,0 +1,4 @@
+dataset,prompts,hf_corrupted,hf_glyph,hf_role_glued,hf_role_line,hf_special_inside,hf_eot_128009,hf_end_128001,hf_length,vllm_corrupted,vllm_glyph,vllm_role_glued,vllm_role_line,vllm_special_inside,vllm_eot_128009,vllm_end_128001,vllm_length,both_corrupted,token_identical,identical_first_50_tokens
+medqa,200,8,5,4,0,0,0,200,0,8,5,4,0,0,0,200,0,8,156,172
+medxpertqa,100,6,6,4,0,0,0,96,4,7,7,4,0,0,0,98,2,4,45,64
+ALL,300,14,11,8,0,0,0,296,4,15,12,8,0,0,0,298,2,12,201,236

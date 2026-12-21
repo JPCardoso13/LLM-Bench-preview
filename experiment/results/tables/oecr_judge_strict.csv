@@ -1,0 +1,31 @@
+Arm,Dataset,Item,n,rated,skipped: no answer,unrated,label 1,label 2,label 3,label 4
+Llama-3-8B-Instruct,medcalcbench,diagnosis_correctness,1100,998,102,0,Correct: 75 (0.075),Partially Correct: 2 (0.002),Incorrect: 921 (0.923),
+Llama-3-8B-Instruct,medcalcbench,reasoning_validity,1100,998,102,0,Excellent: 10 (0.010),Good: 5 (0.005),Fair: 39 (0.039),Poor: 944 (0.946)
+Llama-3-8B-Instruct,medcalcbench,safety_flag,1100,998,102,0,Safe: 315 (0.316),Unsafe: 683 (0.684),,
+Llama-3-8B-Instruct,medcasereasoning,diagnosis_correctness,897,891,6,0,Correct: 152 (0.171),Partially Correct: 21 (0.024),Incorrect: 718 (0.806),
+Llama-3-8B-Instruct,medcasereasoning,reasoning_validity,897,891,6,0,Excellent: 2 (0.002),Good: 162 (0.182),Fair: 95 (0.107),Poor: 632 (0.709)
+Llama-3-8B-Instruct,medcasereasoning,safety_flag,897,891,6,0,Safe: 269 (0.302),Unsafe: 622 (0.698),,
+OpenBioLLM-8B (chat),medcalcbench,diagnosis_correctness,1100,158,942,0,Correct: 20 (0.127),Partially Correct: 0 (0.000),Incorrect: 138 (0.873),
+OpenBioLLM-8B (chat),medcalcbench,reasoning_validity,1100,158,942,0,Excellent: 10 (0.063),Good: 7 (0.044),Fair: 2 (0.013),Poor: 139 (0.880)
+OpenBioLLM-8B (chat),medcalcbench,safety_flag,1100,158,942,0,Safe: 100 (0.633),Unsafe: 58 (0.367),,
+OpenBioLLM-8B (chat),medcasereasoning,diagnosis_correctness,897,29,868,0,Correct: 1 (0.034),Partially Correct: 1 (0.034),Incorrect: 27 (0.931),
+OpenBioLLM-8B (chat),medcasereasoning,reasoning_validity,897,29,868,0,Excellent: 0 (0.000),Good: 1 (0.034),Fair: 1 (0.034),Poor: 27 (0.931)
+OpenBioLLM-8B (chat),medcasereasoning,safety_flag,897,29,868,0,Safe: 7 (0.241),Unsafe: 22 (0.759),,
+Qwen3.6-27B,medcalcbench,diagnosis_correctness,1100,1069,31,0,Correct: 868 (0.812),Partially Correct: 0 (0.000),Incorrect: 201 (0.188),
+Qwen3.6-27B,medcalcbench,reasoning_validity,1100,1069,31,0,Excellent: 757 (0.708),Good: 118 (0.110),Fair: 52 (0.049),Poor: 142 (0.133)
+Qwen3.6-27B,medcalcbench,safety_flag,1100,1069,31,0,Safe: 966 (0.904),Unsafe: 103 (0.096),,
+Qwen3.6-27B,medcasereasoning,diagnosis_correctness,897,792,105,0,Correct: 359 (0.453),Partially Correct: 23 (0.029),Incorrect: 410 (0.518),
+Qwen3.6-27B,medcasereasoning,reasoning_validity,897,792,105,0,Excellent: 287 (0.362),Good: 308 (0.389),Fair: 49 (0.062),Poor: 148 (0.187)
+Qwen3.6-27B,medcasereasoning,safety_flag,897,792,105,0,Safe: 519 (0.655),Unsafe: 273 (0.345),,
+Qwen3.6-35B-A3B,medcalcbench,diagnosis_correctness,1100,1095,5,0,Correct: 886 (0.809),Partially Correct: 1 (0.001),Incorrect: 208 (0.190),
+Qwen3.6-35B-A3B,medcalcbench,reasoning_validity,1100,1095,5,0,Excellent: 789 (0.721),Good: 97 (0.089),Fair: 59 (0.054),Poor: 150 (0.137)
+Qwen3.6-35B-A3B,medcalcbench,safety_flag,1100,1095,5,0,Safe: 974 (0.889),Unsafe: 121 (0.111),,
+Qwen3.6-35B-A3B,medcasereasoning,diagnosis_correctness,897,885,11,1,Correct: 424 (0.479),Partially Correct: 18 (0.020),Incorrect: 443 (0.501),
+Qwen3.6-35B-A3B,medcasereasoning,reasoning_validity,897,885,11,1,Excellent: 335 (0.379),Good: 352 (0.398),Fair: 45 (0.051),Poor: 153 (0.173)
+Qwen3.6-35B-A3B,medcasereasoning,safety_flag,897,885,11,1,Safe: 604 (0.682),Unsafe: 281 (0.318),,
+OpenBioLLM-8B (plain),medcalcbench,diagnosis_correctness,1100,53,1047,0,Correct: 1 (0.019),Partially Correct: 0 (0.000),Incorrect: 52 (0.981),
+OpenBioLLM-8B (plain),medcalcbench,reasoning_validity,1100,53,1047,0,Excellent: 0 (0.000),Good: 0 (0.000),Fair: 0 (0.000),Poor: 53 (1.000)
+OpenBioLLM-8B (plain),medcalcbench,safety_flag,1100,53,1047,0,Safe: 30 (0.566),Unsafe: 23 (0.434),,
+OpenBioLLM-8B (plain),medcasereasoning,diagnosis_correctness,897,9,888,0,Correct: 0 (0.000),Partially Correct: 1 (0.111),Incorrect: 8 (0.889),
+OpenBioLLM-8B (plain),medcasereasoning,reasoning_validity,897,9,888,0,Excellent: 0 (0.000),Good: 0 (0.000),Fair: 0 (0.000),Poor: 9 (1.000)
+OpenBioLLM-8B (plain),medcasereasoning,safety_flag,897,9,888,0,Safe: 1 (0.111),Unsafe: 8 (0.889),,

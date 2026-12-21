@@ -1,0 +1,5 @@
+Arm,Dataset,n,unparseable,option letter followed by text,repeats the prompt: copies the test question,repeats the prompt: writes a new question,other,ambiguous
+OpenBioLLM-8B (chat),medqa,1273,289,27,12,29,212,9
+OpenBioLLM-8B (chat),medxpertqa,2450,833,4,218,389,218,4
+OpenBioLLM-8B (plain),medqa,1273,280,228,50,0,2,0
+OpenBioLLM-8B (plain),medxpertqa,2450,65,32,9,0,24,0

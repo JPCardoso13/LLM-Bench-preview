@@ -1,0 +1,13 @@
+Arm,Dataset,n,extractable,letter + text,copies the test question,writes a new question,other,ambiguous,accuracy among extractable,Wilson low,Wilson high,chance
+OpenBioLLM-8B (chat),medqa,1273,984 extractable letter,27,12,29,212,9,0.35365853658536583,0.32440768863403857,0.38404755240856703,0.25
+OpenBioLLM-8B (chat),medxpertqa,2450,1617 extractable letter,4,218,389,218,4,0.12244897959183673,0.10736024104055036,0.13932734005798242,0.1
+OpenBioLLM-8B (chat),medcasereasoning,897,29 with a 'Final answer' label (3 of them copies of the system prompt),,,,,,,,,
+OpenBioLLM-8B (chat),medcalcbench,1100,158 with a 'Final answer' label (58 of them copies of the system prompt),,,,,,,,,
+OpenBioLLM-8B (chat),multiclinsum,1000,1000 with a scorable summary (no label required),,,,,,,,,
+OpenBioLLM-8B (chat),pubmedsum,923,923 with a scorable summary (no label required),,,,,,,,,
+OpenBioLLM-8B (plain),medqa,1273,993 extractable letter,228,50,0,2,0,0.5448136958710977,0.5137266288439054,0.5755553720324335,0.25
+OpenBioLLM-8B (plain),medxpertqa,2450,2385 extractable letter,32,9,0,24,0,0.1329140461215933,0.11987802311219711,0.14713067956478135,0.1
+OpenBioLLM-8B (plain),medcasereasoning,897,9 with a 'Final answer' label (0 of them copies of the system prompt),,,,,,,,,
+OpenBioLLM-8B (plain),medcalcbench,1100,53 with a 'Final answer' label (0 of them copies of the system prompt),,,,,,,,,
+OpenBioLLM-8B (plain),multiclinsum,1000,1000 with a scorable summary (no label required),,,,,,,,,
+OpenBioLLM-8B (plain),pubmedsum,923,923 with a scorable summary (no label required),,,,,,,,,

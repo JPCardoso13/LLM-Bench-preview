@@ -1,0 +1,29 @@
+claim,value found,match,source
+Kappa Qwen 27B 0.91,0.9123 (all items 0.9217),yes,mcb_kappa.csv (rated only)
+Kappa MoE 0.92,0.9217,yes,mcb_kappa.csv (rated only)
+Kappa Llama 0.66,0.6612,yes,mcb_kappa.csv (rated only)
+Kappa OBL 0.25,0.2469,yes,mcb_kappa.csv (rated only)
+Kappa OBL 0.71 without the system-prompt copies,0.7126 (n = 100),yes,recomputed (not stored before): rated responses minus the copies
+Qwen models: judge and range check disagree on fewer than 3% of responses,"Qwen3.6-27B 2.7%, Qwen3.6-35B-A3B 2.5% (rated responses)",yes,mcb_kappa.csv (rated only)
+Range check accepts 66 Llama answers the judge does not rate Correct; judge accepts none the range check rejects,"range only 66, judge only 0",yes,mcb_kappa.csv (rated only)
+OBL: 58 of 158 labelled MedCalcBench responses copy the system prompt,58 of 158,yes,recomputed: response contains the system prompt's opening words
+OBL: 3 of 29 on MedCaseReasoning,3 of 29,yes,"recomputed, same rule"
+Strict judge rated 16 of the copies Correct (none in range),"16 Correct, 0 within range",yes,recomputed
+Strict Correct 20 -> 4 without the copies,20 -> 4,yes,recomputed
+Lenient Correct 93 -> 76 without those 16 and one few-shot echo,93 -> 76 (echo items rated Correct: ['medcalcbench:8eb30075fb3bfda9']),yes,recomputed; echo items from results.json
+PubMedSum documents 923 common / 985 Qwen,923 common; Qwen 985,yes,judge records / stats.json common_n
+No summary: Qwen3.6-27B pubmedsum 42,42,yes,src_judge_strict.csv
+No summary: Qwen3.6-27B multiclinsum 73,73,yes,src_judge_strict.csv
+No summary: Qwen3.6-35B-A3B pubmedsum 3,3,yes,src_judge_strict.csv
+No summary: Qwen3.6-35B-A3B multiclinsum 3,3,yes,src_judge_strict.csv
+OBL PubMedSum 13.5% cut off at the 512-token budget,125 of 923 = 13.5%,yes,pubmedsum_cutoff.csv
+"Mean BERTScore cut-off -0.055 vs complete 0.031 (scale: raw rescaled F1, not x100)",-0.0550 vs 0.0307; raw scale,yes,pubmedsum_cutoff_bertscore.csv
+57 of 923 restate the instruction (27 verbatim),"57 restate, 27 verbatim",yes,pubmedsum_cutoff.csv
+Qwen pair PubMedSum BERTScore p = 0.07 (common IDs),"p raw 0.0720, Holm 0.0720",yes,src_bertscore_pairs.csv
+"MedXpertQA MoE vs dense: 2.0 points, Holm p = 0.039",dense 0.4037 vs MoE 0.3841 = 2.0 points (dense higher); p Holm 0.0388,yes,stats.json primary.medxpertqa
+"MedCaseReasoning judge Correct (strict) MoE vs dense, Holm p < 0.001",dense 0.4007 vs MoE 0.4732; p Holm 7.35e-06,yes,stats.json primary.medcasereasoning
+OBL MedCalcBench Correct 1.8% (strict) -> 8.5% (lenient),1.8% -> 8.5% (of 1100),yes,recomputed from verdicts
+OBL MedCaseReasoning Correct 0.1% -> 15.1%,0.1% -> 15.1% (of 897; 15.07% of the 896 test IDs),yes,recomputed from verdicts
+"Llama 6.8% (MedCalcBench) and 16.9% (MedCaseReasoning), unchanged by the lenient pass",6.8%/6.8%; 16.9%/16.9%,yes,recomputed from verdicts
+Lenient OBL vs Llama medcalcbench: unadjusted p = 0.16,"p raw 0.1563, Holm 0.3127 (n 1100)",yes,section 2 (matches stored stats.json lenient correct_mcnemar)
+Lenient OBL vs Llama medcasereasoning: unadjusted p = 0.17,"p raw 0.1745, Holm 0.1745 (n 896)",yes,section 2 (matches stored stats.json lenient correct_mcnemar)

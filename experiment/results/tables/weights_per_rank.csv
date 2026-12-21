@@ -1,0 +1,6 @@
+model,per-rank weights per log (GiB),ranks,"loaded, both ranks (GiB)",checkpoint on disk,loaded − disk (GiB),vision encoder in checkpoint (GiB),MTP head in checkpoint (GiB),loaded − (disk − MTP) (GiB)
+Llama-3-8B-Instruct,"176443/vllm_llama3_8b_instruct_distributed.log: 7.48, 7.48",same in every load,14.96,16.06 GB = 14.96 GiB,+0.00,-,-,-
+OpenBioLLM-8B (chat),"176447/vllm_llama3_openbiollm_8b_distributed.log: 7.48, 7.48",same in every load,14.96,16.06 GB = 14.96 GiB,+0.00,-,-,-
+OpenBioLLM-8B (plain),"176473/vllm_llama3_openbiollm_8b_plain_bos_distributed.log: 7.48, 7.48",same in every load,14.96,16.06 GB = 14.96 GiB,+0.00,-,-,-
+Qwen3.6-27B,"175452/vllm_qwen3_6_27b_awq_quanttrio_distributed.log: 9.91, 9.91; 175452_oecr_src/vllm_qwen3_6_27b_awq_quanttrio_distributed.log: 9.91, 9.91",same in every load,19.82,21.85 GB = 20.35 GiB,-0.53,0.86,0.79,+0.26
+Qwen3.6-35B-A3B,"175575/vllm_qwen3_6_35b_a3b_awq_quanttrio_distributed.log: 11.19, 11.19; 175592/vllm_qwen3_6_35b_a3b_awq_quanttrio_distributed.log: 11.19, 11.19; 175620/vllm_qwen3_6_35b_a3b_awq_quanttrio_distributed.log: 11.19, 11.19",same in every load,22.38,25.45 GB = 23.70 GiB,-1.32,0.83,1.57,+0.25

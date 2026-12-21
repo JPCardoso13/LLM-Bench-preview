@@ -1,0 +1,4 @@
+dataset,measure,n,MoE share,dense share,MoE − dense,MoE only,dense only,p (exact McNemar),stored reference
+medcasereasoning,reasoning_validity Excellent vs rest,896,0.37388392857142855,0.3203125,0.05357142857142855,129,81,0.0011307965119772495,<0.0001 (dense − MoE mean -0.257)
+medcalcbench,reasoning_validity Excellent vs rest,1100,0.7172727272727273,0.6881818181818182,0.029090909090909056,129,97,0.038963142990740315,0.0700 (dense − MoE mean -0.055)
+medcalcbench,diagnosis_correctness Correct vs rest,1100,0.8054545454545454,0.7890909090909091,0.016363636363636358,86,68,0.1705165486081881,(same test stored in stats.json)

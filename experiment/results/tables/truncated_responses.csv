@@ -1,0 +1,13 @@
+Model,Dataset,Run,n,budget,truncated,inside reasoning,after </think>
+Qwen3.6-27B,medqa,175452,1273,3072,29,29,0
+Qwen3.6-27B,medxpertqa,175452,2450,3072,182,181,1
+Qwen3.6-27B,medcasereasoning,175452_oecr_src,897,8192,107,105,2
+Qwen3.6-27B,medcalcbench,175452_oecr_src,1100,8192,31,31,0
+Qwen3.6-27B,multiclinsum,175452_oecr_src,1000,3072,155,73,82
+Qwen3.6-27B,pubmedsum,175452_oecr_src,985,3072,93,41,52
+Qwen3.6-35B-A3B,medqa,175575,1273,3072,23,23,0
+Qwen3.6-35B-A3B,medxpertqa,175575,2450,3072,118,117,1
+Qwen3.6-35B-A3B,medcasereasoning,175592,897,8192,11,11,0
+Qwen3.6-35B-A3B,medcalcbench,175592,1100,8192,6,5,1
+Qwen3.6-35B-A3B,multiclinsum,175620,1000,3072,8,3,5
+Qwen3.6-35B-A3B,pubmedsum,175620,985,3072,10,3,7

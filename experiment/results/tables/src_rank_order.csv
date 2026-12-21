@@ -1,0 +1,9 @@
+Dataset,IDs,measure,1st,2nd,3rd,4th,same order as BERTScore
+multiclinsum,each arm's full set,BERTScore,Llama-3-8B-Instruct (0.2200),OpenBioLLM-8B (chat) (0.2010),Qwen3.6-35B-A3B (0.1876),Qwen3.6-27B (0.1642),
+multiclinsum,each arm's full set,token-F1,Llama-3-8B-Instruct (0.4030),OpenBioLLM-8B (chat) (0.3863),Qwen3.6-35B-A3B (0.3649),Qwen3.6-27B (0.3314),True
+multiclinsum,IDs common to all four,BERTScore,Llama-3-8B-Instruct (0.2200),OpenBioLLM-8B (chat) (0.2010),Qwen3.6-35B-A3B (0.1876),Qwen3.6-27B (0.1642),
+multiclinsum,IDs common to all four,token-F1,Llama-3-8B-Instruct (0.4030),OpenBioLLM-8B (chat) (0.3863),Qwen3.6-35B-A3B (0.3649),Qwen3.6-27B (0.3314),True
+pubmedsum,each arm's full set,BERTScore,Llama-3-8B-Instruct (0.0863),Qwen3.6-35B-A3B (0.0545),Qwen3.6-27B (0.0521),OpenBioLLM-8B (chat) (0.0191),
+pubmedsum,each arm's full set,token-F1,Llama-3-8B-Instruct (0.4283),Qwen3.6-35B-A3B (0.3814),Qwen3.6-27B (0.3712),OpenBioLLM-8B (chat) (0.3605),True
+pubmedsum,IDs common to all four,BERTScore,Llama-3-8B-Instruct (0.0863),Qwen3.6-35B-A3B (0.0556),Qwen3.6-27B (0.0529),OpenBioLLM-8B (chat) (0.0191),
+pubmedsum,IDs common to all four,token-F1,Llama-3-8B-Instruct (0.4283),Qwen3.6-35B-A3B (0.3805),Qwen3.6-27B (0.3706),OpenBioLLM-8B (chat) (0.3605),True

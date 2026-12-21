@@ -1,0 +1,12 @@
+Model,Task,collectives per token,hidden size,1-token all-reduce median ms,comm ms per token,median ITL ms,share,remainder ms
+Llama-3-8B-Instruct,oecr,66,4096,0.108,7.13,35.15,20.3%,28.02
+Llama-3-8B-Instruct,src,66,4096,0.108,7.13,34.96,20.4%,27.83
+OpenBioLLM-8B (chat),cdkr,66,4096,0.108,7.13,35.75,19.9%,28.62
+OpenBioLLM-8B (chat),oecr,66,4096,0.108,7.13,35.1,20.3%,27.97
+OpenBioLLM-8B (chat),src,66,4096,0.108,7.13,35.05,20.3%,27.92
+Qwen3.6-27B,cdkr,130,5120,0.1233,16.03,49.75,32.2%,33.72
+Qwen3.6-27B,oecr,130,5120,0.1233,16.03,50.11,32.0%,34.07
+Qwen3.6-27B,src,130,5120,0.1233,16.03,49.99,32.1%,33.96
+Qwen3.6-35B-A3B,cdkr,82,2048,0.095,7.79,18.71,41.6%,10.92
+Qwen3.6-35B-A3B,oecr,82,2048,0.095,7.79,18.74,41.6%,10.95
+Qwen3.6-35B-A3B,src,82,2048,0.095,7.79,19.55,39.9%,11.76

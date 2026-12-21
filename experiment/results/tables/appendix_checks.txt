@@ -1,0 +1,32 @@
+instruct_chat medqa accuracy 750/1273 vs report 750/1273: OK
+instruct_chat medxpertqa accuracy 288/2450 vs report 288/2450: OK
+instruct_chat medcasereasoning: n 897, answered 891 (per-sample 891), zero-rule means vs report: OK
+instruct_chat medcalcbench: n 1100, answered 998 (per-sample 998), zero-rule means and within-range 141 vs report: OK
+instruct_chat multiclinsum: n 1000, answered 1000 (per-sample 1000), zero-rule means vs report: OK
+instruct_chat pubmedsum: n 923, answered 923 (per-sample 923), zero-rule means vs report: OK
+openbiollm_chat medqa accuracy 348/1273 vs report 348/1273: OK
+openbiollm_chat medxpertqa accuracy 198/2450 vs report 198/2450: OK
+openbiollm_chat medcasereasoning: n 897, answered 29 (per-sample 29), zero-rule means vs report: OK
+openbiollm_chat medcalcbench: n 1100, answered 158 (per-sample 158), zero-rule means and within-range 7 vs report: OK
+openbiollm_chat multiclinsum: n 1000, answered 1000 (per-sample 1000), zero-rule means vs report: OK
+openbiollm_chat pubmedsum: n 923, answered 923 (per-sample 923), zero-rule means vs report: OK
+qwen27b medqa accuracy 1167/1273 vs report 1167/1273: OK
+qwen27b medxpertqa accuracy 989/2450 vs report 989/2450: OK
+qwen27b medcalcbench: n 1100, answered 1069 (per-sample 1069), zero-rule means and within-range 861 vs report: OK
+qwen27b medcasereasoning: n 897, answered 792 (per-sample 792), zero-rule means vs report: OK
+qwen27b pubmedsum: n 985, answered 943 (per-sample 943), zero-rule means vs report: OK
+qwen27b multiclinsum: n 1000, answered 927 (per-sample 927), zero-rule means vs report: OK
+qwen35b_moe medqa accuracy 1167/1273 vs report 1167/1273: OK
+qwen35b_moe medxpertqa accuracy 941/2450 vs report 941/2450: OK
+qwen35b_moe medcalcbench: n 1100, answered 1095 (per-sample 1095), zero-rule means and within-range 875 vs report: OK
+qwen35b_moe medcasereasoning: n 897, answered 886 (per-sample 886), zero-rule means vs report: OK
+qwen35b_moe pubmedsum: n 985, answered 982 (per-sample 982), zero-rule means vs report: OK
+qwen35b_moe multiclinsum: n 1000, answered 997 (per-sample 997), zero-rule means vs report: OK
+openbiollm_plain medqa accuracy 541/1273 vs report 541/1273: OK
+openbiollm_plain medxpertqa accuracy 317/2450 vs report 317/2450: OK
+openbiollm_plain medcasereasoning: n 897, answered 9 (per-sample 9), zero-rule means vs report: OK
+openbiollm_plain medcalcbench: n 1100, answered 53 (per-sample 53), zero-rule means and within-range 1 vs report: OK
+openbiollm_plain multiclinsum: n 1000, answered 1000 (per-sample 1000), zero-rule means vs report: OK
+openbiollm_plain pubmedsum: n 923, answered 923 (per-sample 923), zero-rule means vs report: OK
+judge config hash 6d84ca71c654830d; strict and lenient records complete for all five arms
+SRC BERTScore pairs: raw differences and p-values equal the stored unadjusted stats.json values: True (12 pairs)

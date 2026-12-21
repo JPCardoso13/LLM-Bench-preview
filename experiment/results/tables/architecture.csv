@@ -1,0 +1,5 @@
+Model,hidden_size,num_hidden_layers,full_attention_layers,linear_attention_layers,num_experts,experts_per_token,shared_expert,allreduces_per_layer,collectives_per_decoded_token
+Llama-3-8B-Instruct,4096,32,32,0,0,0,False,2,66
+OpenBioLLM-8B (chat),4096,32,32,0,0,0,False,2,66
+Qwen3.6-27B,5120,64,16,48,0,0,False,2,130
+Qwen3.6-35B-A3B,2048,40,10,30,256,8,True,2,82

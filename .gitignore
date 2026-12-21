@@ -8,3 +8,9 @@ experiment/outputs/
 experiment/logs/
 experiment/data/
 experiment/tmp/
+
+# analysis outputs that quote responses or cases
+experiment/results/tables/*_examples.csv
+experiment/results/tables/mcb_lenient_number_check.csv
+experiment/results/tables/mcb_lenient_review.md
+experiment/results/tables/hf_transformers_summary.md

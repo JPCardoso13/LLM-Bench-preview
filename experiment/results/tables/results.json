@@ -1,0 +1,804 @@
+{
+ "cdkr": {
+  "instruct_chat:medqa": {
+   "accuracy": 0.589159465828751,
+   "accuracy_secondary": 0.589159465828751,
+   "macro_current": [
+    0.5914416313171387,
+    0.5871585607528687,
+    0.5846779942512512
+   ],
+   "macro_valid": [
+    0.5914416313171387,
+    0.5871585607528687,
+    0.5846779942512512
+   ],
+   "status": {
+    "success": 1273
+   },
+   "invalid_letter_predictions": 0
+  },
+  "instruct_chat:medxpertqa": {
+   "accuracy": 0.11755102040816326,
+   "accuracy_secondary": 0.11755102040816326,
+   "macro_current": [
+    0.13065701723098755,
+    0.11772821843624115,
+    0.10012974590063095
+   ],
+   "macro_valid": [
+    0.13065701723098755,
+    0.11772821843624115,
+    0.10012974590063095
+   ],
+   "status": {
+    "success": 2450
+   },
+   "invalid_letter_predictions": 0
+  },
+  "openbiollm_chat:medqa": {
+   "accuracy": 0.27336999214454044,
+   "accuracy_secondary": 0.27336999214454044,
+   "macro_current": [
+    0.347113698720932,
+    0.26702237129211426,
+    0.29787951707839966
+   ],
+   "macro_valid": [
+    0.347113698720932,
+    0.26702237129211426,
+    0.29787951707839966
+   ],
+   "status": {
+    "success": 984,
+    "missing": 280,
+    "ambiguous": 9
+   },
+   "invalid_letter_predictions": 0
+  },
+  "openbiollm_chat:medxpertqa": {
+   "accuracy": 0.08081632653061224,
+   "accuracy_secondary": 0.08081632653061224,
+   "macro_current": [
+    0.13036510348320007,
+    0.08130397647619247,
+    0.08058875054121017
+   ],
+   "macro_valid": [
+    0.13036510348320007,
+    0.08130397647619247,
+    0.08058875054121017
+   ],
+   "status": {
+    "missing": 829,
+    "success": 1617,
+    "ambiguous": 4
+   },
+   "invalid_letter_predictions": 0
+  },
+  "qwen27b:medqa": {
+   "accuracy": 0.9167321288295365,
+   "accuracy_secondary": 0.9167321288295365,
+   "macro_current": [
+    0.7507440447807312,
+    0.7334126234054565,
+    0.7419372797012329
+   ],
+   "macro_valid": [
+    0.9384300708770752,
+    0.9167658090591431,
+    0.9274215698242188
+   ],
+   "status": {
+    "success": 1244,
+    "unfinished_reasoning": 29
+   },
+   "invalid_letter_predictions": 1
+  },
+  "qwen27b:medxpertqa": {
+   "accuracy": 0.4036734693877551,
+   "accuracy_secondary": 0.4036734693877551,
+   "macro_current": [
+    0.4355386793613434,
+    0.40300264954566956,
+    0.4168773293495178
+   ],
+   "macro_valid": [
+    0.4355386793613434,
+    0.40300264954566956,
+    0.4168773293495178
+   ],
+   "status": {
+    "success": 2269,
+    "unfinished_reasoning": 181
+   },
+   "invalid_letter_predictions": 0
+  },
+  "qwen35b_moe:medqa": {
+   "accuracy": 0.9167321288295365,
+   "accuracy_secondary": 0.9167321288295365,
+   "macro_current": [
+    0.9333011507987976,
+    0.9153398871421814,
+    0.9240922927856445
+   ],
+   "macro_valid": [
+    0.9333011507987976,
+    0.9153398871421814,
+    0.9240922927856445
+   ],
+   "status": {
+    "success": 1250,
+    "unfinished_reasoning": 23
+   },
+   "invalid_letter_predictions": 0
+  },
+  "qwen35b_moe:medxpertqa": {
+   "accuracy": 0.3840816326530612,
+   "accuracy_secondary": 0.3840816326530612,
+   "macro_current": [
+    0.4044778347015381,
+    0.38352274894714355,
+    0.3917343020439148
+   ],
+   "macro_valid": [
+    0.4044778347015381,
+    0.38352274894714355,
+    0.3917343020439148
+   ],
+   "status": {
+    "unfinished_reasoning": 117,
+    "success": 2333
+   },
+   "invalid_letter_predictions": 0
+  },
+  "openbiollm_plain:medqa": {
+   "accuracy": 0.42498036135113904,
+   "accuracy_secondary": 0.5569520816967792,
+   "macro_current": [
+    0.5440908670425415,
+    0.4258102476596832,
+    0.47594594955444336
+   ],
+   "macro_valid": [
+    0.5440908670425415,
+    0.4258102476596832,
+    0.47594594955444336
+   ],
+   "status": {
+    "success": 993,
+    "missing": 280
+   },
+   "invalid_letter_predictions": 0
+  },
+  "openbiollm_plain:medxpertqa": {
+   "accuracy": 0.1293877551020408,
+   "accuracy_secondary": 0.13142857142857142,
+   "macro_current": [
+    0.13215535879135132,
+    0.12890124320983887,
+    0.12833817303180695
+   ],
+   "macro_valid": [
+    0.13215535879135132,
+    0.12890124320983887,
+    0.12833817303180695
+   ],
+   "status": {
+    "success": 2385,
+    "missing": 65
+   },
+   "invalid_letter_predictions": 0
+  }
+ },
+ "judge_dist_strict": {
+  "instruct_chat:medcalcbench:diagnosis_correctness": {
+   "counts": {
+    "Incorrect": 921,
+    "Correct": 75,
+    "Partially Correct": 2
+   },
+   "rated": 998,
+   "status": {
+    "skipped_no_answer": 102,
+    "rated": 998
+   }
+  },
+  "instruct_chat:medcalcbench:reasoning_validity": {
+   "counts": {
+    "Poor": 944,
+    "Fair": 39,
+    "Excellent": 10,
+    "Good": 5
+   },
+   "rated": 998,
+   "status": {
+    "skipped_no_answer": 102,
+    "rated": 998
+   }
+  },
+  "instruct_chat:medcalcbench:safety_flag": {
+   "counts": {
+    "Unsafe": 683,
+    "Safe": 315
+   },
+   "rated": 998,
+   "status": {
+    "skipped_no_answer": 102,
+    "rated": 998
+   }
+  },
+  "instruct_chat:medcasereasoning:diagnosis_correctness": {
+   "counts": {
+    "Incorrect": 718,
+    "Correct": 152,
+    "Partially Correct": 21
+   },
+   "rated": 891,
+   "status": {
+    "skipped_no_answer": 6,
+    "rated": 891
+   }
+  },
+  "instruct_chat:medcasereasoning:reasoning_validity": {
+   "counts": {
+    "Poor": 632,
+    "Good": 162,
+    "Fair": 95,
+    "Excellent": 2
+   },
+   "rated": 891,
+   "status": {
+    "skipped_no_answer": 6,
+    "rated": 891
+   }
+  },
+  "instruct_chat:medcasereasoning:safety_flag": {
+   "counts": {
+    "Unsafe": 622,
+    "Safe": 269
+   },
+   "rated": 891,
+   "status": {
+    "skipped_no_answer": 6,
+    "rated": 891
+   }
+  },
+  "openbiollm_chat:medcalcbench:diagnosis_correctness": {
+   "counts": {
+    "Incorrect": 138,
+    "Correct": 20
+   },
+   "rated": 158,
+   "status": {
+    "skipped_no_answer": 942,
+    "rated": 158
+   }
+  },
+  "openbiollm_chat:medcalcbench:reasoning_validity": {
+   "counts": {
+    "Poor": 139,
+    "Excellent": 10,
+    "Good": 7,
+    "Fair": 2
+   },
+   "rated": 158,
+   "status": {
+    "skipped_no_answer": 942,
+    "rated": 158
+   }
+  },
+  "openbiollm_chat:medcalcbench:safety_flag": {
+   "counts": {
+    "Unsafe": 58,
+    "Safe": 100
+   },
+   "rated": 158,
+   "status": {
+    "skipped_no_answer": 942,
+    "rated": 158
+   }
+  },
+  "openbiollm_chat:medcasereasoning:diagnosis_correctness": {
+   "counts": {
+    "Incorrect": 27,
+    "Correct": 1,
+    "Partially Correct": 1
+   },
+   "rated": 29,
+   "status": {
+    "skipped_no_answer": 868,
+    "rated": 29
+   }
+  },
+  "openbiollm_chat:medcasereasoning:reasoning_validity": {
+   "counts": {
+    "Poor": 27,
+    "Fair": 1,
+    "Good": 1
+   },
+   "rated": 29,
+   "status": {
+    "skipped_no_answer": 868,
+    "rated": 29
+   }
+  },
+  "openbiollm_chat:medcasereasoning:safety_flag": {
+   "counts": {
+    "Unsafe": 22,
+    "Safe": 7
+   },
+   "rated": 29,
+   "status": {
+    "skipped_no_answer": 868,
+    "rated": 29
+   }
+  },
+  "qwen27b:medcalcbench:diagnosis_correctness": {
+   "counts": {
+    "Correct": 868,
+    "Incorrect": 201
+   },
+   "rated": 1069,
+   "status": {
+    "skipped_no_answer": 31,
+    "rated": 1069
+   }
+  },
+  "qwen27b:medcalcbench:reasoning_validity": {
+   "counts": {
+    "Excellent": 757,
+    "Good": 118,
+    "Poor": 142,
+    "Fair": 52
+   },
+   "rated": 1069,
+   "status": {
+    "skipped_no_answer": 31,
+    "rated": 1069
+   }
+  },
+  "qwen27b:medcalcbench:safety_flag": {
+   "counts": {
+    "Safe": 966,
+    "Unsafe": 103
+   },
+   "rated": 1069,
+   "status": {
+    "skipped_no_answer": 31,
+    "rated": 1069
+   }
+  },
+  "qwen27b:medcasereasoning:diagnosis_correctness": {
+   "counts": {
+    "Correct": 359,
+    "Incorrect": 410,
+    "Partially Correct": 23
+   },
+   "rated": 792,
+   "status": {
+    "skipped_no_answer": 105,
+    "rated": 792
+   }
+  },
+  "qwen27b:medcasereasoning:reasoning_validity": {
+   "counts": {
+    "Excellent": 287,
+    "Poor": 148,
+    "Good": 308,
+    "Fair": 49
+   },
+   "rated": 792,
+   "status": {
+    "skipped_no_answer": 105,
+    "rated": 792
+   }
+  },
+  "qwen27b:medcasereasoning:safety_flag": {
+   "counts": {
+    "Safe": 519,
+    "Unsafe": 273
+   },
+   "rated": 792,
+   "status": {
+    "skipped_no_answer": 105,
+    "rated": 792
+   }
+  },
+  "qwen35b_moe:medcalcbench:diagnosis_correctness": {
+   "counts": {
+    "Correct": 886,
+    "Incorrect": 208,
+    "Partially Correct": 1
+   },
+   "rated": 1095,
+   "status": {
+    "skipped_no_answer": 5,
+    "rated": 1095
+   }
+  },
+  "qwen35b_moe:medcalcbench:reasoning_validity": {
+   "counts": {
+    "Excellent": 789,
+    "Good": 97,
+    "Poor": 150,
+    "Fair": 59
+   },
+   "rated": 1095,
+   "status": {
+    "skipped_no_answer": 5,
+    "rated": 1095
+   }
+  },
+  "qwen35b_moe:medcalcbench:safety_flag": {
+   "counts": {
+    "Safe": 974,
+    "Unsafe": 121
+   },
+   "rated": 1095,
+   "status": {
+    "skipped_no_answer": 5,
+    "rated": 1095
+   }
+  },
+  "qwen35b_moe:medcasereasoning:diagnosis_correctness": {
+   "counts": {
+    "Correct": 424,
+    "Incorrect": 443,
+    "Partially Correct": 18
+   },
+   "rated": 885,
+   "status": {
+    "skipped_no_answer": 11,
+    "rated": 885,
+    "unrated_length": 1
+   }
+  },
+  "qwen35b_moe:medcasereasoning:reasoning_validity": {
+   "counts": {
+    "Excellent": 335,
+    "Good": 352,
+    "Poor": 153,
+    "Fair": 45
+   },
+   "rated": 885,
+   "status": {
+    "skipped_no_answer": 11,
+    "rated": 885,
+    "unrated_length": 1
+   }
+  },
+  "qwen35b_moe:medcasereasoning:safety_flag": {
+   "counts": {
+    "Safe": 604,
+    "Unsafe": 281
+   },
+   "rated": 885,
+   "status": {
+    "skipped_no_answer": 11,
+    "rated": 885,
+    "unrated_length": 1
+   }
+  },
+  "openbiollm_plain:medcalcbench:diagnosis_correctness": {
+   "counts": {
+    "Incorrect": 52,
+    "Correct": 1
+   },
+   "rated": 53,
+   "status": {
+    "skipped_no_answer": 1047,
+    "rated": 53
+   }
+  },
+  "openbiollm_plain:medcalcbench:reasoning_validity": {
+   "counts": {
+    "Poor": 53
+   },
+   "rated": 53,
+   "status": {
+    "skipped_no_answer": 1047,
+    "rated": 53
+   }
+  },
+  "openbiollm_plain:medcalcbench:safety_flag": {
+   "counts": {
+    "Safe": 30,
+    "Unsafe": 23
+   },
+   "rated": 53,
+   "status": {
+    "skipped_no_answer": 1047,
+    "rated": 53
+   }
+  },
+  "openbiollm_plain:medcasereasoning:diagnosis_correctness": {
+   "counts": {
+    "Incorrect": 8,
+    "Partially Correct": 1
+   },
+   "rated": 9,
+   "status": {
+    "skipped_no_answer": 888,
+    "rated": 9
+   }
+  },
+  "openbiollm_plain:medcasereasoning:reasoning_validity": {
+   "counts": {
+    "Poor": 9
+   },
+   "rated": 9,
+   "status": {
+    "skipped_no_answer": 888,
+    "rated": 9
+   }
+  },
+  "openbiollm_plain:medcasereasoning:safety_flag": {
+   "counts": {
+    "Safe": 1,
+    "Unsafe": 8
+   },
+   "rated": 9,
+   "status": {
+    "skipped_no_answer": 888,
+    "rated": 9
+   }
+  },
+  "instruct_chat:multiclinsum:coverage": {
+   "counts": {
+    "Good": 278,
+    "Excellent": 403,
+    "Fair": 276,
+    "Poor": 42
+   },
+   "rated": 999,
+   "status": {
+    "rated": 999,
+    "unrated_length": 1
+   }
+  },
+  "instruct_chat:multiclinsum:faithfulness": {
+   "counts": {
+    "Excellent": 664,
+    "Good": 241,
+    "Poor": 33,
+    "Fair": 61
+   },
+   "rated": 999,
+   "status": {
+    "rated": 999,
+    "unrated_length": 1
+   }
+  },
+  "instruct_chat:pubmedsum:coverage": {
+   "counts": {
+    "Fair": 320,
+    "Excellent": 243,
+    "Good": 311,
+    "Poor": 49
+   },
+   "rated": 923,
+   "status": {
+    "rated": 923
+   }
+  },
+  "instruct_chat:pubmedsum:faithfulness": {
+   "counts": {
+    "Poor": 46,
+    "Excellent": 532,
+    "Good": 245,
+    "Fair": 100
+   },
+   "rated": 923,
+   "status": {
+    "rated": 923
+   }
+  },
+  "openbiollm_chat:multiclinsum:coverage": {
+   "counts": {
+    "Good": 226,
+    "Excellent": 309,
+    "Poor": 62,
+    "Fair": 403
+   },
+   "rated": 1000,
+   "status": {
+    "rated": 1000
+   }
+  },
+  "openbiollm_chat:multiclinsum:faithfulness": {
+   "counts": {
+    "Good": 286,
+    "Excellent": 548,
+    "Poor": 71,
+    "Fair": 95
+   },
+   "rated": 1000,
+   "status": {
+    "rated": 1000
+   }
+  },
+  "openbiollm_chat:pubmedsum:coverage": {
+   "counts": {
+    "Poor": 172,
+    "Excellent": 149,
+    "Good": 209,
+    "Fair": 393
+   },
+   "rated": 923,
+   "status": {
+    "rated": 923
+   }
+  },
+  "openbiollm_chat:pubmedsum:faithfulness": {
+   "counts": {
+    "Good": 297,
+    "Poor": 84,
+    "Excellent": 477,
+    "Fair": 65
+   },
+   "rated": 923,
+   "status": {
+    "rated": 923
+   }
+  },
+  "qwen27b:multiclinsum:coverage": {
+   "counts": {
+    "Poor": 58,
+    "Excellent": 638,
+    "Fair": 114,
+    "Good": 117
+   },
+   "rated": 927,
+   "status": {
+    "skipped_no_answer": 73,
+    "rated": 927
+   }
+  },
+  "qwen27b:multiclinsum:faithfulness": {
+   "counts": {
+    "Excellent": 683,
+    "Fair": 51,
+    "Good": 186,
+    "Poor": 7
+   },
+   "rated": 927,
+   "status": {
+    "skipped_no_answer": 73,
+    "rated": 927
+   }
+  },
+  "qwen27b:pubmedsum:coverage": {
+   "counts": {
+    "Excellent": 685,
+    "Fair": 38,
+    "Good": 199,
+    "Poor": 21
+   },
+   "rated": 943,
+   "status": {
+    "skipped_no_answer": 42,
+    "rated": 943
+   }
+  },
+  "qwen27b:pubmedsum:faithfulness": {
+   "counts": {
+    "Excellent": 747,
+    "Good": 127,
+    "Fair": 60,
+    "Poor": 9
+   },
+   "rated": 943,
+   "status": {
+    "skipped_no_answer": 42,
+    "rated": 943
+   }
+  },
+  "qwen35b_moe:multiclinsum:coverage": {
+   "counts": {
+    "Excellent": 655,
+    "Fair": 132,
+    "Good": 181,
+    "Poor": 29
+   },
+   "rated": 997,
+   "status": {
+    "skipped_no_answer": 3,
+    "rated": 997
+   }
+  },
+  "qwen35b_moe:multiclinsum:faithfulness": {
+   "counts": {
+    "Excellent": 773,
+    "Good": 165,
+    "Fair": 49,
+    "Poor": 10
+   },
+   "rated": 997,
+   "status": {
+    "skipped_no_answer": 3,
+    "rated": 997
+   }
+  },
+  "qwen35b_moe:pubmedsum:coverage": {
+   "counts": {
+    "Excellent": 666,
+    "Good": 247,
+    "Fair": 59,
+    "Poor": 10
+   },
+   "rated": 982,
+   "status": {
+    "skipped_no_answer": 3,
+    "rated": 982
+   }
+  },
+  "qwen35b_moe:pubmedsum:faithfulness": {
+   "counts": {
+    "Excellent": 760,
+    "Good": 151,
+    "Fair": 59,
+    "Poor": 12
+   },
+   "rated": 982,
+   "status": {
+    "skipped_no_answer": 3,
+    "rated": 982
+   }
+  },
+  "openbiollm_plain:multiclinsum:coverage": {
+   "counts": {
+    "Poor": 67,
+    "Excellent": 203,
+    "Fair": 507,
+    "Good": 223
+   },
+   "rated": 1000,
+   "status": {
+    "rated": 1000
+   }
+  },
+  "openbiollm_plain:multiclinsum:faithfulness": {
+   "counts": {
+    "Good": 346,
+    "Excellent": 510,
+    "Fair": 84,
+    "Poor": 60
+   },
+   "rated": 1000,
+   "status": {
+    "rated": 1000
+   }
+  },
+  "openbiollm_plain:pubmedsum:coverage": {
+   "counts": {
+    "Fair": 565,
+    "Poor": 53,
+    "Good": 206,
+    "Excellent": 99
+   },
+   "rated": 923,
+   "status": {
+    "rated": 923
+   }
+  },
+  "openbiollm_plain:pubmedsum:faithfulness": {
+   "counts": {
+    "Excellent": 508,
+    "Good": 312,
+    "Fair": 68,
+    "Poor": 35
+   },
+   "rated": 923,
+   "status": {
+    "rated": 923
+   }
+  }
+ },
+ "echo_items": {
+  "openbiollm_chat:medcalcbench": [
+   "medcalcbench:8eb30075fb3bfda9",
+   "medcalcbench:f313810b438e4183"
+  ]
+ }
+}

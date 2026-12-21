@@ -1,0 +1,25 @@
+model,dataset,primary measure,n,cut off by budget,of which inside reasoning (Qwen),now (%),scored on text (%),change (points),> 1 point,note
+Llama-3-8B-Instruct,medqa,accuracy,1273,0,0,58.92,58.92,+0.00,no,0 of the 0 reasoning-cut responses yield the right letter from their reasoning text
+Llama-3-8B-Instruct,medxpertqa,accuracy,2450,0,0,11.76,11.76,+0.00,no,0 of the 0 reasoning-cut responses yield the right letter from their reasoning text
+Llama-3-8B-Instruct,medcalcbench,within-range,1100,2,0,12.82,12.82,+0.00,no,0 of the 0 reasoning-cut responses contain an in-range labelled answer
+Llama-3-8B-Instruct,medcasereasoning,"judge Correct (diagnosis_correctness, strict)",897,0,0,16.95,-,≤ +0.00,no,not computable without judge calls: the 0 reasoning-cut responses were never judged; upper bound if all were Correct
+Llama-3-8B-Instruct,multiclinsum,"judge Excellent (faithfulness, strict)",1000,0,0,66.40,-,≤ +0.00,no,not computable without judge calls: the 0 reasoning-cut responses were never judged; upper bound if all were Excellent
+Llama-3-8B-Instruct,pubmedsum,"judge Excellent (faithfulness, strict)",923,6,0,57.64,-,≤ +0.00,no,not computable without judge calls: the 0 reasoning-cut responses were never judged; upper bound if all were Excellent
+OpenBioLLM-8B (chat),medqa,accuracy,1273,0,0,27.34,27.34,+0.00,no,0 of the 0 reasoning-cut responses yield the right letter from their reasoning text
+OpenBioLLM-8B (chat),medxpertqa,accuracy,2450,41,0,8.08,8.08,+0.00,no,0 of the 0 reasoning-cut responses yield the right letter from their reasoning text
+OpenBioLLM-8B (chat),medcalcbench,within-range,1100,19,0,0.64,0.64,+0.00,no,0 of the 0 reasoning-cut responses contain an in-range labelled answer
+OpenBioLLM-8B (chat),medcasereasoning,"judge Correct (diagnosis_correctness, strict)",897,3,0,0.11,-,≤ +0.00,no,not computable without judge calls: the 0 reasoning-cut responses were never judged; upper bound if all were Correct
+OpenBioLLM-8B (chat),multiclinsum,"judge Excellent (faithfulness, strict)",1000,11,0,54.80,-,≤ +0.00,no,not computable without judge calls: the 0 reasoning-cut responses were never judged; upper bound if all were Excellent
+OpenBioLLM-8B (chat),pubmedsum,"judge Excellent (faithfulness, strict)",923,125,0,51.68,-,≤ +0.00,no,not computable without judge calls: the 0 reasoning-cut responses were never judged; upper bound if all were Excellent
+Qwen3.6-27B,medqa,accuracy,1273,29,29,91.67,92.30,+0.63,no,8 of the 29 reasoning-cut responses yield the right letter from their reasoning text
+Qwen3.6-27B,medxpertqa,accuracy,2450,182,181,40.37,41.18,+0.82,no,20 of the 181 reasoning-cut responses yield the right letter from their reasoning text
+Qwen3.6-27B,medcalcbench,within-range,1100,31,31,78.27,78.27,+0.00,no,0 of the 31 reasoning-cut responses contain an in-range labelled answer
+Qwen3.6-27B,medcasereasoning,"judge Correct (diagnosis_correctness, strict)",897,107,105,40.02,-,≤ +11.71,yes,not computable without judge calls: the 105 reasoning-cut responses were never judged; upper bound if all were Correct
+Qwen3.6-27B,multiclinsum,"judge Excellent (faithfulness, strict)",1000,155,73,68.30,-,≤ +7.30,yes,not computable without judge calls: the 73 reasoning-cut responses were never judged; upper bound if all were Excellent
+Qwen3.6-27B,pubmedsum,"judge Excellent (faithfulness, strict)",985,93,41,75.84,-,≤ +4.16,yes,not computable without judge calls: the 41 reasoning-cut responses were never judged; upper bound if all were Excellent
+Qwen3.6-35B-A3B,medqa,accuracy,1273,23,23,91.67,91.91,+0.24,no,3 of the 23 reasoning-cut responses yield the right letter from their reasoning text
+Qwen3.6-35B-A3B,medxpertqa,accuracy,2450,118,117,38.41,38.69,+0.29,no,7 of the 117 reasoning-cut responses yield the right letter from their reasoning text
+Qwen3.6-35B-A3B,medcalcbench,within-range,1100,6,5,79.55,79.55,+0.00,no,0 of the 5 reasoning-cut responses contain an in-range labelled answer
+Qwen3.6-35B-A3B,medcasereasoning,"judge Correct (diagnosis_correctness, strict)",897,11,11,47.27,-,≤ +1.23,yes,not computable without judge calls: the 11 reasoning-cut responses were never judged; upper bound if all were Correct
+Qwen3.6-35B-A3B,multiclinsum,"judge Excellent (faithfulness, strict)",1000,8,3,77.30,-,≤ +0.30,no,not computable without judge calls: the 3 reasoning-cut responses were never judged; upper bound if all were Excellent
+Qwen3.6-35B-A3B,pubmedsum,"judge Excellent (faithfulness, strict)",985,10,3,77.16,-,≤ +0.30,no,not computable without judge calls: the 3 reasoning-cut responses were never judged; upper bound if all were Excellent

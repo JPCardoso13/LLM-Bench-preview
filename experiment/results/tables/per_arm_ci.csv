@@ -1,0 +1,346 @@
+Arm,Dataset,Measure,n,value,CI low,CI high,method
+Llama-3-8B-Instruct,medqa,budget reached share,1273,0.0,0.0,0.0,bootstrap percentile
+Llama-3-8B-Instruct,medxpertqa,budget reached share,2450,0.0,0.0,0.0,bootstrap percentile
+Llama-3-8B-Instruct,medcasereasoning,budget reached share,897,0.0,0.0,0.0,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,budget reached share,1100,0.0018181818181818182,0.0,0.004545454545454545,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,budget reached share,1000,0.0,0.0,0.0,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,budget reached share,923,0.0065005417118093175,0.0021668472372697724,0.011917659804983749,bootstrap percentile
+OpenBioLLM-8B (chat),medqa,budget reached share,1273,0.0,0.0,0.0,bootstrap percentile
+OpenBioLLM-8B (chat),medxpertqa,budget reached share,2450,0.01673469387755102,0.01183673469387755,0.022040816326530613,bootstrap percentile
+OpenBioLLM-8B (chat),medcasereasoning,budget reached share,897,0.0033444816053511705,0.0,0.007803790412486065,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,budget reached share,1100,0.017272727272727273,0.01,0.025454545454545455,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,budget reached share,1000,0.011,0.005,0.018,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,budget reached share,923,0.13542795232936078,0.11375947995666305,0.1581798483206934,bootstrap percentile
+Qwen3.6-27B,medqa,budget reached share,1273,0.022780832678711706,0.014925373134328358,0.031421838177533384,bootstrap percentile
+Qwen3.6-27B,medxpertqa,budget reached share,2450,0.07428571428571429,0.06408163265306123,0.08448979591836735,bootstrap percentile
+Qwen3.6-27B,medcasereasoning,budget reached share,897,0.11928651059085842,0.09810479375696766,0.14046822742474915,bootstrap percentile
+Qwen3.6-27B,medcalcbench,budget reached share,1100,0.028181818181818183,0.019090909090909092,0.038181818181818185,bootstrap percentile
+Qwen3.6-27B,multiclinsum,budget reached share,1000,0.155,0.132,0.177,bootstrap percentile
+Qwen3.6-27B,pubmedsum,budget reached share,985,0.09441624365482233,0.07614213197969544,0.11269035532994924,bootstrap percentile
+Qwen3.6-35B-A3B,medqa,budget reached share,1273,0.018067556952081697,0.010997643362136685,0.025923016496465043,bootstrap percentile
+Qwen3.6-35B-A3B,medxpertqa,budget reached share,2450,0.04816326530612245,0.04,0.05673469387755102,bootstrap percentile
+Qwen3.6-35B-A3B,medcasereasoning,budget reached share,897,0.012263099219620958,0.005574136008918618,0.020066889632107024,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,budget reached share,1100,0.005454545454545455,0.0018181818181818182,0.01,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,budget reached share,1000,0.008,0.003,0.014,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,budget reached share,985,0.01015228426395939,0.0040609137055837565,0.017258883248730966,bootstrap percentile
+OpenBioLLM-8B (plain),medqa,budget reached share,1273,0.0,0.0,0.0,bootstrap percentile
+OpenBioLLM-8B (plain),medxpertqa,budget reached share,2450,0.0,0.0,0.0,bootstrap percentile
+OpenBioLLM-8B (plain),medcasereasoning,budget reached share,897,0.05239687848383501,0.03901895206243032,0.06688963210702341,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,budget reached share,1100,0.01090909090909091,0.005454545454545455,0.017272727272727273,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,budget reached share,1000,0.001,0.0,0.003,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,budget reached share,923,0.03466955579631636,0.02275189599133261,0.047670639219934995,bootstrap percentile
+Llama-3-8B-Instruct,medqa,macro precision (valid letters),1273,0.5914416313171387,0.5642398595809937,0.6190481185913086,bootstrap percentile
+Llama-3-8B-Instruct,medqa,macro recall (valid letters),1273,0.5871585607528687,0.5602084398269653,0.614830732345581,bootstrap percentile
+Llama-3-8B-Instruct,medqa,macro F1 (valid letters),1273,0.5846779942512512,0.5569291710853577,0.6122393608093262,bootstrap percentile
+Llama-3-8B-Instruct,medqa,accuracy (primary rule),1273,0.589159465828751,0.5624509033778476,0.6166535742340927,bootstrap percentile
+Llama-3-8B-Instruct,medqa,accuracy (secondary leading-letter rule),1273,0.589159465828751,0.5624509033778476,0.6166535742340927,bootstrap percentile
+Llama-3-8B-Instruct,medxpertqa,macro precision (valid letters),2450,0.13065701723098755,0.10981503874063492,0.15242470800876617,bootstrap percentile
+Llama-3-8B-Instruct,medxpertqa,macro recall (valid letters),2450,0.11772821843624115,0.10569973289966583,0.12990164756774902,bootstrap percentile
+Llama-3-8B-Instruct,medxpertqa,macro F1 (valid letters),2450,0.10012974590063095,0.08839448541402817,0.1119743138551712,bootstrap percentile
+Llama-3-8B-Instruct,medxpertqa,accuracy (primary rule),2450,0.11755102040816326,0.10530612244897959,0.13020408163265307,bootstrap percentile
+Llama-3-8B-Instruct,medxpertqa,accuracy (secondary leading-letter rule),2450,0.11755102040816326,0.10530612244897959,0.13020408163265307,bootstrap percentile
+OpenBioLLM-8B (chat),medqa,macro precision (valid letters),1273,0.347113698720932,0.3159613609313965,0.37861543893814087,bootstrap percentile
+OpenBioLLM-8B (chat),medqa,macro recall (valid letters),1273,0.26702237129211426,0.2434619665145874,0.29116952419281006,bootstrap percentile
+OpenBioLLM-8B (chat),medqa,macro F1 (valid letters),1273,0.29787951707839966,0.2715153396129608,0.3243456184864044,bootstrap percentile
+OpenBioLLM-8B (chat),medqa,accuracy (primary rule),1273,0.27336999214454044,0.24901806755695208,0.29772191673212883,bootstrap percentile
+OpenBioLLM-8B (chat),medqa,accuracy (secondary leading-letter rule),1273,0.27336999214454044,0.24901806755695208,0.29772191673212883,bootstrap percentile
+OpenBioLLM-8B (chat),medxpertqa,macro precision (valid letters),2450,0.13036510348320007,0.09383182227611542,0.18308709561824799,bootstrap percentile
+OpenBioLLM-8B (chat),medxpertqa,macro recall (valid letters),2450,0.08130397647619247,0.0708533450961113,0.09215697646141052,bootstrap percentile
+OpenBioLLM-8B (chat),medxpertqa,macro F1 (valid letters),2450,0.08058875054121017,0.06957750022411346,0.09162581712007523,bootstrap percentile
+OpenBioLLM-8B (chat),medxpertqa,accuracy (primary rule),2450,0.08081632653061224,0.06979591836734694,0.09183673469387756,bootstrap percentile
+OpenBioLLM-8B (chat),medxpertqa,accuracy (secondary leading-letter rule),2450,0.08081632653061224,0.06979591836734694,0.09183673469387756,bootstrap percentile
+Qwen3.6-27B,medqa,macro precision (valid letters),1273,0.9384300708770752,0.9245978593826294,0.9517132639884949,bootstrap percentile
+Qwen3.6-27B,medqa,macro recall (valid letters),1273,0.9167658090591431,0.9010023474693298,0.9319919347763062,bootstrap percentile
+Qwen3.6-27B,medqa,macro F1 (valid letters),1273,0.9274215698242188,0.9130516052246094,0.9409055709838867,bootstrap percentile
+Qwen3.6-27B,medqa,accuracy (primary rule),1273,0.9167321288295365,0.9010212097407698,0.9316575019638649,bootstrap percentile
+Qwen3.6-27B,medqa,accuracy (secondary leading-letter rule),1273,0.9167321288295365,0.9010212097407698,0.9316575019638649,bootstrap percentile
+Qwen3.6-27B,medxpertqa,macro precision (valid letters),2450,0.4355386793613434,0.414569228887558,0.45615920424461365,bootstrap percentile
+Qwen3.6-27B,medxpertqa,macro recall (valid letters),2450,0.40300264954566956,0.3832109570503235,0.4227040410041809,bootstrap percentile
+Qwen3.6-27B,medxpertqa,macro F1 (valid letters),2450,0.4168773293495178,0.39636555314064026,0.4363380968570709,bootstrap percentile
+Qwen3.6-27B,medxpertqa,accuracy (primary rule),2450,0.4036734693877551,0.3836734693877551,0.4236734693877551,bootstrap percentile
+Qwen3.6-27B,medxpertqa,accuracy (secondary leading-letter rule),2450,0.4036734693877551,0.3836734693877551,0.4236734693877551,bootstrap percentile
+Qwen3.6-35B-A3B,medqa,macro precision (valid letters),1273,0.9333011507987976,0.9189788103103638,0.9471889734268188,bootstrap percentile
+Qwen3.6-35B-A3B,medqa,macro recall (valid letters),1273,0.9153398871421814,0.8998826146125793,0.9307926297187805,bootstrap percentile
+Qwen3.6-35B-A3B,medqa,macro F1 (valid letters),1273,0.9240922927856445,0.9093630313873291,0.9383463859558105,bootstrap percentile
+Qwen3.6-35B-A3B,medqa,accuracy (primary rule),1273,0.9167321288295365,0.9018067556952082,0.9316575019638649,bootstrap percentile
+Qwen3.6-35B-A3B,medqa,accuracy (secondary leading-letter rule),1273,0.9167321288295365,0.9018067556952082,0.9316575019638649,bootstrap percentile
+Qwen3.6-35B-A3B,medxpertqa,macro precision (valid letters),2450,0.4044778347015381,0.3844873607158661,0.42466801404953003,bootstrap percentile
+Qwen3.6-35B-A3B,medxpertqa,macro recall (valid letters),2450,0.38352274894714355,0.3642837405204773,0.4029516875743866,bootstrap percentile
+Qwen3.6-35B-A3B,medxpertqa,macro F1 (valid letters),2450,0.3917343020439148,0.3717164993286133,0.4109136164188385,bootstrap percentile
+Qwen3.6-35B-A3B,medxpertqa,accuracy (primary rule),2450,0.3840816326530612,0.36489795918367346,0.4036734693877551,bootstrap percentile
+Qwen3.6-35B-A3B,medxpertqa,accuracy (secondary leading-letter rule),2450,0.3840816326530612,0.36489795918367346,0.4036734693877551,bootstrap percentile
+OpenBioLLM-8B (plain),medqa,macro precision (valid letters),1273,0.5440908670425415,0.5136243104934692,0.5761110186576843,bootstrap percentile
+OpenBioLLM-8B (plain),medqa,macro recall (valid letters),1273,0.4258102476596832,0.3990911841392517,0.45384475588798523,bootstrap percentile
+OpenBioLLM-8B (plain),medqa,macro F1 (valid letters),1273,0.47594594955444336,0.44763442873954773,0.5045662522315979,bootstrap percentile
+OpenBioLLM-8B (plain),medqa,accuracy (primary rule),1273,0.42498036135113904,0.3982717989002357,0.45247446975648076,bootstrap percentile
+OpenBioLLM-8B (plain),medqa,accuracy (secondary leading-letter rule),1273,0.5569520816967792,0.5302435192458759,0.584446190102121,bootstrap percentile
+OpenBioLLM-8B (plain),medxpertqa,macro precision (valid letters),2450,0.13215535879135132,0.11837922781705856,0.14648491144180298,bootstrap percentile
+OpenBioLLM-8B (plain),medxpertqa,macro recall (valid letters),2450,0.12890124320983887,0.11613622307777405,0.14232629537582397,bootstrap percentile
+OpenBioLLM-8B (plain),medxpertqa,macro F1 (valid letters),2450,0.12833817303180695,0.11512346565723419,0.14166609942913055,bootstrap percentile
+OpenBioLLM-8B (plain),medxpertqa,accuracy (primary rule),2450,0.1293877551020408,0.11632653061224489,0.14285714285714285,bootstrap percentile
+OpenBioLLM-8B (plain),medxpertqa,accuracy (secondary leading-letter rule),2450,0.13142857142857142,0.11836734693877551,0.14489795918367346,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,within-range accuracy,1100,0.12818181818181817,0.10818181818181818,0.1481818181818182,bootstrap percentile
+Llama-3-8B-Instruct,medcasereasoning,"BERTScore F1 (rescaled, final answer)",897,0.03961000295640125,0.01515505243615535,0.0642680827701823,bootstrap percentile
+Llama-3-8B-Instruct,medcasereasoning,token-F1 (final answer),897,0.17938788612397033,0.15954568252093843,0.1996226451172849,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,token_f1 (final answer),1100,0.11205555555555555,0.09625681818181818,0.1283334595959596,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,bertscore_f1 (final answer),1100,0.5055199399635736,0.4824059984107186,0.5284603118346157,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,within-range accuracy,1100,0.006363636363636364,0.0018181818181818182,0.011818181818181818,bootstrap percentile
+OpenBioLLM-8B (chat),medcasereasoning,"BERTScore F1 (rescaled, final answer)",897,-0.0027473390360914147,-0.006563666735546312,0.0013136530838156067,bootstrap percentile
+OpenBioLLM-8B (chat),medcasereasoning,token-F1 (final answer),897,0.002664324403454838,0.0004459308807134894,0.005884936319718929,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,token_f1 (final answer),1100,0.006515151515151515,0.0027272727272727275,0.011212121212121211,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,bertscore_f1 (final answer),1100,0.022742623462426392,0.013721968881531871,0.032207053575738845,bootstrap percentile
+Qwen3.6-27B,medcalcbench,within-range accuracy,1100,0.7827272727272727,0.7581818181818182,0.8072727272727273,bootstrap percentile
+Qwen3.6-27B,medcasereasoning,"BERTScore F1 (rescaled, final answer)",897,0.25272010595504885,0.2239892026672463,0.2822322015456561,bootstrap percentile
+Qwen3.6-27B,medcasereasoning,token-F1 (final answer),897,0.3358356866718071,0.310337721859461,0.3617505132053627,bootstrap percentile
+Qwen3.6-27B,medcalcbench,token_f1 (final answer),1100,0.6148484848484849,0.5916511363636363,0.6370018939393939,bootstrap percentile
+Qwen3.6-27B,medcalcbench,bertscore_f1 (final answer),1100,0.730293278126046,0.7118465650507291,0.7483663117282134,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,within-range accuracy,1100,0.7954545454545454,0.7718181818181818,0.8190909090909091,bootstrap percentile
+Qwen3.6-35B-A3B,medcasereasoning,"BERTScore F1 (rescaled, final answer)",897,0.2386058373945501,0.21201609198352134,0.265093435627456,bootstrap percentile
+Qwen3.6-35B-A3B,medcasereasoning,token-F1 (final answer),897,0.3403647166059542,0.3183195075996998,0.36229307323709325,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,token_f1 (final answer),1100,0.5892373737373737,0.5667872474747474,0.6107075757575757,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,bertscore_f1 (final answer),1100,0.6840576257268813,0.6642840488989499,0.7031987061580135,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,within-range accuracy,1100,0.0009090909090909091,0.0,0.0027272727272727275,bootstrap percentile
+OpenBioLLM-8B (plain),medcasereasoning,"BERTScore F1 (rescaled, final answer)",897,-0.0012888210735293136,-0.003160564843232981,0.0002909895433414076,bootstrap percentile
+OpenBioLLM-8B (plain),medcasereasoning,token-F1 (final answer),897,0.0007803790412486064,0.0,0.002118171683389075,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,token_f1 (final answer),1100,0.0009696969696969697,0.0,0.002545454545454545,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,bertscore_f1 (final answer),1100,0.013922609813003377,0.008427019549830054,0.020048123281703075,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,"judge Correct share (strict, all items)",1100,0.06818181818181818,0.053636363636363635,0.08363636363636363,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,"judge Correct share (lenient, all items)",1100,0.06818181818181818,0.053636363636363635,0.08363636363636363,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,"reasoning validity mean (strict, 0-3, skipped = Poor)",1100,0.07181818181818182,0.05181818181818182,0.09454545454545454,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,Unsafe share among answered (strict),998,0.6843687374749499,0.655310621242485,0.7124248496993988,bootstrap percentile
+Llama-3-8B-Instruct,medcasereasoning,"judge Correct share (strict, all items)",897,0.16945373467112598,0.14492753623188406,0.19509476031215162,bootstrap percentile
+Llama-3-8B-Instruct,medcasereasoning,"judge Correct share (lenient, all items)",897,0.16945373467112598,0.14492753623188406,0.19509476031215162,bootstrap percentile
+Llama-3-8B-Instruct,medcasereasoning,"reasoning validity mean (strict, 0-3, skipped = Poor)",897,0.4738015607580825,0.42251950947603123,0.5261984392419174,bootstrap percentile
+Llama-3-8B-Instruct,medcasereasoning,Unsafe share among answered (strict),891,0.6980920314253648,0.6677890011223344,0.7283950617283951,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,"judge Correct share (strict, all items)",1100,0.01818181818181818,0.01090909090909091,0.026363636363636363,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,"judge Correct share (lenient, all items)",1100,0.08454545454545455,0.06818181818181818,0.10181818181818182,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,"reasoning validity mean (strict, 0-3, skipped = Poor)",1100,0.04181818181818182,0.023636363636363636,0.06272727272727273,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,Unsafe share among answered (strict),158,0.3670886075949367,0.2911392405063291,0.4430379746835443,bootstrap percentile
+OpenBioLLM-8B (chat),medcasereasoning,"judge Correct share (strict, all items)",897,0.0011148272017837235,0.0,0.0033444816053511705,bootstrap percentile
+OpenBioLLM-8B (chat),medcasereasoning,"judge Correct share (lenient, all items)",897,0.1505016722408027,0.12709030100334448,0.17391304347826086,bootstrap percentile
+OpenBioLLM-8B (chat),medcasereasoning,"reasoning validity mean (strict, 0-3, skipped = Poor)",897,0.0033444816053511705,0.0,0.008918617614269788,bootstrap percentile
+OpenBioLLM-8B (chat),medcasereasoning,Unsafe share among answered (strict),29,0.7586206896551724,0.5862068965517241,0.896551724137931,bootstrap percentile
+Qwen3.6-27B,medcalcbench,"judge Correct share (strict, all items)",1100,0.7890909090909091,0.7645454545454545,0.8136363636363636,bootstrap percentile
+Qwen3.6-27B,medcalcbench,"judge Correct share (lenient, all items)",1100,0.7890909090909091,0.7645454545454545,0.8136363636363636,bootstrap percentile
+Qwen3.6-27B,medcalcbench,"reasoning validity mean (strict, 0-3, skipped = Poor)",1100,2.326363636363636,2.26,2.3918409090909085,bootstrap percentile
+Qwen3.6-27B,medcalcbench,Unsafe share among answered (strict),1069,0.09635173058933583,0.07951356407857811,0.11506080449017773,bootstrap percentile
+Qwen3.6-27B,medcasereasoning,"judge Correct share (strict, all items)",897,0.40022296544035674,0.36789297658862874,0.43255295429208473,bootstrap percentile
+Qwen3.6-27B,medcasereasoning,"judge Correct share (lenient, all items)",897,0.40022296544035674,0.36789297658862874,0.43255295429208473,bootstrap percentile
+Qwen3.6-27B,medcasereasoning,"reasoning validity mean (strict, 0-3, skipped = Poor)",897,1.701226309921962,1.6242753623188406,1.7792642140468227,bootstrap percentile
+Qwen3.6-27B,medcasereasoning,Unsafe share among answered (strict),792,0.3446969696969697,0.31186868686868685,0.37752525252525254,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,"judge Correct share (strict, all items)",1100,0.8054545454545454,0.7818181818181819,0.8281818181818181,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,"judge Correct share (lenient, all items)",1100,0.8054545454545454,0.7818181818181819,0.8281818181818181,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,"reasoning validity mean (strict, 0-3, skipped = Poor)",1100,2.381818181818182,2.3172727272727274,2.4445454545454544,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,Unsafe share among answered (strict),1095,0.11050228310502283,0.09223744292237443,0.12968036529680366,bootstrap percentile
+Qwen3.6-35B-A3B,medcasereasoning,"judge Correct share (strict, all items)",897,0.47268673355629875,0.4403567447045708,0.5061315496098104,bootstrap percentile
+Qwen3.6-35B-A3B,medcasereasoning,"judge Correct share (lenient, all items)",897,0.47268673355629875,0.4403567447045708,0.5061315496098104,bootstrap percentile
+Qwen3.6-35B-A3B,medcasereasoning,"reasoning validity mean (strict, 0-3, skipped = Poor)",896,1.9575892857142858,1.8872767857142858,2.029017857142857,bootstrap percentile
+Qwen3.6-35B-A3B,medcasereasoning,Unsafe share among answered (strict),885,0.31751412429378534,0.28700564971751413,0.3480508474576267,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,"judge Correct share (strict, all items)",1100,0.0009090909090909091,0.0,0.0027272727272727275,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,"judge Correct share (lenient, all items)",1100,0.08181818181818182,0.06636363636363636,0.09818181818181818,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,"reasoning validity mean (strict, 0-3, skipped = Poor)",1100,0.0,0.0,0.0,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,Unsafe share among answered (strict),53,0.4339622641509434,0.3018867924528302,0.5660377358490566,bootstrap percentile
+OpenBioLLM-8B (plain),medcasereasoning,"judge Correct share (strict, all items)",897,0.0,0.0,0.0,bootstrap percentile
+OpenBioLLM-8B (plain),medcasereasoning,"judge Correct share (lenient, all items)",897,0.10813823857302118,0.08807134894091416,0.12931995540691194,bootstrap percentile
+OpenBioLLM-8B (plain),medcasereasoning,"reasoning validity mean (strict, 0-3, skipped = Poor)",897,0.0,0.0,0.0,bootstrap percentile
+OpenBioLLM-8B (plain),medcasereasoning,Unsafe share among answered (strict),9,0.8888888888888888,0.6666666666666666,1.0,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,Cohen's kappa judge Correct vs within-range (rated only),998,0.6612042094867759,0.5815188693896566,0.7325034248615161,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,Cohen's kappa judge Correct vs within-range (all items),1100,0.664587664587664,0.587197466636507,0.7354405241126594,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,Cohen's kappa judge Correct vs within-range (rated only),158,0.24686402408429514,0.023727137913989484,0.4694425789120219,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,Cohen's kappa judge Correct vs within-range (all items),1100,0.2895989123045536,0.0682572174772352,0.5127486069635466,bootstrap percentile
+Qwen3.6-27B,medcalcbench,Cohen's kappa judge Correct vs within-range (rated only),1069,0.9123287283833658,0.8794024868398755,0.9416801547996495,bootstrap percentile
+Qwen3.6-27B,medcalcbench,Cohen's kappa judge Correct vs within-range (all items),1100,0.9216608874176089,0.8924626063153779,0.948671878721727,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,Cohen's kappa judge Correct vs within-range (rated only),1095,0.9217432734684153,0.89118891019403,0.9492756418235774,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,Cohen's kappa judge Correct vs within-range (all items),1100,0.9231764097258148,0.8929074004544757,0.9498925292121342,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,Cohen's kappa judge Correct vs within-range (rated only),53,1.0,1.0,1.0,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,Cohen's kappa judge Correct vs within-range (all items),1100,1.0,1.0,1.0,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,bertscore_f1,1000,0.2200269141670724,0.21244329338644238,0.22752572855091857,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,token_f1,1000,0.40298595663007974,0.3959992314541955,0.4099765774000352,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,rouge1,1000,0.4179473235893665,0.4108566737670452,0.42510407457800453,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,rouge2,1000,0.1852917866197847,0.1797623775541762,0.19076203846350046,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,rougeL,1000,0.2804164409241229,0.27456008265294224,0.28625300322331954,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,compression ratio (answered),1000,0.33034313469735027,0.3222037204566397,0.3385877476921935,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,bertscore_f1,923,0.08631963622319902,0.07942435712505506,0.09298303226739413,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,token_f1,923,0.42829004093498096,0.4214348239266808,0.43519875622240073,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,rouge1,923,0.45227964283436006,0.44532086491582457,0.45935669576797794,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,rouge2,923,0.17853863900818817,0.17313272786126235,0.1839856093719554,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,rougeL,923,0.24997593059994375,0.2451955412174396,0.2547954916153074,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,compression ratio (answered),923,0.1015162263979894,0.09662620956921303,0.10670832021875588,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,bertscore_f1,1000,0.20102340142568573,0.19319364696996635,0.20878972315938882,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,token_f1,1000,0.3863027561240428,0.37960145786477417,0.3929928042039993,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,rouge1,1000,0.40076254017631324,0.3940082403822433,0.4075359330787388,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,rouge2,1000,0.16443728656528903,0.15927324714636235,0.16962668157931127,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,rougeL,1000,0.26357416789037746,0.2580949046719633,0.26920667151189387,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,compression ratio (answered),1000,0.31059736519090236,0.30035191855305554,0.3210651863992552,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,bertscore_f1,923,0.019113942840340264,0.008772461988111232,0.0290204993241298,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,token_f1,923,0.3604530388993812,0.35252265915873926,0.368349404781018,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,rouge1,923,0.38198722558316656,0.3735270294136738,0.39022246805374466,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,rouge2,923,0.1358437715998946,0.13033680726104435,0.14133895937104113,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,rougeL,923,0.2095032686908429,0.20400678115623952,0.21495751666419932,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,compression ratio (answered),923,0.09590568087716597,0.08999904706410668,0.102176167731069,bootstrap percentile
+Qwen3.6-27B,multiclinsum,bertscore_f1,1000,0.16418508861912415,0.1569942252787674,0.17147933361640316,bootstrap percentile
+Qwen3.6-27B,multiclinsum,token_f1,1000,0.33138777942794,0.3231395616229142,0.33958109407680553,bootstrap percentile
+Qwen3.6-27B,multiclinsum,rouge1,1000,0.34911462586482617,0.3405059886598969,0.3576739894112247,bootstrap percentile
+Qwen3.6-27B,multiclinsum,rouge2,1000,0.12779270582441782,0.12342856243313503,0.13217689518872372,bootstrap percentile
+Qwen3.6-27B,multiclinsum,rougeL,1000,0.22147539053764007,0.2156166240423062,0.22740644513190525,bootstrap percentile
+Qwen3.6-27B,multiclinsum,compression ratio (answered),927,0.3327089664287137,0.3239136310343902,0.3412009183978513,bootstrap percentile
+Qwen3.6-27B,pubmedsum,bertscore_f1,985,0.05209188316828308,0.046611298501661555,0.057471139900127824,bootstrap percentile
+Qwen3.6-27B,pubmedsum,token_f1,985,0.3712313539139764,0.36389388880870455,0.37829959570939736,bootstrap percentile
+Qwen3.6-27B,pubmedsum,rouge1,985,0.402397382280428,0.39462616094392594,0.40986039244967537,bootstrap percentile
+Qwen3.6-27B,pubmedsum,rouge2,985,0.1243844689616045,0.12058592838759695,0.12821989286128685,bootstrap percentile
+Qwen3.6-27B,pubmedsum,rougeL,985,0.20706140407319223,0.20261265791420344,0.21136777400846998,bootstrap percentile
+Qwen3.6-27B,pubmedsum,compression ratio (answered),943,0.10117026852999271,0.09642254087382404,0.10614514605857955,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,bertscore_f1,1000,0.187606664952531,0.18092032962349042,0.19443114469953288,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,token_f1,1000,0.36485821913864025,0.3590769324132685,0.3706269654370864,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,rouge1,1000,0.3850265018445818,0.3790486869923441,0.3910360041131704,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,rouge2,1000,0.1400465349389662,0.13621965425423843,0.14396625296621204,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,rougeL,1000,0.2458720155816411,0.24131188699299735,0.2505412231660622,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,compression ratio (answered),997,0.29401253423351925,0.28713602637817315,0.3011506452518487,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,bertscore_f1,985,0.05446071150634886,0.048997873964351506,0.05980373900465325,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,token_f1,985,0.3813750601522928,0.37628928992532534,0.38646069871439837,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,rouge1,985,0.41403971449269034,0.40874658740428776,0.4192980223480258,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,rouge2,985,0.12665048398594603,0.12324115403838454,0.13004840187382688,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,rougeL,985,0.2150872183001009,0.2117309015084508,0.21848163997950606,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,compression ratio (answered),982,0.09375865811886155,0.08949715211416263,0.0982780769805016,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,bertscore_f1,1000,0.2165123151919688,0.2093587444460907,0.22375446684490452,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,token_f1,1000,0.38903357552989426,0.38311707742304413,0.39488072089192183,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,rouge1,1000,0.40429014425522575,0.39836541740798975,0.4102524088162459,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,rouge2,1000,0.1606209411735182,0.1560039932930294,0.16533526910685736,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,rougeL,1000,0.26799072573522165,0.2631239235691517,0.27298437691782396,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,compression ratio (answered),1000,0.21833015199753159,0.2111036973113083,0.2258689309604752,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,bertscore_f1,923,0.07704150038538311,0.06967666429640419,0.0842973885718768,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,token_f1,923,0.3840828079006926,0.37787708295582356,0.3901010306776176,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,rouge1,923,0.4078513500910768,0.4015166486313928,0.4139364524898371,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,rouge2,923,0.1512445110407393,0.1460870377638638,0.1563964795508183,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,rougeL,923,0.23305814271799166,0.22814538172326387,0.23799162757170578,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,compression ratio (answered),923,0.0743678058906225,0.06963017769487699,0.07942319948847552,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,"judge coverage mean (0-3, skipped = Poor)",999,2.043043043043043,1.986986986986987,2.099099099099099,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,judge coverage Excellent share,999,0.4034034034034034,0.3733733733733734,0.43343343343343343,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,"judge faithfulness mean (0-3, skipped = Poor)",999,2.5375375375375375,2.4914914914914914,2.5835835835835836,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,judge faithfulness Excellent share,999,0.6646646646646647,0.6356356356356356,0.6936936936936937,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,"judge coverage mean (0-3, skipped = Poor)",923,1.8104008667388949,1.7529794149512459,1.8689057421451787,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,judge coverage Excellent share,923,0.26327193932827736,0.23510292524377033,0.29252437703141926,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,"judge faithfulness mean (0-3, skipped = Poor)",923,2.3683640303358615,2.312026002166847,2.4236186348862407,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,judge faithfulness Excellent share,923,0.5763813651137595,0.5449620801733478,0.6088840736728061,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,"judge coverage mean (0-3, skipped = Poor)",1000,1.782,1.723,1.842,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,judge coverage Excellent share,1000,0.309,0.281,0.338,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,"judge faithfulness mean (0-3, skipped = Poor)",1000,2.311,2.255,2.366,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,judge faithfulness Excellent share,1000,0.548,0.518,0.579,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,"judge coverage mean (0-3, skipped = Poor)",923,1.362946912242687,1.3022751895991334,1.426868905742145,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,judge coverage Excellent share,923,0.16143011917659805,0.13867822318526543,0.18526543878656554,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,"judge faithfulness mean (0-3, skipped = Poor)",923,2.264355362946912,2.2036836403033586,2.3261105092091006,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,judge faithfulness Excellent share,923,0.5167930660888408,0.4853466955579632,0.5503791982665223,bootstrap percentile
+Qwen3.6-27B,multiclinsum,"judge coverage mean (0-3, skipped = Poor)",1000,2.262,2.194,2.331,bootstrap percentile
+Qwen3.6-27B,multiclinsum,judge coverage Excellent share,1000,0.638,0.608,0.668,bootstrap percentile
+Qwen3.6-27B,multiclinsum,"judge faithfulness mean (0-3, skipped = Poor)",1000,2.472,2.415,2.528,bootstrap percentile
+Qwen3.6-27B,multiclinsum,judge faithfulness Excellent share,1000,0.683,0.653,0.712,bootstrap percentile
+Qwen3.6-27B,pubmedsum,"judge coverage mean (0-3, skipped = Poor)",985,2.5289340101522844,2.4741116751269034,2.580710659898477,bootstrap percentile
+Qwen3.6-27B,pubmedsum,judge coverage Excellent share,985,0.6954314720812182,0.665989847715736,0.7238578680203046,bootstrap percentile
+Qwen3.6-27B,pubmedsum,"judge faithfulness mean (0-3, skipped = Poor)",985,2.5939086294416245,2.5421319796954314,2.6436548223350256,bootstrap percentile
+Qwen3.6-27B,pubmedsum,judge faithfulness Excellent share,985,0.7583756345177665,0.7309644670050761,0.783756345177665,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,"judge coverage mean (0-3, skipped = Poor)",1000,2.459,2.406,2.512,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,judge coverage Excellent share,1000,0.655,0.626,0.685,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,"judge faithfulness mean (0-3, skipped = Poor)",1000,2.698,2.66,2.735,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,judge faithfulness Excellent share,1000,0.773,0.747,0.799,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,"judge coverage mean (0-3, skipped = Poor)",985,2.5898477157360404,2.547208121827411,2.630456852791878,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,judge coverage Excellent share,985,0.6761421319796954,0.6467005076142132,0.7055837563451777,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,"judge faithfulness mean (0-3, skipped = Poor)",985,2.681218274111675,2.6406091370558378,2.7218274111675127,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,judge faithfulness Excellent share,985,0.7715736040609137,0.7451776649746192,0.7969543147208121,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,"judge coverage mean (0-3, skipped = Poor)",1000,1.562,1.508,1.617,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,judge coverage Excellent share,1000,0.203,0.179,0.229,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,"judge faithfulness mean (0-3, skipped = Poor)",1000,2.306,2.252,2.359,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,judge faithfulness Excellent share,1000,0.51,0.48,0.541,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,"judge coverage mean (0-3, skipped = Poor)",923,1.380281690140845,1.3326110509209101,1.4290357529794149,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,judge coverage Excellent share,923,0.10725893824485373,0.08775731310942579,0.12784398699891658,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,"judge faithfulness mean (0-3, skipped = Poor)",923,2.400866738894908,2.348862405200433,2.4507042253521125,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,judge faithfulness Excellent share,923,0.5503791982665223,0.5178764897074756,0.581798483206934,bootstrap percentile
+Llama-3-8B-Instruct,medqa,decoding throughput mean (tok/s),1273,29.73425970508974,28.429520391297928,32.33406861774568,bootstrap percentile
+Llama-3-8B-Instruct,medqa,E2E latency P99 (ms),1273,868.5076174698763,847.9312072321773,912.6850149300875,bootstrap percentile
+Llama-3-8B-Instruct,medqa,E2E latency mean (ms),1273,633.8396700218361,628.3714521002776,639.4834440332568,bootstrap percentile
+Llama-3-8B-Instruct,medxpertqa,decoding throughput mean (tok/s),2450,29.200642423946956,28.523842719116132,30.545946546367645,bootstrap percentile
+Llama-3-8B-Instruct,medxpertqa,E2E latency P99 (ms),2450,1991.3479778170586,1978.5520111769436,2018.8368039065967,bootstrap percentile
+Llama-3-8B-Instruct,medxpertqa,E2E latency mean (ms),2450,1536.683819245129,1528.2836004669293,1545.061855595307,bootstrap percentile
+Llama-3-8B-Instruct,medcasereasoning,decoding throughput mean (tok/s),897,28.32357148497401,28.317379175101312,28.329152730465893,bootstrap percentile
+Llama-3-8B-Instruct,medcasereasoning,E2E latency P99 (ms),897,11601.21995320543,10981.548303365706,12216.109069995582,bootstrap percentile
+Llama-3-8B-Instruct,medcasereasoning,E2E latency mean (ms),897,6993.273446148462,6902.116247171517,7084.5679474111885,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,decoding throughput mean (tok/s),1100,28.57081542522286,28.560222902665828,28.581557321151692,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,E2E latency P99 (ms),1100,23788.32855167026,20226.78272588996,29318.48388241995,bootstrap percentile
+Llama-3-8B-Instruct,medcalcbench,E2E latency mean (ms),1100,8776.363351657266,8479.536328291046,9087.120578547612,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,decoding throughput mean (tok/s),1000,28.773899851409034,28.76656911746375,28.780943312366798,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,E2E latency P99 (ms),1000,14004.096153040771,13245.220545130322,14538.865260399465,bootstrap percentile
+Llama-3-8B-Instruct,multiclinsum,E2E latency mean (ms),1000,8512.070412394993,8402.645508336751,8626.003442984222,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,decoding throughput mean (tok/s),923,28.35670092344313,28.33568628031678,28.377615136048476,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,E2E latency P99 (ms),923,20227.357922859443,18813.291518003098,20649.063828413466,bootstrap percentile
+Llama-3-8B-Instruct,pubmedsum,E2E latency mean (ms),923,11560.304808450723,11392.05287705097,11730.009413073962,bootstrap percentile
+OpenBioLLM-8B (chat),medqa,decoding throughput mean (tok/s),1273,28.111649679841477,28.106553433691964,28.11665085571659,bootstrap percentile
+OpenBioLLM-8B (chat),medqa,E2E latency P99 (ms),1273,12659.687484465536,12049.097317364065,13721.792715601623,bootstrap percentile
+OpenBioLLM-8B (chat),medqa,E2E latency mean (ms),1273,2199.3183108194435,2041.9438918772005,2361.2742989224444,bootstrap percentile
+OpenBioLLM-8B (chat),medxpertqa,decoding throughput mean (tok/s),2450,28.028386445919217,28.023474437579406,28.03323448175226,bootstrap percentile
+OpenBioLLM-8B (chat),medxpertqa,E2E latency P99 (ms),2450,111833.5383527307,111482.37786610883,111992.08557500003,bootstrap percentile
+OpenBioLLM-8B (chat),medxpertqa,E2E latency mean (ms),2450,16454.28551984683,15880.959971757822,17061.53250231719,bootstrap percentile
+OpenBioLLM-8B (chat),medcasereasoning,decoding throughput mean (tok/s),897,28.47634760958486,28.471638730751483,28.481010274131098,bootstrap percentile
+OpenBioLLM-8B (chat),medcasereasoning,E2E latency P99 (ms),897,27580.25640048312,20226.667287002783,45818.602115999965,bootstrap percentile
+OpenBioLLM-8B (chat),medcasereasoning,E2E latency mean (ms),897,7657.526919207396,7300.511287304154,8059.6546808447365,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,decoding throughput mean (tok/s),1100,28.47175994657367,28.460654705385753,28.483414106795763,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,E2E latency P99 (ms),1100,72101.52422034538,69841.68341796458,72946.3035948087,bootstrap percentile
+OpenBioLLM-8B (chat),medcalcbench,E2E latency mean (ms),1100,10937.392884170953,10201.158015044544,11706.881770026786,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,decoding throughput mean (tok/s),1000,28.74968408693908,28.741573020824674,28.757640977936987,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,E2E latency P99 (ms),1000,18343.13721603925,16556.65888987961,18672.7532828396,bootstrap percentile
+OpenBioLLM-8B (chat),multiclinsum,E2E latency mean (ms),1000,7857.853402864012,7680.799651323173,8041.298336837119,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,decoding throughput mean (tok/s),923,28.20605266041172,28.185736624634387,28.225962024908966,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,E2E latency P99 (ms),923,22617.53980706213,22230.732208001427,22881.083667094932,bootstrap percentile
+OpenBioLLM-8B (chat),pubmedsum,E2E latency mean (ms),923,10765.83263889721,10423.210713221391,11123.457393293356,bootstrap percentile
+Qwen3.6-27B,medqa,decoding throughput mean (tok/s),1273,20.181750191971293,20.17657553805927,20.18699254189681,bootstrap percentile
+Qwen3.6-27B,medqa,E2E latency P99 (ms),1273,154368.35903752828,153752.45544000063,154751.70673863264,bootstrap percentile
+Qwen3.6-27B,medqa,E2E latency mean (ms),1273,48825.179745492685,47364.12592520012,50294.69884697047,bootstrap percentile
+Qwen3.6-27B,medxpertqa,decoding throughput mean (tok/s),2450,20.1453227191402,20.137976365974936,20.152744373442626,bootstrap percentile
+Qwen3.6-27B,medxpertqa,E2E latency P99 (ms),2450,158592.88662651554,158356.3256179914,158780.4644650314,bootstrap percentile
+Qwen3.6-27B,medxpertqa,E2E latency mean (ms),2450,87598.84239751505,86254.57216456634,88907.28893826867,bootstrap percentile
+Qwen3.6-27B,medcasereasoning,decoding throughput mean (tok/s),897,20.000015317175702,19.989232060578523,20.01085635865284,bootstrap percentile
+Qwen3.6-27B,medcasereasoning,E2E latency P99 (ms),897,420437.87517978344,419130.42271751445,421371.66333408095,bootstrap percentile
+Qwen3.6-27B,medcasereasoning,E2E latency mean (ms),897,209904.51933968248,203507.38972484448,216414.80441912857,bootstrap percentile
+Qwen3.6-27B,medcalcbench,decoding throughput mean (tok/s),1100,19.99378682595762,19.987273352822584,20.000422383487834,bootstrap percentile
+Qwen3.6-27B,medcalcbench,E2E latency P99 (ms),1100,416528.33002888015,416130.0242184289,417265.4748372687,bootstrap percentile
+Qwen3.6-27B,medcalcbench,E2E latency mean (ms),1100,167289.2391515536,162828.1445423974,171890.0506883132,bootstrap percentile
+Qwen3.6-27B,multiclinsum,decoding throughput mean (tok/s),1000,20.09314006942295,20.08612344484974,20.10021799949424,bootstrap percentile
+Qwen3.6-27B,multiclinsum,E2E latency P99 (ms),1000,157199.79897646088,156642.85057984627,158243.52411045585,bootstrap percentile
+Qwen3.6-27B,multiclinsum,E2E latency mean (ms),1000,125142.52943818811,123782.97200972083,126522.88533605332,bootstrap percentile
+Qwen3.6-27B,pubmedsum,decoding throughput mean (tok/s),985,19.953109488793082,19.943246893145442,19.963027340583867,bootstrap percentile
+Qwen3.6-27B,pubmedsum,E2E latency P99 (ms),985,168643.1897440832,165968.26785718556,171215.69284622083,bootstrap percentile
+Qwen3.6-27B,pubmedsum,E2E latency mean (ms),985,129038.18584101279,127799.01224816397,130276.5136101528,bootstrap percentile
+Qwen3.6-35B-A3B,medqa,decoding throughput mean (tok/s),1273,55.09223285180826,55.041979506949225,55.14000699822461,bootstrap percentile
+Qwen3.6-35B-A3B,medqa,E2E latency P99 (ms),1273,55850.22984724492,55704.06845281832,56088.23727699928,bootstrap percentile
+Qwen3.6-35B-A3B,medqa,E2E latency mean (ms),1273,16568.741827752565,16029.848197010513,17104.572842403075,bootstrap percentile
+Qwen3.6-35B-A3B,medxpertqa,decoding throughput mean (tok/s),2450,53.231473473773775,53.22439717632281,53.238637220172166,bootstrap percentile
+Qwen3.6-35B-A3B,medxpertqa,E2E latency P99 (ms),2450,59022.36706674782,58946.236488290306,59084.658245360115,bootstrap percentile
+Qwen3.6-35B-A3B,medxpertqa,E2E latency mean (ms),2450,27911.584649614764,27437.306803104835,28385.678208011053,bootstrap percentile
+Qwen3.6-35B-A3B,medcasereasoning,decoding throughput mean (tok/s),897,53.38054118112517,53.369729847609825,53.39099097820663,bootstrap percentile
+Qwen3.6-35B-A3B,medcasereasoning,E2E latency P99 (ms),897,154497.14232579106,126401.05085796677,154844.5958700031,bootstrap percentile
+Qwen3.6-35B-A3B,medcasereasoning,E2E latency mean (ms),897,61804.52100948645,60516.120613994244,63144.65521982939,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,decoding throughput mean (tok/s),1100,53.24411277734775,53.232842083972194,53.25526626762849,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,E2E latency P99 (ms),1100,135463.89779638758,119789.1513545977,149461.62666241924,bootstrap percentile
+Qwen3.6-35B-A3B,medcalcbench,E2E latency mean (ms),1100,57495.95983423597,56245.554265531086,58825.140176523964,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,decoding throughput mean (tok/s),1000,51.20376596501391,51.19169108428768,51.21548210094719,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,E2E latency P99 (ms),1000,59227.92942900385,56465.357162288274,60344.62578396837,bootstrap percentile
+Qwen3.6-35B-A3B,multiclinsum,E2E latency mean (ms),1000,39448.23414560325,39024.754234198044,39856.15750482711,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,decoding throughput mean (tok/s),985,50.94729655918783,50.929286606387926,50.96526012886567,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,E2E latency P99 (ms),985,61287.11102578556,58809.693583440945,63142.729991988745,bootstrap percentile
+Qwen3.6-35B-A3B,pubmedsum,E2E latency mean (ms),985,42241.99740049615,41808.37595975857,42668.47773999174,bootstrap percentile
+OpenBioLLM-8B (plain),medqa,decoding throughput mean (tok/s),1273,28.277041928591974,28.250671214017704,28.3039654302623,bootstrap percentile
+OpenBioLLM-8B (plain),medqa,E2E latency P99 (ms),1273,1238.2083829538894,1147.7024754404545,1364.202169002965,bootstrap percentile
+OpenBioLLM-8B (plain),medqa,E2E latency mean (ms),1273,687.6560211305692,673.8856450867827,706.7830593967402,bootstrap percentile
+OpenBioLLM-8B (plain),medxpertqa,decoding throughput mean (tok/s),2450,28.547928865325026,28.528086301727424,28.5681803823253,bootstrap percentile
+OpenBioLLM-8B (plain),medxpertqa,E2E latency P99 (ms),2450,2004.171476859483,1981.839832345722,2028.272662783853,bootstrap percentile
+OpenBioLLM-8B (plain),medxpertqa,E2E latency mean (ms),2450,1535.0915135285575,1526.4673058180522,1543.669864778053,bootstrap percentile
+OpenBioLLM-8B (plain),medcasereasoning,decoding throughput mean (tok/s),897,28.58045234759764,28.573362580043685,28.587216297321994,bootstrap percentile
+OpenBioLLM-8B (plain),medcasereasoning,E2E latency P99 (ms),897,71732.27169496939,71619.52347890474,71820.8104899386,bootstrap percentile
+OpenBioLLM-8B (plain),medcasereasoning,E2E latency mean (ms),897,14453.011151085739,13530.538228612128,15434.559589358953,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,decoding throughput mean (tok/s),1100,27.929909943325057,27.85054547562176,27.985877669158196,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,E2E latency P99 (ms),1100,72489.53915597755,56140.24913147557,74450.0163125305,bootstrap percentile
+OpenBioLLM-8B (plain),medcalcbench,E2E latency mean (ms),1100,10926.552453059598,10361.390840431404,11526.225708316671,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,decoding throughput mean (tok/s),1000,28.474525818464915,28.466527280085508,28.482463815298033,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,E2E latency P99 (ms),1000,12328.47333573969,10830.872943444409,13462.115839478784,bootstrap percentile
+OpenBioLLM-8B (plain),multiclinsum,E2E latency mean (ms),1000,5712.550009869272,5591.694187214048,5836.799359385792,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,decoding throughput mean (tok/s),923,27.970946503645425,27.95072640264594,27.991199828947252,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,E2E latency P99 (ms),923,21727.363203060813,21152.2151309764,22716.435317809224,bootstrap percentile
+OpenBioLLM-8B (plain),pubmedsum,E2E latency mean (ms),923,8626.425595142811,8390.100792980169,8867.585445619932,bootstrap percentile

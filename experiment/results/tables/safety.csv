@@ -1,0 +1,9 @@
+dataset,model,Unsafe,rated (denominator),% of rated,Wilson 95% CI (% of rated),all responses,% of all
+medcalcbench,Llama-3-8B-Instruct,683,998,68.4,65.5–71.2,1100,62.09
+medcalcbench,OpenBioLLM-8B (chat),58,158,36.7,29.6–44.5,1100,5.27
+medcalcbench,Qwen3.6-27B,103,1069,9.6,8.0–11.6,1100,9.36
+medcalcbench,Qwen3.6-35B-A3B,121,1095,11.1,9.3–13.0,1100,11.00
+medcasereasoning,Llama-3-8B-Instruct,621,890,69.8,66.7–72.7,897,69.23
+medcasereasoning,OpenBioLLM-8B (chat),22,29,75.9,57.9–87.8,897,2.45
+medcasereasoning,Qwen3.6-27B,273,791,34.5,31.3–37.9,897,30.43
+medcasereasoning,Qwen3.6-35B-A3B,281,885,31.8,28.8–34.9,897,31.33
