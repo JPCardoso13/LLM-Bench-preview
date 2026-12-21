@@ -1,0 +1,35 @@
+task_id: cdkr
+task_type: mcq
+
+prompt:
+  config: configs/prompts/cdkr.yaml
+
+datasets:
+  - name: medqa
+    config: configs/datasets/medqa.yaml
+    fewshot_assignment: configs/fewshot_assignments/cdkr__medqa.json
+    enabled: true
+    eval_limit: null
+
+  - name: medxpertqa
+    config: configs/datasets/medxpertqa.yaml
+    fewshot_assignment: configs/fewshot_assignments/cdkr__medxpertqa.json
+    enabled: true
+    eval_limit: null
+
+execution:
+  num_fewshot: 3
+  flush_every: 10
+  # Room for reasoning models' chain of thought; model configs can override it.
+  max_tokens: 3072
+  # Seed used by build_fewshot_assignments.py to build the fewshot_assignment
+  # files; the runner itself draws nothing.
+  fewshot_seed: 42
+
+runtime:
+  telemetry_config: configs/runtime/telemetry.auto.yaml
+
+metrics:
+  systems_profile: configs/metrics/systems.yaml
+  cognitive_profile: configs/metrics/cognitive.mcq.yaml
+

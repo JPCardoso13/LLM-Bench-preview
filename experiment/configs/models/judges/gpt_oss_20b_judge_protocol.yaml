@@ -1,0 +1,20 @@
+engine: vllm
+model_id: openai/gpt-oss-20b
+revision: 6cee5e81ee83917806bbde320786a8fb61efebee
+temperature: 0.0
+reasoning_effort: medium
+backend_api: openai_compatible
+# ~12.8GB of MXFP4 weights; TP=2 (~6.4GB/GPU) leaves room for the KV cache.
+tensor_parallel_size: 2
+max_model_len: 16384
+gpu_memory_utilization: 0.90
+# CUDA graph capture ran out of memory during warm-up.
+enforce_eager: true
+# Covers downloading the weights on a first start.
+startup_timeout_s: 5400
+# Room for the reasoning before the JSON verdict; judge/judge_protocol_run.py
+# can override it with --max-tokens.
+max_tokens: 8192
+# Parallel judge requests; vLLM batches up to max_num_seqs of them at once.
+concurrency: 16
+max_num_seqs: 16

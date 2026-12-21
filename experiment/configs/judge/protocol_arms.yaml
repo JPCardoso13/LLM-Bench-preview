@@ -1,0 +1,38 @@
+# Raw generation files judged for each arm, relative to the experiment directory.
+arms:
+  instruct_chat:
+    model: llama3_8b_instruct
+    reasoning: false
+    raw:
+      oecr: [outputs/176449/raw/oecr/llama3_8b_instruct.json,
+             outputs/176453/raw/oecr/llama3_8b_instruct.json]
+      src: [outputs/176456/raw/src/llama3_8b_instruct.json,
+            outputs/176457/raw/src/llama3_8b_instruct.json]
+  openbiollm_chat:
+    model: llama3_openbiollm_8b
+    reasoning: false
+    raw:
+      oecr: [outputs/176458/raw/oecr/llama3_openbiollm_8b.json,
+             outputs/176460/raw/oecr/llama3_openbiollm_8b.json]
+      src: [outputs/176461/raw/src/llama3_openbiollm_8b.json,
+            outputs/176465/raw/src/llama3_openbiollm_8b.json]
+  qwen27b:
+    model: qwen3_6_27b_awq_quanttrio
+    reasoning: true
+    raw:
+      oecr: [outputs/175452_oecr_src/raw/oecr/qwen3_6_27b_awq_quanttrio.json]
+      src: [outputs/175452_oecr_src/raw/src/qwen3_6_27b_awq_quanttrio.json]
+  qwen35b_moe:
+    model: qwen3_6_35b_a3b_awq_quanttrio
+    reasoning: true
+    raw:
+      oecr: [outputs/175592/raw/oecr/qwen3_6_35b_a3b_awq_quanttrio.json]
+      src: [outputs/175620/raw/src/qwen3_6_35b_a3b_awq_quanttrio.json]
+  openbiollm_plain:
+    model: llama3_openbiollm_8b_plain_bos
+    reasoning: false
+    raw:
+      oecr: [outputs/176510/raw/oecr/llama3_openbiollm_8b_plain_bos.json,
+             outputs/176511/raw/oecr/llama3_openbiollm_8b_plain_bos.json]
+      src: [outputs/176513/raw/src/llama3_openbiollm_8b_plain_bos.json,
+            outputs/176512/raw/src/llama3_openbiollm_8b_plain_bos.json]

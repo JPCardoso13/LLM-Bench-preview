@@ -1,0 +1,17 @@
+source:
+  name: "medqa"
+  hub_path: "GBaker/MedQA-USMLE-4-options"
+  revision: "0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18"
+
+splits:
+  eval: "test"
+  fewshot: "train"
+
+schema: "MCQSample"
+
+mapping:
+  question: "question"
+  options: "options"
+  answer_idx: "answer_idx"
+  grouping:
+    meta_info: "meta_info"

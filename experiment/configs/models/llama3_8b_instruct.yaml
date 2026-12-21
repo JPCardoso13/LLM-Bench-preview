@@ -1,0 +1,32 @@
+engine: vllm
+model_id: meta-llama/Meta-Llama-3-8B-Instruct
+# Hub commit the weights, config and tokenizer are loaded from.
+revision: 8afb486c1db24fe5011ec46dfbe5b5dccdb575c2
+backend_api: openai_compatible
+# ~16GB of BF16 weights leave no KV-cache room on one 16GB GPU; TP=2 gives ~8GB/GPU.
+tensor_parallel_size: 2
+# The same template file as llama3_openbiollm_8b.yaml, so both Llama models
+# get byte-identical prompts. It is this model's own chat_template.
+chat_template: configs/chat_templates/llama3_instruct.jinja
+# The template's end-of-turn token; the orchestrator asserts at startup that
+# its id is in stop_token_ids.
+end_of_turn_token: "<|eot_id|>"
+# Sent with every request: <|end_of_text|>, <|start_header_id|>,
+# <|end_header_id|>, <|eom_id|>, <|eot_id|>. The same set for both Llama
+# models (see llama3_openbiollm_8b.yaml for why OpenBioLLM needs all five).
+stop_token_ids: [128001, 128006, 128007, 128008, 128009]
+# Off, so time to first token always includes the full prefill.
+enable_prefix_caching: false
+# The model's max_position_embeddings.
+max_model_len: 8192
+gpu_memory_utilization: 0.90
+enforce_eager: false
+# Covers downloading the weights on a first start.
+startup_timeout_s: 5400
+# Completion budget per task (overrides the task's execution.max_tokens).
+# OECR is 2000 because MedCalcBench's longest prompt is 6158 tokens: 6158 +
+# 2000 fits the 8192 context, so no OECR sample is rejected.
+max_tokens:
+  cdkr: 3072
+  oecr: 2000
+  src: 512

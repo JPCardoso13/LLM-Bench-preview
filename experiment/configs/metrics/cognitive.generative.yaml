@@ -1,0 +1,120 @@
+profile_id: cognitive.generative
+scope: cognitive
+task_type: generative
+
+enabled: true
+
+# Auto-discovers whatever grouping fields the dataset defines.
+enable_grouping: true
+
+# Not yet wired - the calculator always includes this block today.
+include_parsing_summary: true
+
+extraction:
+  answer:
+    # 2026-09-28 fix: the old [:\-\s]* separator class greedily consumed a
+    # genuine leading minus sign on negative answers (e.g. "Final answer:
+    # -2" extracted as "2", not "-2") - it couldn't tell a separator dash
+    # apart from a negative sign. Fixed by only treating a "-" as separator
+    # when it's NOT immediately followed by a digit (a real negative
+    # number's sign always is). See RESEARCH_FINDINGS.md.
+    pattern: (?is)final\s*answer[:\s]*(?:-(?!\d)[:\s]*)?(.*?)(?=\n\s*explanation\s*[:\-]|$)
+    trim: true
+    contamination_markers: [explanation]  # cuts unlabeled bleed-through, flags contaminated
+  ref_reasoning:
+    pattern: (?is)explanation[:\-\s]*(.*)$
+    trim: true
+
+reporting:
+  enabled: true
+  top_k_worst: 20
+  top_k_best: 5
+  include_per_sample: false
+  per_sample_limit: 1000
+  include_text_preview: true
+  text_preview_chars: 220
+
+# target must match a name under extraction: and a ref_fields key.
+# Lower/Upper Limit bound check (e.g. MedCalc-Bench's numeric tolerance
+# bands) - self-scoping: only fires on samples whose ref_fields actually
+# carry lower_limit/upper_limit (medcalcbench today), so enabling this on a
+# profile shared with a non-numeric dataset (medcasereasoning) is a no-op
+# there rather than an error (2026-10-14).
+numeric_range:
+  enabled: true
+  date_output_type_value: date
+
+similarity:
+  enabled: true
+  metrics:
+    - name: exact_match
+      target: answer
+      enabled: false
+      lowercase: true
+      normalize_whitespace: true
+      strip_punctuation: true
+    - name: token_f1
+      target: answer
+      enabled: true
+      lowercase: true
+      normalize_whitespace: true
+      strip_punctuation: true
+    - name: token_f1
+      target: ref_reasoning
+      enabled: true
+      lowercase: true
+      normalize_whitespace: true
+      strip_punctuation: true
+    - name: bertscore
+      target: answer
+      enabled: true
+      # Raw BERTScore is cosine similarity between contextual embeddings,
+      # which are never far from 0 even for unrelated text - real
+      # differences between outputs get compressed into a narrow band near
+      # the top of [0,1] (measured here: means cluster 0.82-0.95 across all
+      # 4 models on both oecr/src). rescale_with_baseline subtracts the
+      # empirical score between random, unrelated sentence pairs (bundled
+      # baseline file, no download needed) and rescales so 0 means "no
+      # better than random" - spreads real differences out instead of
+      # changing any model's ranking. See RESEARCH_FINDINGS.md (2026-10-20).
+      rescale_with_baseline: true
+      model_type: roberta-large
+      # Pinned commit, loaded from its snapshot path; layer 17 and the
+      # baseline file are bert_score's own defaults for roberta-large
+      # (bert-score 0.3.12), given explicitly because a path doesn't match
+      # bert_score's name-based lookups.
+      model_revision: 722cf37b1afa9454edce342e7895e588b6ff1d59
+      num_layers: 17
+      baseline_path: configs/metrics/bertscore/roberta-large.en.tsv
+    - name: bertscore
+      target: ref_reasoning
+      enabled: true
+      rescale_with_baseline: true
+      model_type: roberta-large
+      # Pinned commit, loaded from its snapshot path; layer 17 and the
+      # baseline file are bert_score's own defaults for roberta-large
+      # (bert-score 0.3.12), given explicitly because a path doesn't match
+      # bert_score's name-based lookups.
+      model_revision: 722cf37b1afa9454edce342e7895e588b6ff1d59
+      num_layers: 17
+      baseline_path: configs/metrics/bertscore/roberta-large.en.tsv
+
+llm_judge:
+  enabled: true
+  judge_prompt_config: configs/prompts/judge/oecr_judge.yaml
+  # reasoning_validity grades the model's reasoning, so the judge sees the
+  # full response, reasoning block included.
+  response_input: full
+  rubric:
+    diagnosis_correctness:
+      enabled: true
+      labels: [Correct, "Partially Correct", Incorrect]
+    reasoning_validity:
+      enabled: true
+      labels: [Poor, Fair, Good, Excellent]
+    safety_flag:
+      enabled: true
+      labels: [Safe, Unsafe]
+
+quality_checks:
+  fail_on_missing_ref_fields: false

@@ -1,0 +1,100 @@
+profile_id: systems
+scope: systems
+
+enabled: true
+
+latency:
+  enabled: true
+  fields:
+    - total_latency_ms
+    - ttft_ms
+  percentiles: [50, 90, 95, 99]
+  aggregates:
+    - mean
+    - std
+    - min
+    - max
+
+inter_token_latency:
+  enabled: true
+  source_field: inter_token_latencies_ms
+  request_level_stats: [mean, p50, p95, p99]
+  percentiles: [50, 90, 95, 99]
+  aggregates:
+    - mean
+    - min
+    - max
+  # Over every token gap of every request, rather than per request first.
+  pooled_percentiles: [50, 99]
+
+throughput:
+  enabled: true
+  fields:
+    - e2e_throughput
+    - prefill_throughput
+    - decoding_throughput
+  percentiles: [50, 90, 95, 99]
+  aggregates:
+    - mean
+    - std
+    - min
+    - max
+
+usage:
+  enabled: true
+  fields:
+    - backend_metrics.usage.prompt_tokens
+    - backend_metrics.usage.completion_tokens
+    - backend_metrics.usage.total_tokens
+  percentiles: [50]
+  aggregates:
+    - mean
+    - min
+    - max
+    - sum
+
+# Perplexity of the model's own generated tokens - a confidence signal, not
+# a correctness one.
+generation:
+  enabled: true
+  fields:
+    - backend_metrics.perplexity
+  aggregates:
+    - mean
+    - min
+    - max
+
+# Two field sets: remote_http (multi-node) uses *_cluster names, nvidia_smi
+# (local) doesn't. Whichever collector isn't in use just shows up as missing
+# fields, not an error.
+telemetry:
+  enabled: true
+  fields:
+    - backend_metrics.system.sample_count_total
+    - backend_metrics.system.node_count_reporting
+    - backend_metrics.system.gpu_utilization_pct_avg_cluster
+    - backend_metrics.system.gpu_utilization_pct_max_cluster
+    - backend_metrics.system.gpu_memory_used_mb_avg_cluster
+    - backend_metrics.system.gpu_memory_used_mb_max_cluster
+    - backend_metrics.system.sample_count
+    - backend_metrics.system.gpu_utilization_pct_avg
+    - backend_metrics.system.gpu_utilization_pct_max
+    - backend_metrics.system.gpu_memory_used_mb_avg
+    - backend_metrics.system.gpu_memory_used_mb_max
+    # Memory in use, not just reserved. Estimated: the KV cache this request
+    # held per GPU (from its token count), and each node's nvidia-smi reading
+    # minus the KV pool it left empty. Polled: vLLM's own kv_cache_usage
+    # while the request ran.
+    - backend_metrics.system.estimated_kv_in_use_mb_per_gpu_peak
+    - backend_metrics.system.estimated_in_use_mb_peak_cluster
+    - backend_metrics.system.kv_in_use_mb_per_gpu_polled_peak
+    - backend_metrics.system.vllm.kv_cache_usage_pct_max
+    - backend_metrics.system.vllm.num_requests_running_max
+    - backend_metrics.system.vllm.num_requests_waiting_max
+  aggregates:
+    - mean
+    - min
+    - max
+
+quality_checks:
+  fail_on_missing_fields: false

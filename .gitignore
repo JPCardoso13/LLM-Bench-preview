@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.env
+*.sif
+.cache/
+experiment/outputs/
+experiment/logs/
+experiment/data/
+experiment/tmp/

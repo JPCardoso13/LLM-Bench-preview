@@ -1,0 +1,22 @@
+source:
+  name: "medxpertqa"
+  hub_path: "TsinghuaC3I/MedXpertQA"
+  revision: "7e7c465a68eb2b866926bfa59c8c9d17a8daba65"
+  subset: "Text"
+
+splits:
+  eval: "test"
+  fewshot: "dev"
+
+schema: "MCQSample"
+
+mapping:
+  id: "id"
+  question: "question"
+  options: "options"
+  answer_idx: "label"
+  grouping:
+    body_system: "body_system"
+  metadata:
+    medical_task: "medical_task"
+    question_type: "question_type"

@@ -1,0 +1,20 @@
+engine: vllm
+model_id: QuantTrio/Qwen3.6-35B-A3B-AWQ
+# Hub commit the weights, config and tokenizer are loaded from.
+revision: 119886a1072372348f73ef0df2d801cdcc0f455b
+backend_api: openai_compatible
+# Emits a <think>...</think> block before answering.
+reasoning: true
+# ~22GB of AWQ weights; TP=2 gives ~11GB/GPU.
+tensor_parallel_size: 2
+max_model_len: 16384
+gpu_memory_utilization: 0.90
+enforce_eager: false
+trust_remote_code: true
+# Covers downloading the weights on a first start.
+startup_timeout_s: 7200
+# Completion budget per task (overrides the task's execution.max_tokens).
+max_tokens:
+  cdkr: 3072
+  oecr: 8192
+  src: 3072

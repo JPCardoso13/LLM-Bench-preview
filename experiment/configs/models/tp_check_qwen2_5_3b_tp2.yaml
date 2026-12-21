@@ -1,0 +1,13 @@
+# Tensor-parallel check: the same model at TP=1 (one node) and TP=2 (two nodes).
+engine: vllm
+model_id: Qwen/Qwen2.5-3B-Instruct
+backend_api: openai_compatible
+tensor_parallel_size: 2
+max_model_len: 8192
+gpu_memory_utilization: 0.90
+enable_prefix_caching: false
+enforce_eager: false
+startup_timeout_s: 1800
+max_tokens:
+  oecr: 1024
+  cdkr: 16

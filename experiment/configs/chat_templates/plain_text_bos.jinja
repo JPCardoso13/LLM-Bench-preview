@@ -1,0 +1,3 @@
+{#- As plain_text.jinja, but starting with the BOS token
+   (<|begin_of_text|>), as in pretraining. OpenBioLLM diagnostic (V2b). #}
+{{- bos_token }}{%- for message in messages %}{% if not loop.first %}{{ '\n\n' }}{% endif %}{{ message['content'] | trim }}{% endfor %}

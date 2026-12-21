@@ -1,0 +1,38 @@
+engine: vllm
+model_id: aaditya/Llama3-OpenBioLLM-8B
+# Hub commit the weights, config and tokenizer are loaded from.
+revision: 70d6bb521cab6ca755b675ade38831eedf89d31c
+backend_api: openai_compatible
+# Biomedical fine-tune of the base model meta-llama/Meta-Llama-3-8B (not of
+# Instruct; see its model card and config.json). Same architecture as
+# llama3_8b_instruct.yaml (32 attention heads / 8 KV heads, ~16GB BF16) and
+# the same TP=2 sizing.
+tensor_parallel_size: 2
+# This tokenizer ships no chat_template, and vLLM/transformers >=4.44 refuse
+# to fall back to an implicit default, so serving fails without one. The
+# model card says to use "the exact chat template provided by Llama-3
+# instruct version", which is this file.
+chat_template: configs/chat_templates/llama3_instruct.jinja
+# The template's end-of-turn token; the orchestrator asserts at startup that
+# its id is in stop_token_ids.
+end_of_turn_token: "<|eot_id|>"
+# Sent with every request. This model's generation_config lists only 128001
+# as EOS, so without this vLLM would not stop at <|eot_id|> (128009). Its
+# lm_head rows for 128006-128009 are near-identical (inherited untrained from
+# the base model), so any of the four can end a turn; all four stop it.
+stop_token_ids: [128001, 128006, 128007, 128008, 128009]
+# Off, so time to first token always includes the full prefill.
+enable_prefix_caching: false
+# The model's max_position_embeddings.
+max_model_len: 8192
+gpu_memory_utilization: 0.90
+enforce_eager: false
+# Covers downloading the weights on a first start.
+startup_timeout_s: 5400
+# Completion budget per task (overrides the task's execution.max_tokens).
+# OECR is 2000 because MedCalcBench's longest prompt is 6158 tokens: 6158 +
+# 2000 fits the 8192 context, so no OECR sample is rejected.
+max_tokens:
+  cdkr: 3072
+  oecr: 2000
+  src: 512

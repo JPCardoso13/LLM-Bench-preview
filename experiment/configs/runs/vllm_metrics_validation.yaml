@@ -1,0 +1,6 @@
+tasks:
+  - validation/cdkr
+  - validation/oecr
+
+models:
+  - llama3_8b_instruct

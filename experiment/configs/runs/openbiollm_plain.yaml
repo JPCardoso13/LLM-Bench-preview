@@ -1,0 +1,13 @@
+# OpenBioLLM-8B without its chat template, with everything else as in main.yaml.
+tasks:
+  - cdkr
+  - oecr
+  - src
+
+models:
+  - llama3_openbiollm_8b_plain_bos
+
+local_data_files:
+  - datasets/medcasereasoning/formatted_diagnoses_test.jsonl
+  - datasets/medcasereasoning/formatted_diagnoses_val.jsonl
+  - datasets/medcasereasoning/preprocess.py

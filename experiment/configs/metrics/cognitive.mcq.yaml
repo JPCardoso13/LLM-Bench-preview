@@ -1,0 +1,43 @@
+profile_id: cognitive.mcq
+scope: cognitive
+task_type: mcq
+
+enabled: true
+
+# Auto-discovers whatever grouping fields the dataset defines.
+enable_grouping: true
+
+# Parsing always runs; this only toggles whether success/failure counts are reported.
+include_parsing_summary: true
+
+extraction:
+  # The letter must be followed by ")" or punctuation/end of line, so the
+  # word "a" in "answer a question" is not read as option A.
+  answer_patterns:
+    - 'final\s+answer\s*(?:is|was)?\s*[:\-]?\s*\(?\s*([A-J])(?:\)|(?=[.,:;\n]|$))'
+    - 'answer\s*(?:is|was)?\s*[:\-]?\s*\(?\s*([A-J])(?:\)|(?=[.,:;\n]|$))'
+    - 'option\s*(?:is|was)?\s*[:\-]?\s*\(?\s*([A-J])(?:\)|(?=[.,:;\n]|$))'
+    - '^\s*\(?\s*([A-J])\s*\)?\s*$'
+
+reporting:
+  enabled: true
+  top_k_worst: 20
+  top_k_best: 5
+  include_per_sample: false
+  per_sample_limit: 1000
+  include_text_preview: true
+  text_preview_chars: 220
+
+mcq:
+  enabled: true
+  accuracy: true
+  precision: true  # averaging is hard-coded to macro
+  recall: true
+  f1: true
+  label_bias: true  # predicted vs. correct letter distribution
+
+llm_judge:
+  enabled: false
+
+quality_checks:
+  fail_on_missing_ref_fields: false

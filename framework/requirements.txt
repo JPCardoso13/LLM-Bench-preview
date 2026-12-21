@@ -1,0 +1,15 @@
+vllm==0.17.0
+accelerate
+requests
+pydantic
+datasets
+jinja2
+rouge-score>=0.1.2
+bert-score>=0.3.13
+# Within the range vllm 0.17.0 requires.
+openai==2.24.0
+pyyaml==6.0.3
+tqdm==4.68.4
+pandas==2.3.3
+matplotlib==3.10.9
+tabulate==0.10.0

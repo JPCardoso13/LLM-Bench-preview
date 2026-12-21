@@ -1,0 +1,9 @@
+# Tensor-parallel check: one job per model, with NODES=1 for tp1 and NODES=2 for tp2.
+tasks:
+  - oecr
+  - cdkr
+models:
+  - tp_check_qwen2_5_3b_tp1
+  - tp_check_qwen2_5_3b_tp2
+eval_limit: 100
+local_data_files: []

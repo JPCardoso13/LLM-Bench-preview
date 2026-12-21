@@ -1,0 +1,17 @@
+# The four models on every task. Narrow a job with RUN_MODELS / RUN_DATASETS.
+tasks:
+  - cdkr
+  - oecr
+  - src
+
+models:
+  - llama3_8b_instruct
+  - llama3_openbiollm_8b
+  - qwen3_6_27b_awq_quanttrio
+  - qwen3_6_35b_a3b_awq_quanttrio
+
+# Local inputs read during loading, hashed into the run manifest.
+local_data_files:
+  - datasets/medcasereasoning/formatted_diagnoses_test.jsonl
+  - datasets/medcasereasoning/formatted_diagnoses_val.jsonl
+  - datasets/medcasereasoning/preprocess.py

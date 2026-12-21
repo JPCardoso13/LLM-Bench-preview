@@ -1,0 +1,26 @@
+source:
+  name: "medcalcbench"
+  hub_path: "nsk7153/MedCalc-Bench-Verified"
+  revision: "58fc3de568bfc53a68f32327e58f60dc6eaa17f8"
+
+splits:
+  eval: "test"
+  fewshot: "one_shot"
+
+schema: "GenerativeSample"
+
+mapping:
+  question: "Question"
+  context: "Patient Note"
+  answer: "Ground Truth Answer"
+  ref_reasoning: "Ground Truth Explanation"
+  grouping:
+    category: "Category"
+  metadata:
+    calculator_name: "Calculator Name"
+    output_type: "Output Type"
+    note_type: "Note Type"
+    note_id: "Note ID"
+    relevant_entities: "Relevant Entities"
+    lower_limit: "Lower Limit"
+    upper_limit: "Upper Limit"

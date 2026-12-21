@@ -1,0 +1,22 @@
+source:
+  name: "medcasereasoning"
+  hub_path: "zou-lab/MedCaseReasoning"
+  revision: "469a5365bc534b5b2b9cfbc52b2ef2a10f43a339"
+
+splits:
+  eval: "test"
+  fewshot: "val"
+
+schema: "GenerativeSample"
+
+preprocess_script: "datasets/medcasereasoning/preprocess.py"
+
+mapping:
+  question: "case_prompt"
+  ref_reasoning: "diagnostic_reasoning"
+  answer: "final_diagnosis"
+  metadata:
+    pmcid: "pmcid"
+    title: "title"
+    journal: "journal"
+    article_link: "article_link"
