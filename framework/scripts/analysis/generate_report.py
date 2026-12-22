@@ -4,6 +4,7 @@ import argparse
 from pathlib import Path
 
 import pandas as pd
+import yaml
 
 from llm_bench.reporting import (
     load_headline_metrics,
@@ -26,6 +27,7 @@ from llm_bench.reporting import (
     pivot_reliability_table,
     pivot_label_bias_table,
     qualitative_examples_table,
+    register_models,
     save_table,
     save_qualitative_examples,
 )
@@ -52,6 +54,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate comparison figures and tables from outputs/reports/.")
     parser.add_argument("--reports-dir", default=str(REPORTS_DIR))
     parser.add_argument("--out-dir", default=str(ANALYSIS_DIR))
+    parser.add_argument("--models-dir", default="configs/models", help="model configs (display_name, family)")
     return parser.parse_args()
 
 
@@ -228,6 +231,7 @@ def main() -> None:
     args = parse_args()
     reports_dir = Path(args.reports_dir)
     out_dir = Path(args.out_dir)
+    register_models({p.stem: yaml.safe_load(p.read_text()) or {} for p in sorted(Path(args.models_dir).glob("*.yaml"))})
 
     headline_df = load_headline_metrics(reports_dir)
     if headline_df.empty:

@@ -65,12 +65,9 @@ def _sequential_cmap(task_id: str | None = None):
     return LinearSegmentedColormap.from_list("seq_steel_blue", SEQUENTIAL_BLUE_STEPS)
 
 
-MODEL_DISPLAY_NAMES: dict[str, str] = {
-    "llama3_8b_instruct": "Llama3-8B-Instruct",
-    "llama3_openbiollm_8b": "OpenBioLLM-Llama3-8B",
-    "qwen3_6_27b_awq_quanttrio": "Qwen3.6-27B",
-    "qwen3_6_35b_a3b_awq_quanttrio": "Qwen3.6-35B-A3B",
-}
+# Filled from the optional display_name and family of each model config (register_models).
+MODEL_DISPLAY_NAMES: dict[str, str] = {}
+MODEL_FAMILY: dict[str, str] = {}
 
 DATASET_DISPLAY_NAMES: dict[str, str] = {
     "medqa": "MedQA",
@@ -137,6 +134,15 @@ def _prettify(slug: str) -> str:
     return slug.replace("_", " ").replace(".", " ").strip().title()
 
 
+def register_models(configs: dict[str, dict]) -> None:
+    """Take display names and families from model configs (model key -> config)."""
+    for key, cfg in configs.items():
+        if cfg.get("display_name"):
+            MODEL_DISPLAY_NAMES[key] = cfg["display_name"]
+        if cfg.get("family"):
+            MODEL_FAMILY[key] = cfg["family"]
+
+
 def display_model(name: str) -> str:
     return MODEL_DISPLAY_NAMES.get(name, _prettify(name))
 
@@ -161,33 +167,27 @@ def display_metric(name: str) -> str:
     return _prettify(name)
 
 
-MODEL_FAMILY: dict[str, str] = {
-    "llama3_8b_instruct": "llama",
-    "llama3_openbiollm_8b": "llama",
-    "qwen3_6_27b_awq_quanttrio": "qwen",
-    "qwen3_6_35b_a3b_awq_quanttrio": "qwen",
-}
-
-FAMILY_SHADES: dict[str, list[str]] = {
-    "llama": ["#123A5C", "#A9C6E0", "#1F5A8C", "#6FA3CC"],
-    "qwen": ["#B87A1E", "#F5D9AD", "#E8A33D", "#F0C583"],
-}
-_FAMILY_SHADE_POOL = [c for shades in FAMILY_SHADES.values() for c in shades]
+# One group per model family, given to the registered families in sorted order.
+FAMILY_SHADES: list[list[str]] = [
+    ["#123A5C", "#A9C6E0", "#1F5A8C", "#6FA3CC"],
+    ["#B87A1E", "#F5D9AD", "#E8A33D", "#F0C583"],
+]
+_FAMILY_SHADE_POOL = [c for shades in FAMILY_SHADES for c in shades]
 _FALLBACK_POOL = [c for c in CATEGORICAL_PALETTE if c not in _FAMILY_SHADE_POOL]
 
 # Hatch per family member, so models stay distinguishable in grayscale.
-FAMILY_HATCHES: dict[str, list[str]] = {
-    "llama": ["", "///"],
-    "qwen": ["", "xxx"],
-}
+FAMILY_HATCHES: list[list[str]] = [["", "///"], ["", "xxx"]]
 _HATCH_FALLBACK_POOL = ["", "///", "xxx", "..."]
 
 # Scatter marker per family member (the scatter counterpart of FAMILY_HATCHES).
-FAMILY_MARKERS: dict[str, list[str]] = {
-    "llama": ["o", "^"],
-    "qwen": ["s", "D"],
-}
+FAMILY_MARKERS: list[list[str]] = [["o", "^"], ["s", "D"]]
 _MARKER_FALLBACK_POOL = ["o", "s", "^", "D", "v", "P"]
+
+
+def _family_group(family: str, groups: list[list[str]]) -> list[str] | None:
+    families = sorted(set(MODEL_FAMILY.values()))
+    i = families.index(family) if family in families else -1
+    return groups[i] if 0 <= i < len(groups) else None
 
 
 def model_color_map(model_names: list[str], task_id: str | None = None) -> dict[str, str]:
@@ -200,7 +200,7 @@ def model_color_map(model_names: list[str], task_id: str | None = None) -> dict[
     fallback_iter = iter(_FALLBACK_POOL)
     colors: dict[str, str] = {}
     for family, members in family_members.items():
-        shades = FAMILY_SHADES.get(family)
+        shades = _family_group(family, FAMILY_SHADES)
         for i, name in enumerate(members):
             if shades and i < len(shades):
                 colors[name] = shades[i]
@@ -209,7 +209,7 @@ def model_color_map(model_names: list[str], task_id: str | None = None) -> dict[
     return colors
 
 
-def _family_indexed_map(model_names: list[str], family_table: dict[str, list[str]], fallback_pool: list[str]) -> dict[str, str]:
+def _family_indexed_map(model_names: list[str], family_table: list[list[str]], fallback_pool: list[str]) -> dict[str, str]:
     """Group models by MODEL_FAMILY and assign the family's entries in
     alphabetical order; anything left over draws from fallback_pool."""
     ordered = sorted(model_names)
@@ -220,7 +220,7 @@ def _family_indexed_map(model_names: list[str], family_table: dict[str, list[str
     fallback_iter = iter(fallback_pool)
     assigned: dict[str, str] = {}
     for family, members in family_members.items():
-        table = family_table.get(family)
+        table = _family_group(family, family_table)
         for i, name in enumerate(members):
             if table and i < len(table):
                 assigned[name] = table[i]

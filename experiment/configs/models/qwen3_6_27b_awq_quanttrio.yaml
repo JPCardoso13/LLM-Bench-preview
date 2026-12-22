@@ -1,4 +1,6 @@
 engine: vllm
+display_name: Qwen3.6-27B
+family: qwen
 model_id: QuantTrio/Qwen3.6-27B-AWQ
 # Hub commit the weights, config and tokenizer are loaded from.
 revision: 9b507bdc9afafb87b7898700cc2a591aa6639461

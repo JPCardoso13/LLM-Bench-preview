@@ -1,4 +1,4 @@
-"""LLM-judge pass under the judge protocol (llm_bench/judge/protocol.py).
+"""LLM-judge pass under the judge protocol (protocol.py).
 
 Records go to <out>/records.jsonl, append-only, one line per
 (arm, dataset, sample_id, variant), each with the config hash; a rerun skips
@@ -39,7 +39,7 @@ from typing import Any
 import yaml
 
 from llm_bench.judge import build_judge_response_format, parse_judge_response
-from llm_bench.judge import protocol as P
+import protocol as P
 from llm_bench.metrics.cognitive_calculator import _extract_generative_response
 from scripts.orchestration.run_checks import framework_commit
 

@@ -47,7 +47,6 @@ def calculate_cognitive_metrics(
     ambiguous_extractions: list[dict[str, Any]] = []
     missing_ref_fields: list[dict[str, Any]] = []
     truncated: list[dict[str, Any]] = []
-    shrunk_budget_truncated: list[dict[str, Any]] = []
 
     group_summaries = []
     for dataset, group_results in groups.items():
@@ -60,7 +59,6 @@ def calculate_cognitive_metrics(
                 ambiguous_extractions=ambiguous_extractions,
                 missing_ref_fields=missing_ref_fields,
                 truncated=truncated,
-                shrunk_budget_truncated=shrunk_budget_truncated,
                 reasoning_model=reasoning_model,
             )
         )
@@ -71,7 +69,6 @@ def calculate_cognitive_metrics(
         ambiguous_extractions=ambiguous_extractions,
         missing_ref_fields=missing_ref_fields,
         truncated=truncated,
-        shrunk_budget_truncated=shrunk_budget_truncated,
     )
 
     fail_on_missing_ref_fields = bool(profile.get("quality_checks", {}).get("fail_on_missing_ref_fields", False))
@@ -100,7 +97,6 @@ def _summarize_group(
     ambiguous_extractions: list[dict[str, Any]],
     missing_ref_fields: list[dict[str, Any]],
     truncated: list[dict[str, Any]],
-    shrunk_budget_truncated: list[dict[str, Any]],
     reasoning_model: bool = False,
 ) -> dict[str, Any]:
     group_parse_failures: list[dict[str, Any]] = []
@@ -110,15 +106,6 @@ def _summarize_group(
         {"sample_id": result.sample_id, "dataset": dataset}
         for result in results
         if result.backend_metrics.get("finish_reason") == "length"
-    ]
-    # Truncated with a max_tokens below the configured one.
-    group_shrunk_budget_truncated: list[dict[str, Any]] = [
-        {"sample_id": result.sample_id, "dataset": dataset}
-        for result in results
-        if result.backend_metrics.get("finish_reason") == "length"
-        and result.backend_metrics.get("max_tokens_used") is not None
-        and result.backend_metrics.get("max_tokens_configured") is not None
-        and result.backend_metrics["max_tokens_used"] < result.backend_metrics["max_tokens_configured"]
     ]
 
     group_summary: dict[str, Any] = {
@@ -155,14 +142,12 @@ def _summarize_group(
     ambiguous_extractions.extend(group_ambiguous_extractions)
     missing_ref_fields.extend(group_missing_ref_fields)
     truncated.extend(group_truncated)
-    shrunk_budget_truncated.extend(group_shrunk_budget_truncated)
 
     group_summary["quality"] = {
         "parse_failure_count": len(group_parse_failures),
         "ambiguous_extraction_count": len(group_ambiguous_extractions),
         "missing_ref_field_count": len(group_missing_ref_fields),
         "truncated_count": len(group_truncated),
-        "shrunk_budget_truncated_count": len(group_shrunk_budget_truncated),
     }
 
     if profile.get("enable_grouping", False):
@@ -1078,7 +1063,6 @@ def _build_quality_summary(
     ambiguous_extractions: list[dict[str, Any]],
     missing_ref_fields: list[dict[str, Any]],
     truncated: list[dict[str, Any]],
-    shrunk_budget_truncated: list[dict[str, Any]],
 ) -> dict[str, Any]:
     quality_cfg = profile.get("quality_checks", {})
     return {
@@ -1087,12 +1071,10 @@ def _build_quality_summary(
         "ambiguous_extraction_count": len(ambiguous_extractions),
         "missing_ref_field_count": len(missing_ref_fields),
         "truncated_count": len(truncated),
-        "shrunk_budget_truncated_count": len(shrunk_budget_truncated),
         "parse_failures": parse_failures[:200],
         "ambiguous_extractions": ambiguous_extractions[:200],
         "missing_ref_fields": missing_ref_fields[:200],
         "truncated": truncated[:200],
-        "shrunk_budget_truncated": shrunk_budget_truncated[:200],
     }
 
 

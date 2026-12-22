@@ -360,7 +360,7 @@ def load_reliability_metrics(
                 quality = group.get("quality", {})
                 if sample_count <= 0:
                     continue
-                for count_key in ("parse_failure_count", "ambiguous_extraction_count", "missing_ref_field_count", "truncated_count", "shrunk_budget_truncated_count"):
+                for count_key in ("parse_failure_count", "ambiguous_extraction_count", "missing_ref_field_count", "truncated_count"):
                     count = quality.get(count_key)
                     if count is None:
                         continue

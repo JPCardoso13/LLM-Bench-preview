@@ -1,4 +1,6 @@
 engine: vllm
+display_name: Llama3-8B-Instruct
+family: llama
 model_id: meta-llama/Meta-Llama-3-8B-Instruct
 # Hub commit the weights, config and tokenizer are loaded from.
 revision: 8afb486c1db24fe5011ec46dfbe5b5dccdb575c2

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from pathlib import Path
 
 LABEL = {
@@ -60,6 +61,22 @@ FINAL: dict[tuple[str, str], str] = {
 }
 
 _cache: dict[Path, dict] = {}
+
+OECR_MARKER = "Now answer the following case."
+
+
+def fewshot_snippets(task: str, prompt: str) -> list[str]:
+    """One distinctive line per few-shot example of an OECR prompt (the same
+    rule as judge/protocol.py), to spot responses that repeat an example."""
+    if task != "oecr":
+        return []
+    head, case = prompt.split(OECR_MARKER, 1)
+    snippets = []
+    for example in re.split(r"(?m)^Question:", head)[1:]:
+        lines = [l.strip() for l in example.splitlines() if len(l.strip()) >= 40 and l.strip() not in case]
+        if lines:
+            snippets.append(max(lines, key=len))
+    return snippets
 
 
 def raw_path(arm: str, ds: str) -> Path:

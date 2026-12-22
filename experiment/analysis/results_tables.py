@@ -29,7 +29,7 @@ OUT = Path(sys.argv[1]).resolve()
 
 import stat_tests as S
 import stats as R
-from llm_bench.judge import protocol as JP
+from final_runs import fewshot_snippets
 from llm_bench.metrics.answer_extraction import (
     LEADING_LETTER_OPTIONS,
     extract_leading_letter,
@@ -382,7 +382,7 @@ def main() -> None:
         for ds in ("medcasereasoning", "medcalcbench"):
             for sid, r in raw[a][ds].items():
                 lr = judge["lenient"][a][ds][sid]
-                if lr.get("input_reason") == "lenient_whole_response" and any(s in r["response"] for s in JP.fewshot_snippets("oecr", r["prompt"])):
+                if lr.get("input_reason") == "lenient_whole_response" and any(s in r["response"] for s in fewshot_snippets("oecr", r["prompt"])):
                     echo.setdefault((a, ds), set()).add(sid)
     RES["echo_items"] = {f"{a}:{ds}": sorted(v) for (a, ds), v in echo.items()}
     rows = []

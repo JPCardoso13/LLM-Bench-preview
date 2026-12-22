@@ -1,6 +1,8 @@
 # llama3_openbiollm_8b.yaml served with a plain-text prompt format instead of
 # the Llama-3 chat template.
 engine: vllm
+display_name: OpenBioLLM-Llama3-8B (plain)
+family: llama
 model_id: aaditya/Llama3-OpenBioLLM-8B
 # Hub commit the weights, config and tokenizer are loaded from.
 revision: 70d6bb521cab6ca755b675ade38831eedf89d31c

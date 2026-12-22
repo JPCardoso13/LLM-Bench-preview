@@ -21,7 +21,7 @@ from typing import Any
 import yaml
 
 import stat_tests as S
-from llm_bench.judge import protocol as P
+from final_runs import fewshot_snippets
 from llm_bench.metrics.answer_extraction import (
     LEADING_LETTER_OPTIONS,
     extract_leading_letter,
@@ -451,7 +451,7 @@ def main() -> None:
             for sid, r in raw["openbiollm_chat"][ds].items():
                 lr = judge["lenient"]["openbiollm_chat"][ds][sid]
                 if lr.get("input_reason") == "lenient_whole_response" and any(
-                        s in r["response"] for s in P.fewshot_snippets("oecr", r["prompt"])):
+                        s in r["response"] for s in fewshot_snippets("oecr", r["prompt"])):
                     echo.append({"dataset": ds, "sample_id": sid, "lenient_scores": lr.get("scores"),
                                  "reference": r["ref_fields"].get("answer")})
         result["judge"]["lenient:openbiollm_echo_items"] = echo

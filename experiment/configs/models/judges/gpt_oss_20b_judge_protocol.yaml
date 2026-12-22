@@ -14,7 +14,7 @@ enforce_eager: true
 startup_timeout_s: 5400
 # Room for the reasoning before the JSON verdict; judge/judge_protocol_run.py
 # can override it with --max-tokens.
-max_tokens: 8192
+max_tokens: 4096
 # Parallel judge requests; vLLM batches up to max_num_seqs of them at once.
 concurrency: 16
 max_num_seqs: 16

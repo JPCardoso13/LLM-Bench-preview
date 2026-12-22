@@ -16,7 +16,7 @@ from pathlib import Path
 
 OUT = Path(sys.argv[1]).resolve()
 import stats as R
-from llm_bench.judge import protocol as JP
+from final_runs import fewshot_snippets
 
 NUM = re.compile(r"-?\d+(?:\.\d+)?")
 DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
@@ -52,7 +52,7 @@ def main() -> None:
     for sid in correct:
         r, lr = raw[sid], lenient[sid]
         c = check(r["response"], r["ref_fields"])
-        echo = lr.get("input_reason") == "lenient_whole_response" and any(s in r["response"] for s in JP.fewshot_snippets("oecr", r["prompt"]))
+        echo = lr.get("input_reason") == "lenient_whole_response" and any(s in r["response"] for s in fewshot_snippets("oecr", r["prompt"]))
         rows.append({"sample_id": sid, "output_type": r["ref_fields"]["output_type"], "reference": r["ref_fields"]["answer"],
                      "lower_limit": r["ref_fields"]["lower_limit"], "upper_limit": r["ref_fields"]["upper_limit"],
                      "judge_input": "whole response (no label)" if lr.get("input_reason") == "lenient_whole_response" else "extracted answer (as strict)",

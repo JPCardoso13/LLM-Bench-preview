@@ -95,7 +95,6 @@ class OpenAIBackend(BaseBackend):
         stream = self._create_stream(messages, self._max_tokens)
 
         backend_metrics["max_tokens_configured"] = self._max_tokens
-        backend_metrics["max_tokens_used"] = self._max_tokens
         backend_metrics["stop_token_ids"] = self._stop_token_ids
 
         for chunk in stream:
