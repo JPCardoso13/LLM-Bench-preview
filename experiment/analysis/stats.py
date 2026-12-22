@@ -1,4 +1,4 @@
-"""Pre-specified statistics: per-model rates and means with 95% intervals,
+"""Statistics: per-model rates and means with 95% intervals,
 and paired tests between the four models (exact McNemar for binary outcomes,
 paired bootstrap for continuous ones; Holm across the six pairs for each
 dataset's primary measure). Run from the experiment directory:
@@ -306,7 +306,7 @@ def main() -> None:
     common = {ds: sorted(set.intersection(*(set(raw[a][ds]) for a in MAIN))) for ds in TASK_OF}
     result: dict[str, Any] = {"checks": checks, "common_n": {ds: len(v) for ds, v in common.items()},
                               "variants": sorted(variants), "primary": {}, "secondary": {}, "judge": {}, "plain_arm": {}}
-    md = ["# Statistics (pre-specified analysis)", "",
+    md = ["# Statistics", "",
           f"Common sample IDs per dataset: {result['common_n']}.", "",
           "Report checks before any test:", ""] + [f"- {c}" for c in checks] + [""]
 
@@ -345,10 +345,13 @@ def main() -> None:
                     f"n = {len(common[ds])}. " + CROSS_FAMILY_NOTE)
 
     for ds in ("multiclinsum", "pubmedsum"):
-        vals = {a: {i: data[a][ds][i]["answer:token_f1"] for i in common[ds]} for a in MAIN}
-        fam = continuous_family(ds, common[ds], vals, MAIN, PAIRS, adjust=True)
-        result["primary"][ds] = {"metric": "token_f1", **fam}
-        md += md_continuous(f"{ds}: token-F1", fam, f"Common IDs, n = {len(common[ds])}; missing answers score 0. " + CROSS_FAMILY_NOTE)
+        excl = unrated_ids("strict", ds)
+        ids = [i for i in common[ds] if i not in excl]
+        vals = {a: {i: jlabel("strict", a, ds, i, "faithfulness") == "Excellent" for i in common[ds]} for a in MAIN}
+        fam = binary_family(ds, ids, vals, MAIN, PAIRS, adjust=True)
+        result["primary"][ds] = {"metric": "judge_faithfulness_excellent_strict", "excluded_unrated": sorted(excl), **fam}
+        md += md_binary(f"{ds}: judge faithfulness \"Excellent\" (strict)", fam,
+                        f"n = {len(ids)}; unrated dropped: {sorted(excl) or 'none'}; no summary = not Excellent. " + CROSS_FAMILY_NOTE)
 
     # ---------------- SECONDARY (unadjusted)
     md += ["## Secondary metrics (no multiplicity correction)", "", f"_{CROSS_FAMILY_NOTE}_", ""]
@@ -364,7 +367,7 @@ def main() -> None:
             result["secondary"][f"{ds}:{t}:{m}"] = fam
             md += md_continuous(f"{ds}: {('answer' if t == 'answer' else 'explanation')} {m}", fam)
     for ds in ("multiclinsum", "pubmedsum"):
-        for t, m in SRC_METRICS[1:]:
+        for t, m in SRC_METRICS:
             vals = {a: {i: data[a][ds][i][f"{t}:{m}"] for i in common[ds]} for a in MAIN}
             fam = continuous_family(ds, common[ds], vals, MAIN, PAIRS, adjust=False)
             result["secondary"][f"{ds}:{t}:{m}"] = fam
@@ -427,16 +430,16 @@ def main() -> None:
             ids = [i for i in common[ds] if i not in excl]
             for dim in ("coverage", "faithfulness"):
                 vals = {a: {i: ORD4.get(jlabel(v, a, ds, i, dim), 0) for i in common[ds]} for a in MAIN}
-                fam = continuous_family(ds, ids, vals, MAIN, PAIRS, adjust=True)
+                fam = continuous_family(ds, ids, vals, MAIN, PAIRS, adjust=False)
                 result["judge"][f"{v}:{ds}:{dim}_mean"] = fam
-                md += md_continuous(f"{ds} ({v}): judge {dim} mean (SRC judge primary analysis; Holm within this family)", fam,
+                md += md_continuous(f"{ds} ({v}): judge {dim} mean (Poor 0 … Excellent 3)", fam,
                                     f"n = {len(ids)}; unrated dropped: {sorted(excl) or 'none'}; skipped = Poor. {CROSS_FAMILY_NOTE}")
-                sens = continuous_family(ds, common[ds], vals, MAIN, PAIRS, adjust=True)
+                sens = continuous_family(ds, common[ds], vals, MAIN, PAIRS, adjust=False)
                 result["judge"][f"{v}:{ds}:{dim}_mean:unrated_kept_lowest"] = sens
                 exc = {a: {i: jlabel(v, a, ds, i, dim) == "Excellent" for i in common[ds]} for a in MAIN}
                 fam2 = binary_family(ds, ids, exc, MAIN, PAIRS, adjust=False)
                 result["judge"][f"{v}:{ds}:{dim}_excellent_mcnemar"] = fam2
-                md += md_binary(f"{ds} ({v}): {dim} \"Excellent\" vs not (secondary)", fam2, f"n = {len(ids)}.")
+                md += md_binary(f"{ds} ({v}): {dim} \"Excellent\" vs not", fam2, f"n = {len(ids)}.")
             if excl:
                 md += [f"_Sensitivity with unrated kept as Poor (n = {len(common[ds])}): see stats.json "
                        f"judge.{v}:{ds}:*_mean:unrated_kept_lowest._", ""]

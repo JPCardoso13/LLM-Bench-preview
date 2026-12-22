@@ -255,11 +255,9 @@ def main() -> None:
             return " > ".join(k for k, _ in sorted(vals.items(), key=lambda kv: -kv[1]))
         ref_c = {LABEL[a]: STATS["secondary"][f"{ds}:answer:bertscore_f1"]["per_arm"][a]["mean"] for a in R.MAIN}
         ref_o = {LABEL[a]: float(own[(LABEL[a], ds)]["BERTScore F1 (rescaled)"]) for a in R.MAIN}
-        for m, col, key in (("token-F1", "token-F1", "primary"), ("ROUGE-1", "ROUGE-1", "answer:rouge1"), ("ROUGE-2", "ROUGE-2", "answer:rouge2"),
+        for m, col, key in (("token-F1", "token-F1", "answer:token_f1"), ("ROUGE-1", "ROUGE-1", "answer:rouge1"), ("ROUGE-2", "ROUGE-2", "answer:rouge2"),
                             ("ROUGE-L", "ROUGE-L", "answer:rougeL"), ("compression ratio", "compression ratio", None)):
-            if key == "primary":
-                vc = {LABEL[a]: STATS["primary"][ds]["per_arm"][a]["mean"] for a in R.MAIN}
-            elif key:
+            if key:
                 vc = {LABEL[a]: STATS["secondary"][f"{ds}:{key}"]["per_arm"][a]["mean"] for a in R.MAIN}
             else:
                 vc = None

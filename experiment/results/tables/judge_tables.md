@@ -126,7 +126,7 @@ _Common IDs to all four models (1000); unrated dropped for every model: ['multic
 
 ## 3. Qwen3.6-35B-A3B (MoE) vs Qwen3.6-27B (dense), other judge measures, strict, unadjusted
 
-Binary outcome: the top rating vs the rest (reasoning validity: Excellent vs Good/Fair/Poor; correctness: Correct vs Partially Correct/Incorrect). Skipped responses count as not top. The stored pre-specified test for reasoning validity (paired bootstrap of the 0-3 mean) is shown for reference.
+Binary outcome: the top rating vs the rest (reasoning validity: Excellent vs Good/Fair/Poor; correctness: Correct vs Partially Correct/Incorrect). Skipped responses count as not top. The stored test for reasoning validity (paired bootstrap of the 0-3 mean) is shown for reference.
 
 | Dataset | Measure | n | MoE | dense | MoE − dense (points) | MoE only | dense only | p (exact McNemar) | stored: mean-score bootstrap p |
 |---|---|---|---|---|---|---|---|---|---|

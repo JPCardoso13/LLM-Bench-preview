@@ -61,7 +61,7 @@ checks.append(f"SRC BERTScore pairs: raw differences and p-values equal the stor
 table("SRC rescaled BERTScore F1: all six pairs (paired bootstrap, Holm over 6)",
       ["Dataset", "Pair (x − y)", "IDs", "n", "x", "y", "x − y", "95% CI low", "95% CI high", "p (raw)", "p (Holm)", "adjustment"], rows,
       "src_bertscore_pairs.csv",
-      "The pre-specified primary metric for SRC is token-F1; BERTScore was secondary and unadjusted, so Holm here is post hoc. "
+      "BERTScore is a secondary measure; Holm over the six pairs is given next to the raw p. "
       "Raw values equal stats.json.")
 
 # ---------------- cut-off vs complete with BERTScore

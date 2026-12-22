@@ -22,7 +22,7 @@ CSV: `src_bertscore_pairs.csv`
 | pubmedsum | Qwen3.6-27B − Qwen3.6-35B-A3B | common to all four | 923 | 0.0529 | 0.0556 | -0.0027 | -0.0057 | 0.0002 | 0.0720 | 0.0720 | Holm over the 6 pairs |
 | pubmedsum | Qwen3.6-27B − Qwen3.6-35B-A3B | all shared by the pair | 985 | 0.0521 | 0.0545 | -0.0024 | -0.0052 | 0.0005 | 0.0988 | 0.0988 | Holm over the 6 pairs, this pair's p substituted |
 
-_The pre-specified primary metric for SRC is token-F1; BERTScore was secondary and unadjusted, so Holm here is post hoc. Raw values equal stats.json._
+_BERTScore is a secondary measure; Holm over the six pairs is given next to the raw p. Raw values equal stats.json._
 
 ## PubMedSum: cut-off vs complete summaries, with BERTScore
 

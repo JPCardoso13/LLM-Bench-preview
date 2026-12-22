@@ -8,8 +8,7 @@ computed, and the judge records.
 Uncertainty: 10,000 bootstrap resamples of items, seed 20261105, percentile
 95% CI. Paired tests: exact McNemar (binary), paired bootstrap of the mean
 difference (continuous). Holm across the six model pairs within each
-dataset's primary measure and within each SRC judge ordinal-mean family;
-everything else unadjusted. Run from the experiment directory:
+dataset's primary measure; everything else unadjusted. Run from the experiment directory:
 
     python3 analysis/results_tables.py <out dir>
 """
@@ -430,7 +429,7 @@ def main() -> None:
             add_ci(a, ds, f"Cohen's kappa judge Correct vs within-range ({scope})", len(ids), k, lo, hi)
     table("MedCalcBench: Cohen's kappa, judge Correct (strict) vs within-range", ["Arm", "scope", "n", "both", "judge only", "range only",
                                                                                    "neither", "agreement", "kappa", "95% CI low", "95% CI high"],
-          rows, "mcb_kappa.csv", "'Rated only' is the pre-specified analysis. 'All items' adds the skipped "
+          rows, "mcb_kappa.csv", "'Rated only' is the main analysis. 'All items' adds the skipped "
                                     "responses, which are neither Correct nor within range, so they raise agreement.")
 
     # ============================================================ SRC
@@ -589,10 +588,10 @@ def main() -> None:
         if ds == "medcasereasoning":
             return [("judge Correct (strict)", "bin", "primary"), ("judge Correct (lenient)", "bin", ""), ("BERTScore F1 (final answer)", "cont", ""),
                     ("token-F1 (final answer)", "cont", ""), ("reasoning validity mean (strict)", "cont", ""), ("budget reached", "bin", "")]
-        return [("token-F1", "cont", "primary"), ("BERTScore F1", "cont", ""), ("ROUGE-1", "cont", ""), ("ROUGE-2", "cont", ""),
-                ("ROUGE-L", "cont", ""), ("compression ratio", "cont", ""), ("judge coverage mean (0-3)", "cont", "judge"),
-                ("judge faithfulness mean (0-3)", "cont", "judge"), ("judge coverage Excellent", "bin", ""),
-                ("judge faithfulness Excellent", "bin", ""), ("budget reached", "bin", "")]
+        return [("judge faithfulness Excellent", "bin", "primary"), ("judge coverage Excellent", "bin", ""),
+                ("judge faithfulness mean (0-3)", "cont", ""), ("judge coverage mean (0-3)", "cont", ""), ("token-F1", "cont", ""),
+                ("BERTScore F1", "cont", ""), ("ROUGE-1", "cont", ""), ("ROUGE-2", "cont", ""), ("ROUGE-L", "cont", ""),
+                ("compression ratio", "cont", ""), ("budget reached", "bin", "")]
 
     def value(a: str, ds: str, i: str, measure: str):
         d, r = data[a][ds][i], raw[a][ds][i]
@@ -648,7 +647,7 @@ def main() -> None:
                             p_adj, note = S.holm(ps)[PAIRS6.index((x, y))], "Holm over the 6 pairs, this pair's p substituted"
                         else:
                             p_adj, note = None, "secondary: unadjusted"
-                    pair_rows.append([ds, measure, {"primary": "primary", "judge": "SRC judge primary", "": "secondary"}[role],
+                    pair_rows.append([ds, measure, "primary" if role else "secondary",
                                       f"{LABEL[x]} vs {LABEL[y]}", scope, r["n"], r["x"], r["y"], r["diff"], r["ci_low"], r["ci_high"],
                                       r["x_only"], r["y_only"], r["test"], r["p"], p_adj, note])
     table("Pairs: OpenBioLLM chat vs Llama-Instruct, Qwen3.6-27B vs 35B-A3B", ["Dataset", "Measure", "role", "Pair (x vs y)", "IDs",

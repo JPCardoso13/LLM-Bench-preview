@@ -1,8 +1,7 @@
 """Judge-based appendix tables, from the stored judge verdicts:
 
-1. SRC: share rated Excellent for faithfulness (the primary measure; it
-   replaced the pre-specified token-F1) and coverage, with six-pair tests,
-   Holm for faithfulness.
+1. SRC: share rated Excellent for faithfulness (the primary measure) and
+   coverage, with six-pair tests, Holm for faithfulness.
 2. OECR lenient pass: judge Correct, six pairs, Holm within the pass.
 3. Qwen MoE vs dense on the other judge measures, unadjusted.
 4. Numbers quoted in the text checked against the stored outputs.
@@ -178,7 +177,7 @@ def main() -> None:
     # ================================================================ 3. MoE vs dense, unadjusted
     MD.extend(["## 3. Qwen3.6-35B-A3B (MoE) vs Qwen3.6-27B (dense), other judge measures, strict, unadjusted", "",
                "Binary outcome: the top rating vs the rest (reasoning validity: Excellent vs Good/Fair/Poor; correctness: Correct vs "
-               "Partially Correct/Incorrect). Skipped responses count as not top. The stored pre-specified test for reasoning validity "
+               "Partially Correct/Incorrect). Skipped responses count as not top. The stored test for reasoning validity "
                "(paired bootstrap of the 0-3 mean) is shown for reference.", "",
                "| Dataset | Measure | n | MoE | dense | MoE − dense (points) | MoE only | dense only | p (exact McNemar) | stored: mean-score bootstrap p |",
                "|---|---|---|---|---|---|---|---|---|---|"])

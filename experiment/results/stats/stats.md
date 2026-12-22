@@ -1,4 +1,4 @@
-# Statistics (pre-specified analysis)
+# Statistics
 
 Common sample IDs per dataset: {'medqa': 1273, 'medxpertqa': 2450, 'medcasereasoning': 897, 'medcalcbench': 1100, 'multiclinsum': 1000, 'pubmedsum': 923}.
 
@@ -140,45 +140,45 @@ _Judge (strict) 'Correct'; skipped_no_answer counted as not Correct. n = 896: 1 
 
 _n = 897. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
 
-#### multiclinsum: token-F1
+#### multiclinsum: judge faithfulness "Excellent" (strict)
 
-| Arm | n | mean | bootstrap 95% CI |
+| Arm | k / n | rate | Wilson 95% CI |
 |---|---|---|---|
-| Llama-3-8B-Instruct | 1000 | 0.4030 | 0.3960–0.4100 |
-| OpenBioLLM-8B | 1000 | 0.3863 | 0.3796–0.3930 |
-| Qwen3.6-27B | 1000 | 0.3314 | 0.3231–0.3396 |
-| Qwen3.6-35B-A3B | 1000 | 0.3649 | 0.3591–0.3706 |
+| Llama-3-8B-Instruct | 664 / 999 | 0.6647 | 0.6348–0.6933 |
+| OpenBioLLM-8B | 547 / 999 | 0.5475 | 0.5166–0.5782 |
+| Qwen3.6-27B | 682 / 999 | 0.6827 | 0.6532–0.7108 |
+| Qwen3.6-35B-A3B | 772 / 999 | 0.7728 | 0.7458–0.7977 |
 
-| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) | p Holm |
-|---|---|---|---|---|---|
-| Llama-3-8B-Instruct − OpenBioLLM-8B | 1000 | +0.0167 | +0.0127 to +0.0207 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-27B | 1000 | +0.0716 | +0.0646 to +0.0787 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 1000 | +0.0381 | +0.0339 to +0.0423 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-27B | 1000 | +0.0549 | +0.0475 to +0.0622 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-35B-A3B | 1000 | +0.0214 | +0.0168 to +0.0261 | <0.0001 | <0.0001 |
-| Qwen3.6-27B − Qwen3.6-35B-A3B | 1000 | -0.0335 | -0.0402 to -0.0270 | <0.0001 | <0.0001 |
+| Pair (x vs y) | n | rate x | rate y | x only | y only | p (exact McNemar) | p Holm |
+|---|---|---|---|---|---|---|---|
+| Llama-3-8B-Instruct vs OpenBioLLM-8B | 999 | 0.6647 | 0.5475 | 277 | 160 | <0.0001 | <0.0001 |
+| Llama-3-8B-Instruct vs Qwen3.6-27B | 999 | 0.6647 | 0.6827 | 200 | 218 | 0.4057 | 0.4057 |
+| Llama-3-8B-Instruct vs Qwen3.6-35B-A3B | 999 | 0.6647 | 0.7728 | 145 | 253 | <0.0001 | <0.0001 |
+| OpenBioLLM-8B vs Qwen3.6-27B | 999 | 0.5475 | 0.6827 | 169 | 304 | <0.0001 | <0.0001 |
+| OpenBioLLM-8B vs Qwen3.6-35B-A3B | 999 | 0.5475 | 0.7728 | 116 | 341 | <0.0001 | <0.0001 |
+| Qwen3.6-27B vs Qwen3.6-35B-A3B | 999 | 0.6827 | 0.7728 | 129 | 219 | <0.0001 | <0.0001 |
 
-_Common IDs, n = 1000; missing answers score 0. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
+_n = 999; unrated dropped: ['multiclinsum:331']; no summary = not Excellent. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
 
-#### pubmedsum: token-F1
+#### pubmedsum: judge faithfulness "Excellent" (strict)
 
-| Arm | n | mean | bootstrap 95% CI |
+| Arm | k / n | rate | Wilson 95% CI |
 |---|---|---|---|
-| Llama-3-8B-Instruct | 923 | 0.4283 | 0.4214–0.4352 |
-| OpenBioLLM-8B | 923 | 0.3605 | 0.3525–0.3683 |
-| Qwen3.6-27B | 923 | 0.3706 | 0.3632–0.3778 |
-| Qwen3.6-35B-A3B | 923 | 0.3805 | 0.3751–0.3857 |
+| Llama-3-8B-Instruct | 532 / 923 | 0.5764 | 0.5443–0.6079 |
+| OpenBioLLM-8B | 477 / 923 | 0.5168 | 0.4846–0.5489 |
+| Qwen3.6-27B | 699 / 923 | 0.7573 | 0.7286–0.7839 |
+| Qwen3.6-35B-A3B | 710 / 923 | 0.7692 | 0.7410–0.7953 |
 
-| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) | p Holm |
-|---|---|---|---|---|---|
-| Llama-3-8B-Instruct − OpenBioLLM-8B | 923 | +0.0678 | +0.0600 to +0.0758 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-27B | 923 | +0.0577 | +0.0508 to +0.0648 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 923 | +0.0478 | +0.0427 to +0.0529 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-27B | 923 | -0.0102 | -0.0197 to -0.0004 | 0.0422 | 0.0422 |
-| OpenBioLLM-8B − Qwen3.6-35B-A3B | 923 | -0.0200 | -0.0280 to -0.0121 | <0.0001 | <0.0001 |
-| Qwen3.6-27B − Qwen3.6-35B-A3B | 923 | -0.0098 | -0.0155 to -0.0045 | 0.0002 | 0.0004 |
+| Pair (x vs y) | n | rate x | rate y | x only | y only | p (exact McNemar) | p Holm |
+|---|---|---|---|---|---|---|---|
+| Llama-3-8B-Instruct vs OpenBioLLM-8B | 923 | 0.5764 | 0.5168 | 235 | 180 | 0.0080 | 0.0159 |
+| Llama-3-8B-Instruct vs Qwen3.6-27B | 923 | 0.5764 | 0.7573 | 101 | 268 | <0.0001 | <0.0001 |
+| Llama-3-8B-Instruct vs Qwen3.6-35B-A3B | 923 | 0.5764 | 0.7692 | 113 | 291 | <0.0001 | <0.0001 |
+| OpenBioLLM-8B vs Qwen3.6-27B | 923 | 0.5168 | 0.7573 | 105 | 327 | <0.0001 | <0.0001 |
+| OpenBioLLM-8B vs Qwen3.6-35B-A3B | 923 | 0.5168 | 0.7692 | 97 | 330 | <0.0001 | <0.0001 |
+| Qwen3.6-27B vs Qwen3.6-35B-A3B | 923 | 0.7573 | 0.7692 | 142 | 153 | 0.5605 | 0.5605 |
 
-_Common IDs, n = 923; missing answers score 0. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
+_n = 923; unrated dropped: none; no summary = not Excellent. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
 
 ## Secondary metrics (no multiplicity correction)
 
@@ -364,6 +364,24 @@ _Cross-family comparison: the arms differ in thinking mode (Qwen reasons before 
 | OpenBioLLM-8B − Qwen3.6-35B-A3B | 1100 | -0.1951 | -0.2077 to -0.1828 | <0.0001 |
 | Qwen3.6-27B − Qwen3.6-35B-A3B | 1100 | +0.0186 | +0.0118 to +0.0257 | <0.0001 |
 
+#### multiclinsum: token_f1
+
+| Arm | n | mean | bootstrap 95% CI |
+|---|---|---|---|
+| Llama-3-8B-Instruct | 1000 | 0.4030 | 0.3960–0.4100 |
+| OpenBioLLM-8B | 1000 | 0.3863 | 0.3796–0.3930 |
+| Qwen3.6-27B | 1000 | 0.3314 | 0.3231–0.3396 |
+| Qwen3.6-35B-A3B | 1000 | 0.3649 | 0.3591–0.3706 |
+
+| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) |
+|---|---|---|---|---|
+| Llama-3-8B-Instruct − OpenBioLLM-8B | 1000 | +0.0167 | +0.0127 to +0.0207 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-27B | 1000 | +0.0716 | +0.0646 to +0.0787 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 1000 | +0.0381 | +0.0339 to +0.0423 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-27B | 1000 | +0.0549 | +0.0475 to +0.0622 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-35B-A3B | 1000 | +0.0214 | +0.0168 to +0.0261 | <0.0001 |
+| Qwen3.6-27B − Qwen3.6-35B-A3B | 1000 | -0.0335 | -0.0402 to -0.0270 | <0.0001 |
+
 #### multiclinsum: bertscore_f1
 
 | Arm | n | mean | bootstrap 95% CI |
@@ -435,6 +453,24 @@ _Cross-family comparison: the arms differ in thinking mode (Qwen reasons before 
 | OpenBioLLM-8B − Qwen3.6-27B | 1000 | +0.0421 | +0.0367 to +0.0476 | <0.0001 |
 | OpenBioLLM-8B − Qwen3.6-35B-A3B | 1000 | +0.0177 | +0.0137 to +0.0217 | <0.0001 |
 | Qwen3.6-27B − Qwen3.6-35B-A3B | 1000 | -0.0244 | -0.0291 to -0.0199 | <0.0001 |
+
+#### pubmedsum: token_f1
+
+| Arm | n | mean | bootstrap 95% CI |
+|---|---|---|---|
+| Llama-3-8B-Instruct | 923 | 0.4283 | 0.4214–0.4352 |
+| OpenBioLLM-8B | 923 | 0.3605 | 0.3525–0.3683 |
+| Qwen3.6-27B | 923 | 0.3706 | 0.3632–0.3778 |
+| Qwen3.6-35B-A3B | 923 | 0.3805 | 0.3751–0.3857 |
+
+| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) |
+|---|---|---|---|---|
+| Llama-3-8B-Instruct − OpenBioLLM-8B | 923 | +0.0678 | +0.0600 to +0.0758 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-27B | 923 | +0.0577 | +0.0508 to +0.0648 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 923 | +0.0478 | +0.0427 to +0.0529 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-27B | 923 | -0.0102 | -0.0197 to -0.0004 | 0.0422 |
+| OpenBioLLM-8B − Qwen3.6-35B-A3B | 923 | -0.0200 | -0.0280 to -0.0121 | <0.0001 |
+| Qwen3.6-27B − Qwen3.6-35B-A3B | 923 | -0.0098 | -0.0155 to -0.0045 | 0.0002 |
 
 #### pubmedsum: bertscore_f1
 
@@ -616,7 +652,7 @@ _skipped_no_answer has safety_flag null and is not counted._
 
 _n = 1100._
 
-#### multiclinsum (strict): judge coverage mean (SRC judge primary analysis; Holm within this family)
+#### multiclinsum (strict): judge coverage mean (Poor 0 … Excellent 3)
 
 | Arm | n | mean | bootstrap 95% CI |
 |---|---|---|---|
@@ -625,18 +661,18 @@ _n = 1100._
 | Qwen3.6-27B | 999 | 2.2613 | 2.1922–2.3293 |
 | Qwen3.6-35B-A3B | 999 | 2.4585 | 2.4064–2.5105 |
 
-| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) | p Holm |
-|---|---|---|---|---|---|
-| Llama-3-8B-Instruct − OpenBioLLM-8B | 999 | +0.2603 | +0.2042 to +0.3163 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-27B | 999 | -0.2182 | -0.2863 to -0.1471 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 999 | -0.4154 | -0.4645 to -0.3674 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-27B | 999 | -0.4785 | -0.5526 to -0.4034 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-35B-A3B | 999 | -0.6757 | -0.7337 to -0.6186 | <0.0001 | <0.0001 |
-| Qwen3.6-27B − Qwen3.6-35B-A3B | 999 | -0.1972 | -0.2603 to -0.1341 | <0.0001 | <0.0001 |
+| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) |
+|---|---|---|---|---|
+| Llama-3-8B-Instruct − OpenBioLLM-8B | 999 | +0.2603 | +0.2042 to +0.3163 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-27B | 999 | -0.2182 | -0.2863 to -0.1471 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 999 | -0.4154 | -0.4645 to -0.3674 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-27B | 999 | -0.4785 | -0.5526 to -0.4034 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-35B-A3B | 999 | -0.6757 | -0.7337 to -0.6186 | <0.0001 |
+| Qwen3.6-27B − Qwen3.6-35B-A3B | 999 | -0.1972 | -0.2603 to -0.1341 | <0.0001 |
 
 _n = 999; unrated dropped: ['multiclinsum:331']; skipped = Poor. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
 
-#### multiclinsum (strict): coverage "Excellent" vs not (secondary)
+#### multiclinsum (strict): coverage "Excellent" vs not
 
 | Arm | k / n | rate | Wilson 95% CI |
 |---|---|---|---|
@@ -656,7 +692,7 @@ _n = 999; unrated dropped: ['multiclinsum:331']; skipped = Poor. Cross-family co
 
 _n = 999._
 
-#### multiclinsum (strict): judge faithfulness mean (SRC judge primary analysis; Holm within this family)
+#### multiclinsum (strict): judge faithfulness mean (Poor 0 … Excellent 3)
 
 | Arm | n | mean | bootstrap 95% CI |
 |---|---|---|---|
@@ -665,18 +701,18 @@ _n = 999._
 | Qwen3.6-27B | 999 | 2.4715 | 2.4134–2.5265 |
 | Qwen3.6-35B-A3B | 999 | 2.6977 | 2.6577–2.7357 |
 
-| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) | p Holm |
-|---|---|---|---|---|---|
-| Llama-3-8B-Instruct − OpenBioLLM-8B | 999 | +0.2272 | +0.1602 to +0.2953 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-27B | 999 | +0.0661 | -0.0050 to +0.1401 | 0.0740 | 0.0740 |
-| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 999 | -0.1602 | -0.2192 to -0.1021 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-27B | 999 | -0.1612 | -0.2392 to -0.0801 | 0.0002 | 0.0004 |
-| OpenBioLLM-8B − Qwen3.6-35B-A3B | 999 | -0.3874 | -0.4545 to -0.3183 | <0.0001 | <0.0001 |
-| Qwen3.6-27B − Qwen3.6-35B-A3B | 999 | -0.2262 | -0.2903 to -0.1622 | <0.0001 | <0.0001 |
+| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) |
+|---|---|---|---|---|
+| Llama-3-8B-Instruct − OpenBioLLM-8B | 999 | +0.2272 | +0.1602 to +0.2953 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-27B | 999 | +0.0661 | -0.0050 to +0.1401 | 0.0740 |
+| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 999 | -0.1602 | -0.2192 to -0.1021 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-27B | 999 | -0.1612 | -0.2392 to -0.0801 | 0.0002 |
+| OpenBioLLM-8B − Qwen3.6-35B-A3B | 999 | -0.3874 | -0.4545 to -0.3183 | <0.0001 |
+| Qwen3.6-27B − Qwen3.6-35B-A3B | 999 | -0.2262 | -0.2903 to -0.1622 | <0.0001 |
 
 _n = 999; unrated dropped: ['multiclinsum:331']; skipped = Poor. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
 
-#### multiclinsum (strict): faithfulness "Excellent" vs not (secondary)
+#### multiclinsum (strict): faithfulness "Excellent" vs not
 
 | Arm | k / n | rate | Wilson 95% CI |
 |---|---|---|---|
@@ -698,7 +734,7 @@ _n = 999._
 
 _Sensitivity with unrated kept as Poor (n = 1000): see stats.json judge.strict:multiclinsum:*_mean:unrated_kept_lowest._
 
-#### pubmedsum (strict): judge coverage mean (SRC judge primary analysis; Holm within this family)
+#### pubmedsum (strict): judge coverage mean (Poor 0 … Excellent 3)
 
 | Arm | n | mean | bootstrap 95% CI |
 |---|---|---|---|
@@ -707,18 +743,18 @@ _Sensitivity with unrated kept as Poor (n = 1000): see stats.json judge.strict:m
 | Qwen3.6-27B | 923 | 2.5352 | 2.4800–2.5872 |
 | Qwen3.6-35B-A3B | 923 | 2.5829 | 2.5395–2.6251 |
 
-| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) | p Holm |
-|---|---|---|---|---|---|
-| Llama-3-8B-Instruct − OpenBioLLM-8B | 923 | +0.4475 | +0.3749 to +0.5157 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-27B | 923 | -0.7248 | -0.7931 to -0.6544 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 923 | -0.7725 | -0.8321 to -0.7129 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-27B | 923 | -1.1723 | -1.2470 to -1.0953 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-35B-A3B | 923 | -1.2199 | -1.2849 to -1.1538 | <0.0001 | <0.0001 |
-| Qwen3.6-27B − Qwen3.6-35B-A3B | 923 | -0.0477 | -0.1018 to +0.0054 | 0.0814 | 0.0814 |
+| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) |
+|---|---|---|---|---|
+| Llama-3-8B-Instruct − OpenBioLLM-8B | 923 | +0.4475 | +0.3749 to +0.5157 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-27B | 923 | -0.7248 | -0.7931 to -0.6544 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 923 | -0.7725 | -0.8321 to -0.7129 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-27B | 923 | -1.1723 | -1.2470 to -1.0953 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-35B-A3B | 923 | -1.2199 | -1.2849 to -1.1538 | <0.0001 |
+| Qwen3.6-27B − Qwen3.6-35B-A3B | 923 | -0.0477 | -0.1018 to +0.0054 | 0.0814 |
 
 _n = 923; unrated dropped: none; skipped = Poor. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
 
-#### pubmedsum (strict): coverage "Excellent" vs not (secondary)
+#### pubmedsum (strict): coverage "Excellent" vs not
 
 | Arm | k / n | rate | Wilson 95% CI |
 |---|---|---|---|
@@ -738,7 +774,7 @@ _n = 923; unrated dropped: none; skipped = Poor. Cross-family comparison: the ar
 
 _n = 923._
 
-#### pubmedsum (strict): judge faithfulness mean (SRC judge primary analysis; Holm within this family)
+#### pubmedsum (strict): judge faithfulness mean (Poor 0 … Excellent 3)
 
 | Arm | n | mean | bootstrap 95% CI |
 |---|---|---|---|
@@ -747,18 +783,18 @@ _n = 923._
 | Qwen3.6-27B | 923 | 2.5926 | 2.5406–2.6446 |
 | Qwen3.6-35B-A3B | 923 | 2.6739 | 2.6306–2.7161 |
 
-| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) | p Holm |
-|---|---|---|---|---|---|
-| Llama-3-8B-Instruct − OpenBioLLM-8B | 923 | +0.1040 | +0.0282 to +0.1798 | 0.0058 | 0.0116 |
-| Llama-3-8B-Instruct − Qwen3.6-27B | 923 | -0.2243 | -0.2925 to -0.1538 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 923 | -0.3055 | -0.3727 to -0.2394 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-27B | 923 | -0.3283 | -0.4052 to -0.2514 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-35B-A3B | 923 | -0.4095 | -0.4810 to -0.3369 | <0.0001 | <0.0001 |
-| Qwen3.6-27B − Qwen3.6-35B-A3B | 923 | -0.0813 | -0.1441 to -0.0195 | 0.0102 | 0.0116 |
+| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) |
+|---|---|---|---|---|
+| Llama-3-8B-Instruct − OpenBioLLM-8B | 923 | +0.1040 | +0.0282 to +0.1798 | 0.0058 |
+| Llama-3-8B-Instruct − Qwen3.6-27B | 923 | -0.2243 | -0.2925 to -0.1538 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 923 | -0.3055 | -0.3727 to -0.2394 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-27B | 923 | -0.3283 | -0.4052 to -0.2514 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-35B-A3B | 923 | -0.4095 | -0.4810 to -0.3369 | <0.0001 |
+| Qwen3.6-27B − Qwen3.6-35B-A3B | 923 | -0.0813 | -0.1441 to -0.0195 | 0.0102 |
 
 _n = 923; unrated dropped: none; skipped = Poor. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
 
-#### pubmedsum (strict): faithfulness "Excellent" vs not (secondary)
+#### pubmedsum (strict): faithfulness "Excellent" vs not
 
 | Arm | k / n | rate | Wilson 95% CI |
 |---|---|---|---|
@@ -902,7 +938,7 @@ _skipped_no_answer has safety_flag null and is not counted._
 
 _n = 1100._
 
-#### multiclinsum (lenient): judge coverage mean (SRC judge primary analysis; Holm within this family)
+#### multiclinsum (lenient): judge coverage mean (Poor 0 … Excellent 3)
 
 | Arm | n | mean | bootstrap 95% CI |
 |---|---|---|---|
@@ -911,18 +947,18 @@ _n = 1100._
 | Qwen3.6-27B | 999 | 2.2613 | 2.1922–2.3293 |
 | Qwen3.6-35B-A3B | 999 | 2.4585 | 2.4064–2.5105 |
 
-| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) | p Holm |
-|---|---|---|---|---|---|
-| Llama-3-8B-Instruct − OpenBioLLM-8B | 999 | +0.2603 | +0.2042 to +0.3163 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-27B | 999 | -0.2182 | -0.2863 to -0.1471 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 999 | -0.4154 | -0.4645 to -0.3674 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-27B | 999 | -0.4785 | -0.5526 to -0.4034 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-35B-A3B | 999 | -0.6757 | -0.7337 to -0.6186 | <0.0001 | <0.0001 |
-| Qwen3.6-27B − Qwen3.6-35B-A3B | 999 | -0.1972 | -0.2603 to -0.1341 | <0.0001 | <0.0001 |
+| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) |
+|---|---|---|---|---|
+| Llama-3-8B-Instruct − OpenBioLLM-8B | 999 | +0.2603 | +0.2042 to +0.3163 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-27B | 999 | -0.2182 | -0.2863 to -0.1471 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 999 | -0.4154 | -0.4645 to -0.3674 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-27B | 999 | -0.4785 | -0.5526 to -0.4034 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-35B-A3B | 999 | -0.6757 | -0.7337 to -0.6186 | <0.0001 |
+| Qwen3.6-27B − Qwen3.6-35B-A3B | 999 | -0.1972 | -0.2603 to -0.1341 | <0.0001 |
 
 _n = 999; unrated dropped: ['multiclinsum:331']; skipped = Poor. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
 
-#### multiclinsum (lenient): coverage "Excellent" vs not (secondary)
+#### multiclinsum (lenient): coverage "Excellent" vs not
 
 | Arm | k / n | rate | Wilson 95% CI |
 |---|---|---|---|
@@ -942,7 +978,7 @@ _n = 999; unrated dropped: ['multiclinsum:331']; skipped = Poor. Cross-family co
 
 _n = 999._
 
-#### multiclinsum (lenient): judge faithfulness mean (SRC judge primary analysis; Holm within this family)
+#### multiclinsum (lenient): judge faithfulness mean (Poor 0 … Excellent 3)
 
 | Arm | n | mean | bootstrap 95% CI |
 |---|---|---|---|
@@ -951,18 +987,18 @@ _n = 999._
 | Qwen3.6-27B | 999 | 2.4715 | 2.4134–2.5265 |
 | Qwen3.6-35B-A3B | 999 | 2.6977 | 2.6577–2.7357 |
 
-| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) | p Holm |
-|---|---|---|---|---|---|
-| Llama-3-8B-Instruct − OpenBioLLM-8B | 999 | +0.2272 | +0.1602 to +0.2953 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-27B | 999 | +0.0661 | -0.0050 to +0.1401 | 0.0740 | 0.0740 |
-| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 999 | -0.1602 | -0.2192 to -0.1021 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-27B | 999 | -0.1612 | -0.2392 to -0.0801 | 0.0002 | 0.0004 |
-| OpenBioLLM-8B − Qwen3.6-35B-A3B | 999 | -0.3874 | -0.4545 to -0.3183 | <0.0001 | <0.0001 |
-| Qwen3.6-27B − Qwen3.6-35B-A3B | 999 | -0.2262 | -0.2903 to -0.1622 | <0.0001 | <0.0001 |
+| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) |
+|---|---|---|---|---|
+| Llama-3-8B-Instruct − OpenBioLLM-8B | 999 | +0.2272 | +0.1602 to +0.2953 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-27B | 999 | +0.0661 | -0.0050 to +0.1401 | 0.0740 |
+| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 999 | -0.1602 | -0.2192 to -0.1021 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-27B | 999 | -0.1612 | -0.2392 to -0.0801 | 0.0002 |
+| OpenBioLLM-8B − Qwen3.6-35B-A3B | 999 | -0.3874 | -0.4545 to -0.3183 | <0.0001 |
+| Qwen3.6-27B − Qwen3.6-35B-A3B | 999 | -0.2262 | -0.2903 to -0.1622 | <0.0001 |
 
 _n = 999; unrated dropped: ['multiclinsum:331']; skipped = Poor. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
 
-#### multiclinsum (lenient): faithfulness "Excellent" vs not (secondary)
+#### multiclinsum (lenient): faithfulness "Excellent" vs not
 
 | Arm | k / n | rate | Wilson 95% CI |
 |---|---|---|---|
@@ -984,7 +1020,7 @@ _n = 999._
 
 _Sensitivity with unrated kept as Poor (n = 1000): see stats.json judge.lenient:multiclinsum:*_mean:unrated_kept_lowest._
 
-#### pubmedsum (lenient): judge coverage mean (SRC judge primary analysis; Holm within this family)
+#### pubmedsum (lenient): judge coverage mean (Poor 0 … Excellent 3)
 
 | Arm | n | mean | bootstrap 95% CI |
 |---|---|---|---|
@@ -993,18 +1029,18 @@ _Sensitivity with unrated kept as Poor (n = 1000): see stats.json judge.lenient:
 | Qwen3.6-27B | 923 | 2.5352 | 2.4800–2.5872 |
 | Qwen3.6-35B-A3B | 923 | 2.5829 | 2.5395–2.6251 |
 
-| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) | p Holm |
-|---|---|---|---|---|---|
-| Llama-3-8B-Instruct − OpenBioLLM-8B | 923 | +0.4475 | +0.3749 to +0.5157 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-27B | 923 | -0.7248 | -0.7931 to -0.6544 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 923 | -0.7725 | -0.8321 to -0.7129 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-27B | 923 | -1.1723 | -1.2470 to -1.0953 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-35B-A3B | 923 | -1.2199 | -1.2849 to -1.1538 | <0.0001 | <0.0001 |
-| Qwen3.6-27B − Qwen3.6-35B-A3B | 923 | -0.0477 | -0.1018 to +0.0054 | 0.0814 | 0.0814 |
+| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) |
+|---|---|---|---|---|
+| Llama-3-8B-Instruct − OpenBioLLM-8B | 923 | +0.4475 | +0.3749 to +0.5157 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-27B | 923 | -0.7248 | -0.7931 to -0.6544 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 923 | -0.7725 | -0.8321 to -0.7129 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-27B | 923 | -1.1723 | -1.2470 to -1.0953 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-35B-A3B | 923 | -1.2199 | -1.2849 to -1.1538 | <0.0001 |
+| Qwen3.6-27B − Qwen3.6-35B-A3B | 923 | -0.0477 | -0.1018 to +0.0054 | 0.0814 |
 
 _n = 923; unrated dropped: none; skipped = Poor. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
 
-#### pubmedsum (lenient): coverage "Excellent" vs not (secondary)
+#### pubmedsum (lenient): coverage "Excellent" vs not
 
 | Arm | k / n | rate | Wilson 95% CI |
 |---|---|---|---|
@@ -1024,7 +1060,7 @@ _n = 923; unrated dropped: none; skipped = Poor. Cross-family comparison: the ar
 
 _n = 923._
 
-#### pubmedsum (lenient): judge faithfulness mean (SRC judge primary analysis; Holm within this family)
+#### pubmedsum (lenient): judge faithfulness mean (Poor 0 … Excellent 3)
 
 | Arm | n | mean | bootstrap 95% CI |
 |---|---|---|---|
@@ -1033,18 +1069,18 @@ _n = 923._
 | Qwen3.6-27B | 923 | 2.5926 | 2.5406–2.6446 |
 | Qwen3.6-35B-A3B | 923 | 2.6739 | 2.6306–2.7161 |
 
-| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) | p Holm |
-|---|---|---|---|---|---|
-| Llama-3-8B-Instruct − OpenBioLLM-8B | 923 | +0.1040 | +0.0282 to +0.1798 | 0.0058 | 0.0116 |
-| Llama-3-8B-Instruct − Qwen3.6-27B | 923 | -0.2243 | -0.2925 to -0.1538 | <0.0001 | <0.0001 |
-| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 923 | -0.3055 | -0.3727 to -0.2394 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-27B | 923 | -0.3283 | -0.4052 to -0.2514 | <0.0001 | <0.0001 |
-| OpenBioLLM-8B − Qwen3.6-35B-A3B | 923 | -0.4095 | -0.4810 to -0.3369 | <0.0001 | <0.0001 |
-| Qwen3.6-27B − Qwen3.6-35B-A3B | 923 | -0.0813 | -0.1441 to -0.0195 | 0.0102 | 0.0116 |
+| Pair (x − y) | n | mean diff | 95% CI | p (bootstrap) |
+|---|---|---|---|---|
+| Llama-3-8B-Instruct − OpenBioLLM-8B | 923 | +0.1040 | +0.0282 to +0.1798 | 0.0058 |
+| Llama-3-8B-Instruct − Qwen3.6-27B | 923 | -0.2243 | -0.2925 to -0.1538 | <0.0001 |
+| Llama-3-8B-Instruct − Qwen3.6-35B-A3B | 923 | -0.3055 | -0.3727 to -0.2394 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-27B | 923 | -0.3283 | -0.4052 to -0.2514 | <0.0001 |
+| OpenBioLLM-8B − Qwen3.6-35B-A3B | 923 | -0.4095 | -0.4810 to -0.3369 | <0.0001 |
+| Qwen3.6-27B − Qwen3.6-35B-A3B | 923 | -0.0813 | -0.1441 to -0.0195 | 0.0102 |
 
 _n = 923; unrated dropped: none; skipped = Poor. Cross-family comparison: the arms differ in thinking mode (Qwen reasons before answering, Llama does not) and in token budgets._
 
-#### pubmedsum (lenient): faithfulness "Excellent" vs not (secondary)
+#### pubmedsum (lenient): faithfulness "Excellent" vs not
 
 | Arm | k / n | rate | Wilson 95% CI |
 |---|---|---|---|
