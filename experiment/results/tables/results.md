@@ -306,38 +306,38 @@ CSV: `systems_all.csv`
 
 | Arm | Dataset | n | output tokens (mean) | TTFT mean (ms) | ITL mean of request means (ms) | ITL pooled mean (ms) | decoding throughput mean (tok/s) | CI low | CI high | E2E throughput mean (tok/s) | E2E latency mean (ms) | E2E latency P99 (ms) | CI low | CI high |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Llama-3-8B-Instruct | medqa | 1273 | 2.0000 | 598.7 | 17.5 | 34.7 | 29.7 | 28.4 | 32.3 | 3.2309 | 633.8 | 868.5 | 847.9 | 912.7 |
-| Llama-3-8B-Instruct | medxpertqa | 2450 | 2.0000 | 1,501.6 | 17.4 | 34.6 | 29.2 | 28.5 | 30.5 | 1.3267 | 1,536.7 | 1,991.3 | 1,978.6 | 2,018.8 |
-| Llama-3-8B-Instruct | medcasereasoning | 897 | 168.9 | 1,065.7 | 35.1 | 35.3 | 28.3 | 28.3 | 28.3 | 24.0 | 6,993.3 | 11,601.2 | 10,981.5 | 12,216.1 |
-| Llama-3-8B-Instruct | medcalcbench | 1100 | 197.1 | 1,908.8 | 34.7 | 35.0 | 28.6 | 28.6 | 28.6 | 21.3 | 8,776.4 | 23,788.3 | 20,226.8 | 29,318.5 |
-| Llama-3-8B-Instruct | multiclinsum | 1000 | 228.6 | 598.3 | 34.6 | 34.8 | 28.8 | 28.8 | 28.8 | 26.9 | 8,512.1 | 14,004.1 | 13,245.2 | 14,538.9 |
-| Llama-3-8B-Instruct | pubmedsum | 923 | 267.1 | 2,168.6 | 35.1 | 35.3 | 28.4 | 28.3 | 28.4 | 23.3 | 11,560.3 | 20,227.4 | 18,813.3 | 20,649.1 |
-| OpenBioLLM-8B (chat) | medqa | 1273 | 45.9 | 602.6 | 33.1 | 35.6 | 28.1 | 28.1 | 28.1 | 15.0 | 2,199.3 | 12,659.7 | 12,049.1 | 13,721.8 |
-| OpenBioLLM-8B (chat) | medxpertqa | 2450 | 418.8 | 1,523.6 | 35.1 | 35.7 | 28.0 | 28.0 | 28.0 | 22.4 | 16,454.3 | 111,833.5 | 111,482.4 | 111,992.1 |
-| OpenBioLLM-8B (chat) | medcasereasoning | 897 | 188.7 | 1,062.6 | 34.7 | 35.1 | 28.5 | 28.5 | 28.5 | 22.8 | 7,657.5 | 27,580.3 | 20,226.7 | 45,818.6 |
-| OpenBioLLM-8B (chat) | medcalcbench | 1100 | 257.6 | 1,906.1 | 34.5 | 35.2 | 28.5 | 28.5 | 28.5 | 19.4 | 10,937.4 | 72,101.5 | 69,841.7 | 72,946.3 |
-| OpenBioLLM-8B (chat) | multiclinsum | 1000 | 209.7 | 597.8 | 34.6 | 34.8 | 28.7 | 28.7 | 28.8 | 26.5 | 7,857.9 | 18,343.1 | 16,556.7 | 18,672.8 |
-| OpenBioLLM-8B (chat) | pubmedsum | 923 | 243.3 | 2,169.8 | 35.2 | 35.5 | 28.2 | 28.2 | 28.2 | 21.6 | 10,765.8 | 22,617.5 | 22,230.7 | 22,881.1 |
-| Qwen3.6-27B | medqa | 1273 | 952.2 | 1,678.9 | 49.5 | 49.6 | 20.2 | 20.2 | 20.2 | 19.4 | 48,825.2 | 154,368.4 | 153,752.5 | 154,751.7 |
+| Llama-3-8B-Instruct | medqa | 1273 | 2.0000 | 598.7 | 34.7 | 34.7 | 29.7 | 28.4 | 32.3 | 3.2309 | 633.8 | 868.5 | 847.9 | 912.7 |
+| Llama-3-8B-Instruct | medxpertqa | 2450 | 2.0000 | 1,501.6 | 34.6 | 34.6 | 29.2 | 28.5 | 30.5 | 1.3267 | 1,536.7 | 1,991.3 | 1,978.6 | 2,018.8 |
+| Llama-3-8B-Instruct | medcasereasoning | 897 | 168.9 | 1,065.7 | 35.3 | 35.3 | 28.3 | 28.3 | 28.3 | 24.0 | 6,993.3 | 11,601.2 | 10,981.5 | 12,216.1 |
+| Llama-3-8B-Instruct | medcalcbench | 1100 | 197.1 | 1,908.8 | 35.0 | 35.0 | 28.6 | 28.6 | 28.6 | 21.3 | 8,776.4 | 23,788.3 | 20,226.8 | 29,318.5 |
+| Llama-3-8B-Instruct | multiclinsum | 1000 | 228.6 | 598.3 | 34.8 | 34.8 | 28.8 | 28.8 | 28.8 | 26.9 | 8,512.1 | 14,004.1 | 13,245.2 | 14,538.9 |
+| Llama-3-8B-Instruct | pubmedsum | 923 | 267.1 | 2,168.6 | 35.3 | 35.3 | 28.4 | 28.3 | 28.4 | 23.3 | 11,560.3 | 20,227.4 | 18,813.3 | 20,649.1 |
+| OpenBioLLM-8B (chat) | medqa | 1273 | 45.9 | 602.6 | 35.5 | 35.6 | 28.1 | 28.1 | 28.1 | 15.0 | 2,199.3 | 12,659.7 | 12,049.1 | 13,721.8 |
+| OpenBioLLM-8B (chat) | medxpertqa | 2450 | 418.8 | 1,523.6 | 35.7 | 35.7 | 28.0 | 28.0 | 28.0 | 22.4 | 16,454.3 | 111,833.5 | 111,482.4 | 111,992.1 |
+| OpenBioLLM-8B (chat) | medcasereasoning | 897 | 188.7 | 1,062.6 | 35.1 | 35.1 | 28.5 | 28.5 | 28.5 | 22.8 | 7,657.5 | 27,580.3 | 20,226.7 | 45,818.6 |
+| OpenBioLLM-8B (chat) | medcalcbench | 1100 | 257.6 | 1,906.1 | 35.1 | 35.2 | 28.5 | 28.5 | 28.5 | 19.4 | 10,937.4 | 72,101.5 | 69,841.7 | 72,946.3 |
+| OpenBioLLM-8B (chat) | multiclinsum | 1000 | 209.7 | 597.8 | 34.8 | 34.8 | 28.7 | 28.7 | 28.8 | 26.5 | 7,857.9 | 18,343.1 | 16,556.7 | 18,672.8 |
+| OpenBioLLM-8B (chat) | pubmedsum | 923 | 243.3 | 2,169.8 | 35.5 | 35.5 | 28.2 | 28.2 | 28.2 | 21.6 | 10,765.8 | 22,617.5 | 22,230.7 | 22,881.1 |
+| Qwen3.6-27B | medqa | 1273 | 952.2 | 1,678.9 | 49.6 | 49.6 | 20.2 | 20.2 | 20.2 | 19.4 | 48,825.2 | 154,368.4 | 153,752.5 | 154,751.7 |
 | Qwen3.6-27B | medxpertqa | 2450 | 1,679.4 | 4,249.3 | 49.6 | 49.7 | 20.1 | 20.1 | 20.2 | 19.0 | 87,598.8 | 158,592.9 | 158,356.3 | 158,780.5 |
 | Qwen3.6-27B | medcasereasoning | 897 | 4,133.9 | 3,029.1 | 50.0 | 50.1 | 20.0 | 20.0 | 20.0 | 19.7 | 209,904.5 | 420,437.9 | 419,130.4 | 421,371.7 |
 | Qwen3.6-27B | medcalcbench | 1100 | 3,233.4 | 5,478.4 | 50.0 | 50.1 | 20.0 | 20.0 | 20.0 | 19.2 | 167,289.2 | 416,528.3 | 416,130.0 | 417,265.5 |
-| Qwen3.6-27B | multiclinsum | 1000 | 2,481.2 | 1,678.9 | 49.7 | 49.8 | 20.1 | 20.1 | 20.1 | 19.8 | 125,142.5 | 157,199.8 | 156,642.9 | 158,243.5 |
+| Qwen3.6-27B | multiclinsum | 1000 | 2,481.2 | 1,678.9 | 49.8 | 49.8 | 20.1 | 20.1 | 20.1 | 19.8 | 125,142.5 | 157,199.8 | 156,642.9 | 158,243.5 |
 | Qwen3.6-27B | pubmedsum | 985 | 2,438.7 | 6,841.0 | 50.1 | 50.1 | 20.0 | 19.9 | 20.0 | 18.9 | 129,038.2 | 168,643.2 | 165,968.3 | 171,215.7 |
-| Qwen3.6-35B-A3B | medqa | 1273 | 887.5 | 475.9 | 18.1 | 18.2 | 55.1 | 55.0 | 55.1 | 53.5 | 16,568.7 | 55,850.2 | 55,704.1 | 56,088.2 |
+| Qwen3.6-35B-A3B | medqa | 1273 | 887.5 | 475.9 | 18.2 | 18.2 | 55.1 | 55.0 | 55.1 | 53.5 | 16,568.7 | 55,850.2 | 55,704.1 | 56,088.2 |
 | Qwen3.6-35B-A3B | medxpertqa | 2450 | 1,432.1 | 1,020.1 | 18.8 | 18.8 | 53.2 | 53.2 | 53.2 | 51.0 | 27,911.6 | 59,022.4 | 58,946.2 | 59,084.7 |
 | Qwen3.6-35B-A3B | medcasereasoning | 897 | 3,261.6 | 697.2 | 18.7 | 18.7 | 53.4 | 53.4 | 53.4 | 52.7 | 61,804.5 | 154,497.1 | 126,401.1 | 154,844.6 |
 | Qwen3.6-35B-A3B | medcalcbench | 1100 | 2,991.7 | 1,299.5 | 18.8 | 18.8 | 53.2 | 53.2 | 53.3 | 51.9 | 57,496.0 | 135,463.9 | 119,789.2 | 149,461.6 |
 | Qwen3.6-35B-A3B | multiclinsum | 1000 | 2,000.3 | 398.5 | 19.5 | 19.5 | 51.2 | 51.2 | 51.2 | 50.7 | 39,448.2 | 59,227.9 | 56,465.4 | 60,344.6 |
 | Qwen3.6-35B-A3B | pubmedsum | 985 | 2,067.6 | 1,671.6 | 19.6 | 19.6 | 50.9 | 50.9 | 51.0 | 49.0 | 42,242.0 | 61,287.1 | 58,809.7 | 63,142.7 |
-| OpenBioLLM-8B (plain) | medqa | 1273 | 3.7596 | 590.1 | 20.5 | 35.2 | 28.3 | 28.3 | 28.3 | 4.8193 | 687.7 | 1,238.2 | 1,147.7 | 1,364.2 |
-| OpenBioLLM-8B (plain) | medxpertqa | 2450 | 2.1653 | 1,494.2 | 17.7 | 34.8 | 28.5 | 28.5 | 28.6 | 1.4236 | 1,535.1 | 2,004.2 | 1,981.8 | 2,028.3 |
-| OpenBioLLM-8B (plain) | medcasereasoning | 897 | 383.2 | 1,054.0 | 34.9 | 35.1 | 28.6 | 28.6 | 28.6 | 25.8 | 14,453.0 | 71,732.3 | 71,619.5 | 71,820.8 |
-| OpenBioLLM-8B (plain) | medcalcbench | 1100 | 252.9 | 1,904.4 | 35.4 | 35.8 | 27.9 | 27.9 | 28.0 | 21.6 | 10,926.6 | 72,489.5 | 56,140.2 | 74,450.0 |
-| OpenBioLLM-8B (plain) | multiclinsum | 1000 | 146.8 | 589.4 | 34.8 | 35.1 | 28.5 | 28.5 | 28.5 | 25.5 | 5,712.6 | 12,328.5 | 10,830.9 | 13,462.1 |
-| OpenBioLLM-8B (plain) | pubmedsum | 923 | 181.5 | 2,170.3 | 35.5 | 35.8 | 28.0 | 28.0 | 28.0 | 20.7 | 8,626.4 | 21,727.4 | 21,152.2 | 22,716.4 |
+| OpenBioLLM-8B (plain) | medqa | 1273 | 3.7596 | 590.1 | 35.0 | 35.2 | 28.3 | 28.3 | 28.3 | 4.8193 | 687.7 | 1,238.2 | 1,147.7 | 1,364.2 |
+| OpenBioLLM-8B (plain) | medxpertqa | 2450 | 2.1653 | 1,494.2 | 34.6 | 34.8 | 28.5 | 28.5 | 28.6 | 1.4236 | 1,535.1 | 2,004.2 | 1,981.8 | 2,028.3 |
+| OpenBioLLM-8B (plain) | medcasereasoning | 897 | 383.2 | 1,054.0 | 35.0 | 35.1 | 28.6 | 28.6 | 28.6 | 25.8 | 14,453.0 | 71,732.3 | 71,619.5 | 71,820.8 |
+| OpenBioLLM-8B (plain) | medcalcbench | 1100 | 252.9 | 1,904.4 | 35.7 | 35.8 | 27.9 | 27.9 | 28.0 | 21.6 | 10,926.6 | 72,489.5 | 56,140.2 | 74,450.0 |
+| OpenBioLLM-8B (plain) | multiclinsum | 1000 | 146.8 | 589.4 | 35.1 | 35.1 | 28.5 | 28.5 | 28.5 | 25.5 | 5,712.6 | 12,328.5 | 10,830.9 | 13,462.1 |
+| OpenBioLLM-8B (plain) | pubmedsum | 923 | 181.5 | 2,170.3 | 35.8 | 35.8 | 28.0 | 28.0 | 28.0 | 20.7 | 8,626.4 | 21,727.4 | 21,152.2 | 22,716.4 |
 
-_Decoding throughput per request = (output tokens − 1) / (E2E latency − TTFT); E2E throughput = output tokens / E2E latency. P99: linear interpolation, as the framework._
+_Decoding throughput per request = (output tokens − 1) / (E2E latency − TTFT); E2E throughput = output tokens / E2E latency. P99: linear interpolation, as the framework. ITL mean of request means: recomputed from the raw requests, without the gap from vLLM's role chunk to the first token, over requests with at least one decode gap._
 
 #### Systems table 1: output tokens, TTFT, ITL (four primary arms)
 
@@ -345,25 +345,25 @@ CSV: `systems_tokens_ttft_itl.csv`
 
 | Arm | Dataset | output tokens (mean) | TTFT mean (ms) | ITL mean of request means (ms) | ITL pooled mean (ms) |
 |---|---|---|---|---|---|
-| Llama-3-8B-Instruct | medqa | 2.0000 | 598.7 | 17.5 | 34.7 |
-| Llama-3-8B-Instruct | medxpertqa | 2.0000 | 1,501.6 | 17.4 | 34.6 |
-| Llama-3-8B-Instruct | medcasereasoning | 168.9 | 1,065.7 | 35.1 | 35.3 |
-| Llama-3-8B-Instruct | medcalcbench | 197.1 | 1,908.8 | 34.7 | 35.0 |
-| Llama-3-8B-Instruct | multiclinsum | 228.6 | 598.3 | 34.6 | 34.8 |
-| Llama-3-8B-Instruct | pubmedsum | 267.1 | 2,168.6 | 35.1 | 35.3 |
-| OpenBioLLM-8B (chat) | medqa | 45.9 | 602.6 | 33.1 | 35.6 |
-| OpenBioLLM-8B (chat) | medxpertqa | 418.8 | 1,523.6 | 35.1 | 35.7 |
-| OpenBioLLM-8B (chat) | medcasereasoning | 188.7 | 1,062.6 | 34.7 | 35.1 |
-| OpenBioLLM-8B (chat) | medcalcbench | 257.6 | 1,906.1 | 34.5 | 35.2 |
-| OpenBioLLM-8B (chat) | multiclinsum | 209.7 | 597.8 | 34.6 | 34.8 |
-| OpenBioLLM-8B (chat) | pubmedsum | 243.3 | 2,169.8 | 35.2 | 35.5 |
-| Qwen3.6-27B | medqa | 952.2 | 1,678.9 | 49.5 | 49.6 |
+| Llama-3-8B-Instruct | medqa | 2.0000 | 598.7 | 34.7 | 34.7 |
+| Llama-3-8B-Instruct | medxpertqa | 2.0000 | 1,501.6 | 34.6 | 34.6 |
+| Llama-3-8B-Instruct | medcasereasoning | 168.9 | 1,065.7 | 35.3 | 35.3 |
+| Llama-3-8B-Instruct | medcalcbench | 197.1 | 1,908.8 | 35.0 | 35.0 |
+| Llama-3-8B-Instruct | multiclinsum | 228.6 | 598.3 | 34.8 | 34.8 |
+| Llama-3-8B-Instruct | pubmedsum | 267.1 | 2,168.6 | 35.3 | 35.3 |
+| OpenBioLLM-8B (chat) | medqa | 45.9 | 602.6 | 35.5 | 35.6 |
+| OpenBioLLM-8B (chat) | medxpertqa | 418.8 | 1,523.6 | 35.7 | 35.7 |
+| OpenBioLLM-8B (chat) | medcasereasoning | 188.7 | 1,062.6 | 35.1 | 35.1 |
+| OpenBioLLM-8B (chat) | medcalcbench | 257.6 | 1,906.1 | 35.1 | 35.2 |
+| OpenBioLLM-8B (chat) | multiclinsum | 209.7 | 597.8 | 34.8 | 34.8 |
+| OpenBioLLM-8B (chat) | pubmedsum | 243.3 | 2,169.8 | 35.5 | 35.5 |
+| Qwen3.6-27B | medqa | 952.2 | 1,678.9 | 49.6 | 49.6 |
 | Qwen3.6-27B | medxpertqa | 1,679.4 | 4,249.3 | 49.6 | 49.7 |
 | Qwen3.6-27B | medcasereasoning | 4,133.9 | 3,029.1 | 50.0 | 50.1 |
 | Qwen3.6-27B | medcalcbench | 3,233.4 | 5,478.4 | 50.0 | 50.1 |
-| Qwen3.6-27B | multiclinsum | 2,481.2 | 1,678.9 | 49.7 | 49.8 |
+| Qwen3.6-27B | multiclinsum | 2,481.2 | 1,678.9 | 49.8 | 49.8 |
 | Qwen3.6-27B | pubmedsum | 2,438.7 | 6,841.0 | 50.1 | 50.1 |
-| Qwen3.6-35B-A3B | medqa | 887.5 | 475.9 | 18.1 | 18.2 |
+| Qwen3.6-35B-A3B | medqa | 887.5 | 475.9 | 18.2 | 18.2 |
 | Qwen3.6-35B-A3B | medxpertqa | 1,432.1 | 1,020.1 | 18.8 | 18.8 |
 | Qwen3.6-35B-A3B | medcasereasoning | 3,261.6 | 697.2 | 18.7 | 18.7 |
 | Qwen3.6-35B-A3B | medcalcbench | 2,991.7 | 1,299.5 | 18.8 | 18.8 |

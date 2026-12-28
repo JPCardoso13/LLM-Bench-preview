@@ -47,6 +47,11 @@ def arch(cfg: dict) -> dict:
     }
 
 
+def decode_gaps(r: dict) -> list[float]:
+    """Token-to-token gaps of one request; [0] is vLLM's role chunk to the first token, not a decode step."""
+    return (r["inter_token_latencies_ms"] or [])[1:]
+
+
 def main() -> None:
     out = Path(sys.argv[1])
     A = {a: arch(json.loads((CONFIGS / r / "config.json").read_text())) for a, r in REPOS.items()}
@@ -59,8 +64,8 @@ def main() -> None:
     for a in MAIN:
         for task in ("cdkr", "oecr", "src"):
             rs = [r for ds in DATASETS if TASK_OF[ds] == task for r in rows(a, ds)]
-            gaps = [g for r in rs for g in r["inter_token_latencies_ms"]]
-            per_req = [statistics.median(r["inter_token_latencies_ms"]) for r in rs if r["inter_token_latencies_ms"]]
+            gaps = [g for r in rs for g in decode_gaps(r)]
+            per_req = [statistics.median(decode_gaps(r)) for r in rs if decode_gaps(r)]
             m = statistics.median(gaps)
             itl_med[(a, task)] = m
             tab_b.append([LABEL[a], task, len(rs), statistics.median(r["ttft_ms"] for r in rs), m, statistics.median(per_req), 1000 / m])
@@ -76,8 +81,6 @@ def main() -> None:
     tab_c = []
     for a in MAIN:
         for task in ("cdkr", "oecr", "src"):
-            if a == "instruct_chat" and task == "cdkr":
-                continue  # one-token answers: no decode gaps to compare with
             n, h = A[a]["collectives_per_decoded_token"], A[a]["hidden_size"]
             lat, itl = one_token[h], itl_med[(a, task)]
             tab_c.append([LABEL[a], task, n, h, round(lat, 4), round(n * lat, 2), round(itl, 2), f"{n * lat / itl:.1%}",
@@ -90,7 +93,7 @@ def main() -> None:
         for ds, task in TP_TASK.items():
             rs = json.loads(Path(f"outputs/{job}/raw/{task}/{model}.json").read_text())[ds]
             by = {r["sample_id"]: r for r in rs}
-            gaps = [g for r in rs for g in r["inter_token_latencies_ms"]]
+            gaps = [g for r in rs for g in decode_gaps(r)]
             same_p = same_r = "-"
             if ds in base:
                 b = base[ds]

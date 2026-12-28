@@ -211,10 +211,10 @@ def systems_report(a: str, ds: str) -> dict:
 def per_request_systems(r: dict) -> dict:
     tot, ttft, out = r["total_latency_ms"], r["ttft_ms"], r["output_tokens"]
     dec_den = (tot - ttft) / 1000
-    gaps = r["inter_token_latencies_ms"] or []
+    gaps = (r["inter_token_latencies_ms"] or [])[1:]  # [0]: vLLM's role chunk to the first token, not a decode step
     return {"out": r["backend_metrics"]["usage"]["completion_tokens"], "ttft": ttft, "lat": tot,
             "e2e": out / (tot / 1000) if tot > 0 else None, "dec": (out - 1) / dec_den if dec_den > 0 else None,
-            "itl_req": float(np.mean(gaps)) if gaps else None, "gaps": gaps[1:]}
+            "itl_req": float(np.mean(gaps)) if gaps else None, "gaps": gaps}
 
 
 # ------------------------------------------------------------------ main
@@ -524,6 +524,8 @@ def main() -> None:
                     "itl_req": np.mean([p["itl_req"] for p in pr if p["itl_req"] is not None]),
                     "itl_pooled": np.mean([g for p in pr for g in p["gaps"]]), "dec": np.mean(dec), "e2e": np.mean(e2e),
                     "lat_mean": np.mean(lat), "lat_p99": float(np.percentile(lat, 99))}
+            # The stored reports' per-request ITL includes each request's role-chunk gap.
+            rec["itl_req"] = float(mine["itl_req"])
             bad = {k: (rec[k], float(mine[k])) for k in rec if abs(rec[k] - mine[k]) > 1e-6 * max(1, abs(rec[k]))}
             sys_check.append(f"systems {a} {ds}: {'OK' if not bad else 'MISMATCH ' + str(bad)}")
             d_ci, p_ci = ci_mean(dec), ci_p99(lat)
@@ -539,7 +541,8 @@ def main() -> None:
            "E2E latency P99 (ms)", "CI low", "CI high"]
     table("Systems, all arms (values from the stored systems reports; CIs: requests resampled)", hdr, sys_rows, "systems_all.csv",
           "Decoding throughput per request = (output tokens − 1) / (E2E latency − TTFT); E2E throughput = output tokens / E2E latency. "
-          "P99: linear interpolation, as the framework.")
+          "P99: linear interpolation, as the framework. ITL mean of request means: recomputed from the raw requests, "
+          "without the gap from vLLM's role chunk to the first token, over requests with at least one decode gap.")
     for name, fname, cols in (("Systems table 1: output tokens, TTFT, ITL", "systems_tokens_ttft_itl.csv", [3, 4, 5, 6]),
                               ("Systems table 2: throughput", "systems_throughput.csv", [7, 8, 9, 10]),
                               ("Systems table 3: E2E latency", "systems_latency.csv", [11, 12, 13, 14])):

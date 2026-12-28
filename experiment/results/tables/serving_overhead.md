@@ -11,8 +11,8 @@
 
 | Model | Task | requests | median TTFT ms | median ITL ms (pooled gaps) | median of per-request median ITL ms | decode tokens/s (1000/median ITL) |
 |---|---|---|---|---|---|---|
-| Llama-3-8B-Instruct | cdkr | 3723 | 1,306.6 | 0.6798 | 17.4 | 1,471.0 |
-| Llama-3-8B-Instruct | oecr | 1997 | 1,283.5 | 35.1 | 35.2 | 28.5 |
+| Llama-3-8B-Instruct | cdkr | 3723 | 1,306.6 | 34.7 | 34.7 | 28.9 |
+| Llama-3-8B-Instruct | oecr | 1997 | 1,283.5 | 35.2 | 35.2 | 28.4 |
 | Llama-3-8B-Instruct | src | 1923 | 861.8 | 35.0 | 34.9 | 28.6 |
 | OpenBioLLM-8B (chat) | cdkr | 3723 | 1,327.8 | 35.7 | 35.6 | 28.0 |
 | OpenBioLLM-8B (chat) | oecr | 1997 | 1,280.7 | 35.1 | 35.0 | 28.5 |
@@ -42,6 +42,7 @@
 
 | Model | Task | collectives per token | hidden size | 1-token all-reduce median ms | comm ms per token | median ITL ms | share | remainder ms |
 |---|---|---|---|---|---|---|---|---|
+| Llama-3-8B-Instruct | cdkr | 66 | 4096 | 0.1080 | 7.1300 | 34.7 | 20.6% | 27.5 |
 | Llama-3-8B-Instruct | oecr | 66 | 4096 | 0.1080 | 7.1300 | 35.1 | 20.3% | 28.0 |
 | Llama-3-8B-Instruct | src | 66 | 4096 | 0.1080 | 7.1300 | 35.0 | 20.4% | 27.8 |
 | OpenBioLLM-8B (chat) | cdkr | 66 | 4096 | 0.1080 | 7.1300 | 35.8 | 19.9% | 28.6 |

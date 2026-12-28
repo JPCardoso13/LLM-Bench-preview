@@ -200,9 +200,10 @@ def _summarize_inter_token_latency(
 
         # value[0] is the gap between vLLM's content-less role chunk and the
         # first token, not a decode step.
-        pooled_gaps.extend(float(v) for v in value[1:])
+        gaps = value[1:]
+        pooled_gaps.extend(float(v) for v in gaps)
         for stat_name in request_level_stats:
-            stat_value = _compute_request_stat(value, stat_name)
+            stat_value = _compute_request_stat(gaps, stat_name)
             if stat_value is not None:
                 request_stats[stat_name].append(stat_value)
 

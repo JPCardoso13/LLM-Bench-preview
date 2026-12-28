@@ -1,3 +1,3 @@
 Config,Dataset,n,same prompts as TP=1,median TTFT ms,median ITL ms (pooled),median total latency ms,median output tokens,identical responses vs TP=1
-TP=1 (1 node),medcasereasoning,100,-,258.3036879077554,23.216713569127023,6570.135382586159,270.5,-
-TP=2 (2 nodes),medcasereasoning,100,100,573.049686383456,19.1182610578835,5832.055374979973,274.5,6
+TP=1 (1 node),medcasereasoning,100,-,258.3036879077554,23.217093548737466,6570.135382586159,270.5,-
+TP=2 (2 nodes),medcasereasoning,100,100,573.049686383456,19.119033007882535,5832.055374979973,274.5,6
