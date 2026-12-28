@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path("outputs/vllm_metrics_validation")
-RUNS = {"cdkr": "validation_cdkr_good", "oecr": "validation_oecr"}
+RUNS = {"cdkr": "validation_cdkr", "oecr": "validation_oecr"}
 METRICS = (("E2E latency (ms)", ("latency", "total_latency_ms", "mean"), "vllm:e2e_request_latency_seconds"),
            ("TTFT (ms)", ("latency", "ttft_ms", "mean"), "vllm:time_to_first_token_seconds"),
            ("ITL (ms)", ("inter_token_latency", "pooled", "mean"), "vllm:request_time_per_output_token_seconds"))
