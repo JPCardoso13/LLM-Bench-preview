@@ -44,8 +44,8 @@ class YamlLoader(BaseLoader):
         self.eval_split = splits_cfg.get("eval")
         self.fewshot_split = splits_cfg.get("fewshot")
 
-        if self.hub_path and self.data_files:
-            raise ValueError("Configuration cannot contain both 'hub_path' and 'data_files'. Choose one.")
+        if bool(self.hub_path) == bool(self.data_files):
+            raise ValueError("Configuration must define exactly one of 'source.hub_path' and 'source.data_files'.")
         if isinstance(self.data_files, dict) and (self.eval_split or self.fewshot_split):
             raise ValueError("Cannot define 'splits' slicing when using explicit dictionary paths in 'data_files'.")
 
@@ -113,12 +113,7 @@ class YamlLoader(BaseLoader):
                 if isinstance(metadata, dict):
                     metadata["original_id"] = str(source_id)
 
-            final_id = self._build_final_id(
-                ds_name=ds_name,
-                split_name=split_name,
-                mapped_data=mapped_data,
-                fallback_idx=idx,
-            )
+            final_id = self._build_final_id(ds_name, mapped_data)
 
             if final_id in seen_ids:
                 logger.warning(
@@ -148,21 +143,17 @@ class YamlLoader(BaseLoader):
 
         return samples
 
-    def _build_final_id(self, ds_name: str, split_name: str, mapped_data: Dict[str, Any], fallback_idx: int) -> str:
+    def _build_final_id(self, ds_name: str, mapped_data: Dict[str, Any]) -> str:
         source_id = mapped_data.get("id")
         if source_id is not None:
             source_id_str = str(source_id).strip()
             if source_id_str:
                 return f"{ds_name}:{source_id_str}"
 
-        # Build a stable content-based ID from mapped fields, excluding runtime fields.
+        # No source ID: a stable ID from the content of the mapped fields.
         canonical_payload = {k: v for k, v in mapped_data.items() if k != "id"}
         payload_str = json.dumps(canonical_payload, sort_keys=True, default=str, ensure_ascii=True)
-        digest = hashlib.sha1(payload_str.encode("utf-8")).hexdigest()[:16]
-
-        if digest:
-            return f"{ds_name}:{digest}"
-        return f"{ds_name}:{split_name or 'split'}:{fallback_idx}"
+        return f"{ds_name}:{hashlib.sha1(payload_str.encode('utf-8')).hexdigest()[:16]}"
 
     def _apply_mapping(self, row: Dict[str, Any]) -> Dict[str, Any]:
         mapped = {}

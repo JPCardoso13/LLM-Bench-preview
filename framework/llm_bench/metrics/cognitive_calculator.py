@@ -1017,7 +1017,6 @@ def _build_mcq_classification_summary(label_stats: Mapping[str, Mapping[str, int
             "tp": tp,
             "fp": fp,
             "fn": fn,
-            # Per-label precision, recall and F1.
             "precision": precision,
             "recall": recall,
             "f1": f1,
@@ -1039,22 +1038,6 @@ def _build_mcq_classification_summary(label_stats: Mapping[str, Mapping[str, int
             "per_label": per_label,
         },
     }
-
-
-def _get_field_value(result: BenchmarkResult, field_path: str) -> tuple[Any, bool]:
-    current: Any = result
-    for part in field_path.split("."):
-        if isinstance(current, BenchmarkResult):
-            if not hasattr(current, part):
-                return None, False
-            current = getattr(current, part)
-        elif isinstance(current, Mapping):
-            if part not in current:
-                return None, False
-            current = current[part]
-        else:
-            return None, False
-    return current, True
 
 
 def _build_quality_summary(

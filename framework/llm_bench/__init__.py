@@ -2,10 +2,15 @@
 
 __all__ = [
 	"backends",
+	"cli",
 	"formatters",
 	"ingestion",
+	"judge",
+	"metrics",
+	"reporting",
 	"runner",
 	"schemas",
+	"serving",
 	"telemetry",
 	"utils",
 ]

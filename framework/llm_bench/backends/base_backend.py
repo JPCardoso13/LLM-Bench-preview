@@ -17,7 +17,7 @@ class BaseBackend(ABC):
     @property
     @abstractmethod
     def backend_name(self) -> str:
-        """Label identifying this backend, e.g. 'vllm', 'openai'."""
+        """Label identifying this backend, recorded with every result."""
         pass
 
     @property

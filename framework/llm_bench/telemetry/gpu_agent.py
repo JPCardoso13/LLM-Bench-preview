@@ -6,17 +6,15 @@ RemoteHttpTelemetryCollector when the GPUs are on other hosts than the runner.
 from __future__ import annotations
 
 import argparse
-import csv
 import json
 import socket
-import subprocess
 import threading
 import time
-from collections import defaultdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from statistics import mean
 from typing import Any, Dict, List, Optional
 from urllib import parse
+
+from llm_bench.telemetry.nvidia_smi_collector import query_gpus, summarize_gpu_samples
 
 
 class SampleStore:
@@ -76,75 +74,13 @@ class SampleStore:
 
 
 def sample_once(gpu_indices: Optional[List[int]] = None) -> List[Dict[str, Any]]:
-    command = [
-        "nvidia-smi",
-        "--query-gpu=index,utilization.gpu,memory.used,memory.total",
-        "--format=csv,noheader,nounits",
-    ]
-    completed = subprocess.run(command, capture_output=True, text=True, check=False)
-    if completed.returncode != 0:
-        return []
-
+    readings = query_gpus(gpu_indices)
     timestamp_epoch_s = time.time()
-    samples: List[Dict[str, Any]] = []
-    for line in completed.stdout.strip().splitlines():
-        if not line.strip():
-            continue
-
-        row = next(csv.reader([line]))
-        if len(row) < 4:
-            continue
-
-        gpu_index = int(row[0].strip())
-        if gpu_indices is not None and gpu_index not in gpu_indices:
-            continue
-
-        samples.append(
-            {
-                "timestamp_epoch_s": timestamp_epoch_s,
-                "gpu_index": gpu_index,
-                "utilization_pct": float(row[1].strip()),
-                "memory_used_mb": float(row[2].strip()),
-                "memory_total_mb": float(row[3].strip()),
-            }
-        )
-
-    return samples
+    return [{"timestamp_epoch_s": timestamp_epoch_s, **r} for r in readings]
 
 
 def summarize_samples(samples: List[Dict[str, Any]]) -> Dict[str, Any]:
-    if not samples:
-        return {
-            "collector": "nvidia_smi_agent",
-            "sample_count": 0,
-            "node": socket.gethostname(),
-        }
-
-    by_gpu: Dict[int, List[Dict[str, Any]]] = defaultdict(list)
-    for sample in samples:
-        by_gpu[sample["gpu_index"]].append(sample)
-
-    utilization_values = [sample["utilization_pct"] for sample in samples]
-    memory_used_values = [sample["memory_used_mb"] for sample in samples]
-
-    return {
-        "collector": "nvidia_smi_agent",
-        "node": socket.gethostname(),
-        "sample_count": len(samples),
-        "gpu_indices": sorted(by_gpu.keys()),
-        "gpu_utilization_pct_avg": mean(utilization_values),
-        "gpu_utilization_pct_max": max(utilization_values),
-        "gpu_memory_used_mb_avg": mean(memory_used_values),
-        "gpu_memory_used_mb_max": max(memory_used_values),
-        "gpu_memory_used_mb_by_gpu_max": {
-            gpu_index: max(sample["memory_used_mb"] for sample in gpu_samples)
-            for gpu_index, gpu_samples in by_gpu.items()
-        },
-        "gpu_utilization_pct_by_gpu_max": {
-            gpu_index: max(sample["utilization_pct"] for sample in gpu_samples)
-            for gpu_index, gpu_samples in by_gpu.items()
-        },
-    }
+    return summarize_gpu_samples(samples, "nvidia_smi_agent", node=socket.gethostname())
 
 
 class Poller:

@@ -10,20 +10,7 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patches import Patch
 
-STEEL_BLUE = "#1F5A8C"
-MUTED_ORANGE = "#E8A33D"
-
-CATEGORICAL_PALETTE = [
-    "#1F5A8C",  # 1 steel blue (dark)
-    "#E8A33D",  # 2 muted orange (dark)
-    "#6FA3CC",  # 3 steel blue (mid)
-    "#F0C583",  # 4 muted orange (mid)
-    "#123A5C",  # 5 steel blue (deep)
-    "#B87A1E",  # 6 muted orange (deep)
-    "#A9C6E0",  # 7 steel blue (light)
-    "#F5D9AD",  # 8 muted orange (light)
-]
-FOLD_COLOR = "#898781"  # for any model past the eighth
+FOLD_COLOR = "#898781"  # models with no family shade left (see FAMILY_SHADES)
 
 SEQUENTIAL_BLUE_STEPS = [
     "#dbe7f2", "#b7cfe4", "#93b7d7", "#6fa3cc", "#3d7aad", "#1F5A8C", "#123a5c",
@@ -31,7 +18,6 @@ SEQUENTIAL_BLUE_STEPS = [
 
 PRIMARY_INK = "#0b0b0b"
 SECONDARY_INK = "#52514e"
-MUTED_INK = "#898781"
 GRIDLINE = "#e9e8e3"
 AXIS = "#c3c2b7"
 SURFACE = "#ffffff"
@@ -61,7 +47,7 @@ def _register_custom_font() -> None:
 _register_custom_font()
 
 
-def _sequential_cmap(task_id: str | None = None):
+def _sequential_cmap():
     return LinearSegmentedColormap.from_list("seq_steel_blue", SEQUENTIAL_BLUE_STEPS)
 
 
@@ -169,8 +155,6 @@ FAMILY_SHADES: list[list[str]] = [
     ["#123A5C", "#A9C6E0", "#1F5A8C", "#6FA3CC"],
     ["#B87A1E", "#F5D9AD", "#E8A33D", "#F0C583"],
 ]
-_FAMILY_SHADE_POOL = [c for shades in FAMILY_SHADES for c in shades]
-_FALLBACK_POOL = [c for c in CATEGORICAL_PALETTE if c not in _FAMILY_SHADE_POOL]
 
 # Hatch per family member, so models stay distinguishable in grayscale.
 FAMILY_HATCHES: list[list[str]] = [["", "///"], ["", "xxx"]]
@@ -187,28 +171,19 @@ def _family_group(family: str, groups: list[list[str]]) -> list[str] | None:
     return groups[i] if 0 <= i < len(groups) else None
 
 
-def model_color_map(model_names: list[str], task_id: str | None = None) -> dict[str, str]:
+def model_color_map(model_names: list[str]) -> dict[str, str]:
     """Fixed model -> color assignment, stable across figures and across runs."""
-    ordered = sorted(model_names)
-    family_members: dict[str, list[str]] = {}
-    for name in ordered:
-        family_members.setdefault(MODEL_FAMILY.get(name, name), []).append(name)
-
-    fallback_iter = iter(_FALLBACK_POOL)
-    colors: dict[str, str] = {}
-    for family, members in family_members.items():
-        shades = _family_group(family, FAMILY_SHADES)
-        for i, name in enumerate(members):
-            if shades and i < len(shades):
-                colors[name] = shades[i]
-            else:
-                colors[name] = next(fallback_iter, FOLD_COLOR)
-    return colors
+    return _family_indexed_map(model_names, FAMILY_SHADES, [], exhausted=FOLD_COLOR)
 
 
-def _family_indexed_map(model_names: list[str], family_table: list[list[str]], fallback_pool: list[str]) -> dict[str, str]:
+def _family_indexed_map(
+    model_names: list[str], family_table: list[list[str]], fallback_pool: list[str], exhausted: str | None = None,
+) -> dict[str, str]:
     """Group models by MODEL_FAMILY and assign the family's entries in
-    alphabetical order; anything left over draws from fallback_pool."""
+    alphabetical order; anything left over draws from fallback_pool, then
+    gets `exhausted` (default: the pool's last entry)."""
+    if exhausted is None:
+        exhausted = fallback_pool[-1] if fallback_pool else ""
     ordered = sorted(model_names)
     family_members: dict[str, list[str]] = {}
     for name in ordered:
@@ -222,7 +197,7 @@ def _family_indexed_map(model_names: list[str], family_table: list[list[str]], f
             if table and i < len(table):
                 assigned[name] = table[i]
             else:
-                assigned[name] = next(fallback_iter, fallback_pool[-1] if fallback_pool else "")
+                assigned[name] = next(fallback_iter, exhausted)
     return assigned
 
 
@@ -236,16 +211,6 @@ def model_marker_map(model_names: list[str]) -> dict[str, str]:
     """Marker shape per model - see FAMILY_MARKERS. The scatter-chart
     analogue of model_hatch_map."""
     return _family_indexed_map(model_names, FAMILY_MARKERS, _MARKER_FALLBACK_POOL)
-
-
-def metric_color_map(metric_names: list[str], task_id: str | None = None) -> dict[str, str]:
-    """Fixed metric -> color assignment, for charts where color identifies the metric."""
-    palette = CATEGORICAL_PALETTE
-    ordered = sorted(metric_names)
-    colors: dict[str, str] = {}
-    for i, name in enumerate(ordered):
-        colors[name] = palette[i] if i < len(palette) else FOLD_COLOR
-    return colors
 
 
 def _style_axes(ax, grid: bool = False) -> None:
@@ -355,51 +320,6 @@ def _draw_bar_panel(
         ax.set_ylabel(ylabel, color=PRIMARY_INK, fontsize=10)
 
 
-def _draw_model_grouped_bar_panel(
-    ax,
-    group_labels: list[str],
-    models: list[str],
-    colors_by_model: dict[str, str],
-    values_by_model: dict[str, list[float]],
-    ylabel: str | None = None,
-    emphasize_zero: bool = False,
-    annotate: bool = True,
-    annotate_decimals: int = 3,
-    annotate_rotation: int = 90,
-    hatches_by_model: dict[str, str] | None = None,
-) -> None:
-    """Grouped bar panel: one cluster per group_labels entry, one bar per model."""
-    n_groups = len(group_labels)
-    n_models = len(models)
-    bar_width = 0.8 / n_models
-
-    all_values: list[float] = []
-    for i, model in enumerate(models):
-        offset = (i - (n_models - 1) / 2) * bar_width
-        xs = [g + offset for g in range(n_groups)]
-        values = values_by_model[model]
-        all_values.extend(values)
-        hatch = hatches_by_model.get(model, "") if hatches_by_model else ""
-        bars = ax.bar(
-            xs, values, width=bar_width * 0.9, color=colors_by_model[model], zorder=3,
-            hatch=hatch or None, edgecolor=PRIMARY_INK if hatch else "none", linewidth=0.5 if hatch else 0,
-        )
-        if annotate:
-            for bar, value in zip(bars, values):
-                _annotate_bar(ax, bar, float(value), fontsize=7, rotation=annotate_rotation, decimals=annotate_decimals)
-
-    ax.set_xticks(range(n_groups))
-    ax.set_xticklabels(group_labels)
-    _set_categorical_xlim(ax, n_groups)
-    ax.set_ylim(*_padded_range(all_values, pad_frac=0.25 if annotate else 0.15))
-
-    if emphasize_zero:
-        ax.axhline(0, color=PRIMARY_INK, linewidth=1.2, zorder=4)
-
-    if ylabel:
-        ax.set_ylabel(ylabel, color=PRIMARY_INK, fontsize=10)
-
-
 def plot_headline_bar_chart(
     headline_df: pd.DataFrame,
     task_id: str,
@@ -419,7 +339,7 @@ def plot_headline_bar_chart(
     if subset.empty:
         raise ValueError(f"No data for {task_id}/{dataset}/{metric_name}")
 
-    colors_by_model = model_color_map(subset["model_name"].tolist(), task_id=task_id)
+    colors_by_model = model_color_map(subset["model_name"].tolist())
     hatches_by_model = model_hatch_map(subset["model_name"].tolist())
 
     fig, ax = plt.subplots(figsize=(max(4, 0.9 * len(subset)), 4))
@@ -458,7 +378,7 @@ def plot_grouped_metric_bar_chart(
         raise ValueError(f"No data for {task_id}/{dataset}/{metric_names}")
 
     models = sorted(subset["model_name"].unique())
-    colors_by_model = model_color_map(models, task_id=task_id)
+    colors_by_model = model_color_map(models)
     hatches_by_model = model_hatch_map(models)
     n_metrics = len(metric_names)
     # Opacity from 1.0 (first metric) down to 0.4 (last).
@@ -489,7 +409,7 @@ def plot_grouped_metric_bar_chart(
     ax.set_xticks(list(x))
     ax.set_xticklabels([display_model(m) for m in models], rotation=30, ha="right")
     _set_categorical_xlim(ax, len(models))
-    ax.set_ylim(*_padded_range(all_values, pad_frac=0.25))  # extra headroom for rotated labels
+    ax.set_ylim(*_padded_range(all_values, pad_frac=0.25))  # extra headroom for the value labels
     ax.set_ylabel("Score", color=PRIMARY_INK, fontsize=10)
     legend_handles = [
         Patch(facecolor=SECONDARY_INK, alpha=alphas[i], label=display_metric(m))
@@ -520,11 +440,6 @@ def judge_ramp(n: int) -> list[str]:
     return [_JUDGE_RAMP_CMAP(i / (n - 1)) for i in range(n)]
 
 
-def _ordinal_ramp(n: int, task_id: str | None = None) -> list[str]:
-    """n evenly-spaced steps across the judge ramp, light (worst) -> dark (best)."""
-    return judge_ramp(n)
-
-
 def _draw_stacked_bar_panel(
     ax,
     subset: pd.DataFrame,
@@ -532,7 +447,6 @@ def _draw_stacked_bar_panel(
     models: list[str],
     ramp: list[str],
     height: float = 0.6,
-    colors_by_model: dict[str, str] | None = None,
 ) -> None:
     """100%-stacked horizontal bar panel: one bar per model, segments = judge label shares."""
     display_labels = [display_model(m) for m in models]
@@ -554,11 +468,6 @@ def _draw_stacked_bar_panel(
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_xticklabels(["0%", "25%", "50%", "75%", "100%"])
 
-    if colors_by_model:
-        for tick_label, model in zip(ax.get_yticklabels(), models):
-            tick_label.set_color(colors_by_model[model])
-            tick_label.set_fontweight("bold")
-
 
 def plot_judge_distribution(
     judge_df: pd.DataFrame,
@@ -578,7 +487,7 @@ def plot_judge_distribution(
 
     labels = subset.sort_values("label_order")["label"].unique().tolist()
     models = sorted(subset["model_name"].unique())
-    ramp = _ordinal_ramp(len(labels), task_id=task_id)
+    ramp = judge_ramp(len(labels))
 
     fig, ax = plt.subplots(figsize=(7, max(2.5, 0.5 * len(models) + 1)))
     fig.patch.set_facecolor(SURFACE)
@@ -593,20 +502,6 @@ def plot_judge_distribution(
     fig.savefig(out_path, dpi=200, facecolor=SURFACE, bbox_inches="tight")
     plt.close(fig)
     return out_path
-
-
-def _draw_scatter_panel_plain(
-    ax, merged: pd.DataFrame, colors_by_model: dict[str, str], markers_by_model: dict[str, str] | None = None,
-) -> None:
-    """Scatter panel with markers only, for multi-panel figures with a shared legend."""
-    for _, row in merged.iterrows():
-        marker = markers_by_model.get(row["model_name"], "o") if markers_by_model else "o"
-        ax.scatter(
-            row["x"], row["y"], s=70, color=colors_by_model[row["model_name"]], zorder=3,
-            edgecolors=SCATTER_EDGE, linewidths=1.2, marker=marker,
-        )
-    ax.set_xlim(*_padded_data_range(merged["x"]))
-    ax.set_ylim(*_padded_data_range(merged["y"]))
 
 
 def plot_tradeoff_scatter(
@@ -630,7 +525,7 @@ def plot_tradeoff_scatter(
     if merged.empty:
         raise ValueError(f"No overlapping data for {task_id}/{dataset}: {x_metric} vs {y_metric}")
 
-    colors_by_model = model_color_map(merged["model_name"].tolist(), task_id=task_id)
+    colors_by_model = model_color_map(merged["model_name"].tolist())
     markers_by_model = model_marker_map(merged["model_name"].tolist())
 
     fig, ax = plt.subplots(figsize=(6, 5))
@@ -652,7 +547,7 @@ def plot_tradeoff_scatter(
         nxi, nyi = _normed(xi, yi)
         dx_sum = dy_sum = 0.0
         n_neighbors = 0
-        for j, (name_j, xj, yj) in enumerate(points):
+        for j, (_, xj, yj) in enumerate(points):
             if i == j:
                 continue
             nxj, nyj = _normed(xj, yj)
@@ -725,7 +620,7 @@ def plot_group_by_heatmap(
     fig, ax = plt.subplots(figsize=(max(5, 1.1 * len(wide.columns)), max(3, 0.6 * len(wide.index) + 1.5)))
     fig.patch.set_facecolor(SURFACE)
 
-    im = ax.imshow(wide.values, cmap=_sequential_cmap(task_id), vmin=0, vmax=1, aspect="auto")
+    im = ax.imshow(wide.values, cmap=_sequential_cmap(), vmin=0, vmax=1, aspect="auto")
 
     ax.set_xticks(range(len(wide.columns)))
     ax.set_xticklabels(wide.columns, rotation=30, ha="right", color=SECONDARY_INK, fontsize=9)

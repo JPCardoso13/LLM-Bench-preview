@@ -133,9 +133,9 @@ def _wait_for_ready(base_url: str, process: subprocess.Popen[Any], timeout_s: in
         if process.poll() is not None:
             return False
         try:
-            r = urllib.request.urlopen(probe, timeout=3)
-            if r.status == 200:
-                return True
+            with urllib.request.urlopen(probe, timeout=3) as r:
+                if r.status == 200:
+                    return True
         except Exception:
             pass
         time.sleep(1)

@@ -55,13 +55,20 @@ TRADEOFF_X_METRICS = ["decoding_throughput", "total_latency_ms_p99"]
 MCQ_METRIC_NAMES = {"accuracy", "precision", "recall", "f1"}
 
 
+def _judge_flag(value: str) -> tuple[str, str]:
+    item, sep, label = value.partition("=")
+    if not (sep and item and label):
+        raise argparse.ArgumentTypeError(f"expected ITEM=LABEL, got {value!r}")
+    return item, label
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate comparison figures and tables from outputs/reports/.")
     parser.add_argument("--reports-dir", default=str(REPORTS_DIR))
     parser.add_argument("--out-dir", default=str(ANALYSIS_DIR))
     parser.add_argument("--configs-dir", default="configs", help="models/ and tasks/ configs, for display names")
     parser.add_argument(
-        "--judge-flag", action="append", default=[], metavar="ITEM=LABEL",
+        "--judge-flag", action="append", default=[], type=_judge_flag, metavar="ITEM=LABEL",
         help="a judge label reported as a failure rate next to parse/truncation failures (repeatable)",
     )
     return parser.parse_args()
@@ -238,7 +245,7 @@ def build_label_bias(label_bias_df, out_dir: Path) -> None:
 
 def build_examples(examples_df, out_dir: Path) -> None:
     if examples_df.empty:
-        print("  examples/ skipped (no data - MCQ tasks have no free-text response to preview)")
+        print("  examples/ skipped (no generative diagnostics in the reports)")
         return
 
     count = 0
@@ -256,7 +263,6 @@ def main() -> None:
     reports_dir = Path(args.reports_dir)
     out_dir = Path(args.out_dir)
     register_display_names(Path(args.configs_dir))
-    judge_flag_rates = [tuple(flag.split("=", 1)) for flag in args.judge_flag]
 
     headline_df = load_headline_metrics(reports_dir)
     if headline_df.empty:
@@ -270,7 +276,7 @@ def main() -> None:
         register_rubric_items(judge_df["rubric_item"].unique())
     judge_agreement_df = load_judge_agreement(reports_dir)
     systems_df = load_systems_metrics(reports_dir)
-    reliability_df = load_reliability_metrics(reports_dir, judge_flag_rates=judge_flag_rates)
+    reliability_df = load_reliability_metrics(reports_dir, judge_flag_rates=args.judge_flag)
     examples_df = load_qualitative_examples(reports_dir)
     label_bias_df = load_label_bias(reports_dir)
 

@@ -37,7 +37,6 @@ from llm_bench.telemetry import (
     RemoteHttpTelemetryCollector,
     VllmMetricsTelemetryCollector,
 )
-from llm_bench.utils.io import save_results_json
 
 
 # A run config lives at <config root>/runs/<name>.yaml; its tasks and models
@@ -59,8 +58,9 @@ MANIFEST_PATH = OUTPUTS_DIR / "manifest.json"
 SERVE_LOG_DIR = Path("logs/vllm") / RUN_ID
 
 # Narrowing of the run config, e.g. one job per (model, dataset):
-# RUN_MODELS / RUN_DATASETS are comma-separated config stems / dataset names. EVAL_OFFSET resumes the single selected dataset at that
-# position of its full eval list.
+# RUN_MODELS / RUN_DATASETS are comma-separated config stems / dataset
+# names. EVAL_OFFSET resumes the single selected dataset at that position of
+# its full eval list.
 RUN_MODELS = [m for m in os.getenv("RUN_MODELS", "").split(",") if m]
 RUN_DATASETS = [d for d in os.getenv("RUN_DATASETS", "").split(",") if d]
 EVAL_OFFSET = os.getenv("EVAL_OFFSET")
@@ -167,6 +167,16 @@ def _build_node_collector(runtime_config: dict[str, Any]):
         )
 
     raise ValueError(f"Unsupported telemetry collector: {collector_name}")
+
+
+def model_max_tokens(model_cfg: dict[str, Any], task_cfg: dict[str, Any], task_id: str) -> int:
+    """The model config's max_tokens (one number, or {task_id: number}),
+    else the task's execution.max_tokens."""
+    task_default = task_cfg.get("execution", {}).get("max_tokens", 1024)
+    value = model_cfg.get("max_tokens", task_default)
+    if isinstance(value, dict):
+        value = value.get(task_id, task_default)
+    return int(value)
 
 
 def build_backend(
@@ -285,11 +295,7 @@ def run_benchmark_for_model(
     run_config: dict[str, Any],
     server_state: dict[str, Any],
 ) -> tuple[Path, dict[str, Any]]:
-    # A model config can set its own budget per task (max_tokens: {task_id: N}),
-    # e.g. a reasoning model that needs room for its reasoning block.
-    default_max_tokens = int(
-        model_cfg.get("max_tokens", {}).get(task_id, task_cfg.get("execution", {}).get("max_tokens", 1024))
-    )
+    default_max_tokens = model_max_tokens(model_cfg, task_cfg, task_id)
     formatter = build_formatter(task_cfg)
     telemetry_collector = build_telemetry_collector(runtime_cfg, base_url, server_state.get("kv_memory"))
 
@@ -298,7 +304,6 @@ def run_benchmark_for_model(
     max_consecutive_failures = int(task_cfg.get("execution", {}).get("max_consecutive_failures", 5))
     task_name = task_cfg.get("task_id", "task")
 
-    datasets_cfg = task_cfg.get("datasets", [])
     enabled_datasets = selected_datasets(task_cfg)
     grouped_results: dict[str, list[dict]] = {}
     dataset_status: dict[str, Any] = {}
@@ -491,10 +496,7 @@ def model_manifest_entry(model_cfg: dict[str, Any], task_bundles: list[dict[str,
         "chat_template_sha256": manifest.sha256_file(chat_template) if chat_template else None,
         "stop_token_ids": model_cfg.get("stop_token_ids"),
         "temperature": float(model_cfg.get("temperature", 0.0)),
-        "max_tokens": {
-            b["task_id"]: int(model_cfg.get("max_tokens", {}).get(b["task_id"], b["task_cfg"].get("execution", {}).get("max_tokens", 1024)))
-            for b in task_bundles
-        },
+        "max_tokens": {b["task_id"]: model_max_tokens(model_cfg, b["task_cfg"], b["task_id"]) for b in task_bundles},
         "base_url": model_cfg.get("base_url"),
         # The launch arguments minus the distributed-executor flag, which
         # depends on the allocation (see serve_mode).
@@ -725,11 +727,20 @@ def main() -> None:
     print(f"Overall multi-task summary written to: {overall_summary_path}")
     print(f"{'='*80}")
 
-    failed_tasks = [t for t in all_summaries["tasks"] if "error" in t]
-    print(f"\nRun complete")
-    print(f"Successful tasks: {len(all_summaries['tasks']) - len(failed_tasks)} | Failed tasks: {len(failed_tasks)}")
-
-    if failed_tasks:
+    # Failures at every level: a task config, a model on a task, a dataset
+    # (an error, or no sample answered).
+    failures = [t["task_id"] for t in all_summaries["tasks"] if "error" in t]
+    for task in all_summaries["tasks"]:
+        for entry in task.get("models", []):
+            if "error" in entry:
+                failures.append(f"{task['task_id']}/{entry['model_name']}")
+            failures += [
+                f"{task['task_id']}/{entry['model_name']}/{name}"
+                for name, status in entry.get("datasets", {}).items()
+                if status.get("error") or (status.get("attempted") and not status.get("succeeded"))
+            ]
+    print("\nRun complete" + (f", with failures: {', '.join(failures)}" if failures else ""))
+    if failures:
         sys.exit(1)
 
 

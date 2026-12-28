@@ -5,7 +5,6 @@ the same output directory:
 
     python3 analysis/results_appendix.py <out dir>
 """
-import collections
 import csv
 import json
 import re

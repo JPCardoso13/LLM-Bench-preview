@@ -34,7 +34,7 @@ def extract_mcq_answer_letter(text: str, patterns: list[str]) -> dict[str, Any]:
     Args:
         text: raw model response.
         patterns: ordered regex patterns, each capturing the answer letter in
-            group 1 (or matching the bare letter via group 0). Tried in order;
+            its first non-empty group (or matching the bare letter). Tried in order;
             every match across every pattern contributes a candidate. An empty
             list means no extraction is attempted - there is no built-in
             fallback pattern set.
@@ -51,7 +51,11 @@ def extract_mcq_answer_letter(text: str, patterns: list[str]) -> dict[str, Any]:
 
     for pattern in patterns:
         for match in re.findall(pattern, cleaned, re.IGNORECASE | re.MULTILINE):
+            if isinstance(match, tuple):
+                match = next((group for group in match if group), "")
             letter = str(match).upper()
+            if not letter:
+                continue
             if letter not in seen:
                 seen.add(letter)
                 candidates.append(letter)

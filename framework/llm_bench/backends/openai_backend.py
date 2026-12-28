@@ -17,17 +17,14 @@ class OpenAIBackend(BaseBackend):
         api_key: str = "EMPTY",
         temperature: float = 0.0,
         max_tokens: int = 1024,
-        extra_params: Optional[Dict[str, Any]] = None,
         stop_token_ids: Optional[List[int]] = None,
         top_logprobs: int = 0,
         store_prompt_token_ids: bool = False,
         vllm_api: bool = False,
     ):
         self._model_id = model_id
-        self._base_url = base_url
         self._temperature = temperature
         self._max_tokens = max_tokens
-        self._extra_params = extra_params or {}
         # vLLM's request extensions: the generated token IDs and stop_token_ids
         # (which vLLM adds to the model's own EOS ids). Other servers may
         # reject unknown fields, so they are sent only with vllm_api.
@@ -70,7 +67,6 @@ class OpenAIBackend(BaseBackend):
             logprobs=True,
             extra_body=extra_body,
             **optional,
-            **self._extra_params,
         )
 
     def generate(

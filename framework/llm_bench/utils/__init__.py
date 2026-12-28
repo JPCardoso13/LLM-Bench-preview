@@ -1,3 +1,3 @@
-from .io import save_results_jsonl
+from .io import save_results
 
-__all__ = ["save_results_jsonl"]
+__all__ = ["save_results"]

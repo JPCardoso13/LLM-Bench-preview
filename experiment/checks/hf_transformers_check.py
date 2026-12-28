@@ -7,7 +7,7 @@ prompt's token count must equal the stored input_tokens. Writes
 outputs/hf_transformers/<dataset>.jsonl (resumable); compared with vLLM by
 analysis/hf_transformers_compare.py. Launched by hf_transformers_check.sbatch.
 """
-import hashlib, json, os, time
+import hashlib, json, time
 from pathlib import Path
 import torch, torch.distributed as dist, yaml
 from transformers import AutoModelForCausalLM, AutoTokenizer

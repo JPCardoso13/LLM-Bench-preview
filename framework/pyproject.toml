@@ -19,8 +19,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Needed only when the framework launches the model server itself.
-vllm = ["vllm"]
+# Needed only when the framework launches the model server itself. The
+# startup checks (llm_bench.serving.vllm) read this release line's log format.
+vllm = ["vllm>=0.17,<0.18"]
 # Needed only by llm_bench.reporting.
 viz = [
   "pandas>=2.0",

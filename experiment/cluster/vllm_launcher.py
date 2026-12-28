@@ -1,9 +1,9 @@
 """
-Launcher shim for vLLM 0.19+ under Singularity --nv on clusters that do not
-set LD_LIBRARY_PATH for NVIDIA libs.
+Launcher shim for vLLM under Singularity --nv on clusters that do not set
+LD_LIBRARY_PATH for NVIDIA libs. Used as VLLM_SERVER_CMD (see run_job.sh).
 
-vLLM 0.19+ uses pynvml (CDLL("libnvidia-ml.so.1")) at argument-parse time to
-detect the device type.  Ubuntu-based containers don't ship libnvidia-ml, and
+vLLM loads pynvml (CDLL("libnvidia-ml.so.1")) at argument-parse time to
+detect the device type. Ubuntu-based containers don't ship libnvidia-ml, and
 some Singularity/Apptainer configurations bind-mount it into a non-standard
 path rather than injecting it via LD_LIBRARY_PATH.
 
@@ -33,7 +33,6 @@ _SEARCH_PATHS = [
 
 
 def _find_nvml_dir() -> str | None:
-    # Already loadable — nothing to do.
     try:
         ctypes.CDLL("libnvidia-ml.so.1")
         return ""
@@ -61,8 +60,8 @@ def _find_nvml_dir() -> str | None:
 def _sync_hf_env() -> None:
     """Sync HF offline/cache env vars before vLLM imports huggingface_hub.
 
-    vLLM 0.19.1 reads huggingface_hub.constants.HF_HUB_OFFLINE (computed at
-    import time) to decide whether to attempt network access.  If any of the
+    vLLM reads huggingface_hub.constants.HF_HUB_OFFLINE (computed at import
+    time) to decide whether to attempt network access.  If any of the
     HF offline env vars didn't reach this process (e.g. because Singularity's
     SINGULARITYENV_* translation was skipped), this function recovers them from
     whatever IS available and ensures the constants are set consistently.
@@ -123,8 +122,7 @@ def main() -> None:
 
     _sync_hf_env()
 
-    # Replace this process with the real vLLM server.
-    # sys.argv[1:] contains the vLLM flags (--model, --port, …).
+    # sys.argv[1:] holds the vLLM flags (--model, --port, ...).
     os.execvp(sys.executable,
               [sys.executable, "-m", "vllm.entrypoints.openai.api_server"] + sys.argv[1:])
 

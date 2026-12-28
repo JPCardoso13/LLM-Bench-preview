@@ -19,6 +19,6 @@ class BaseLoader(ABC):
         Load the dataset and return validated sample objects split by usage.
 
         Returns:
-            Dict[str, List[BenchmarkSample]]: A dictionary with keys like 'eval' and 'fewshot'.
+            Dict[str, List[MCQSample | GenerativeSample]]: A dictionary with keys like 'eval' and 'fewshot'.
         """
         pass

@@ -1,13 +1,20 @@
 """Compare the framework's own timing metrics (TTFT, end-to-end latency,
 pooled ITL) with vLLM's /metrics endpoint for the same requests.
 
-All tasks in TASK_CONFIG_PATHS run in one vLLM session between a single
-before/after /metrics scrape, so vLLM's numbers are summed over every task;
-run one task at a time for per-task numbers.
+The tasks given run in one vLLM session between a single before/after
+/metrics scrape, so vLLM's numbers are summed over every task; run one task
+at a time for per-task numbers (analysis/timing_validation.py reads one run
+per task):
+
+    python3 validation/vllm_metrics_validation.py cdkr
+    python3 validation/vllm_metrics_validation.py oecr
+
+Outputs go to outputs/vllm_metrics_validation/validation_<tasks>/.
 """
 import json
 import os
 import re
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -16,7 +23,6 @@ RUN_ID = os.environ.setdefault("RUN_ID", "vllm_metrics_validation")
 
 from llm_bench.cli.run import (
     RAW_RESULTS_DIR,
-    REPORTS_DIR,
     load_task_bundle,
     load_yaml,
     run_benchmark_for_model,
@@ -25,12 +31,10 @@ from llm_bench.cli.run import (
 from llm_bench.serving import start_vllm, stop_vllm
 
 MODEL_CONFIG_PATH = Path("configs/models/llama3_8b_instruct.yaml")
-TASK_CONFIG_PATHS = [
-    Path("configs/tasks/validation/cdkr.yaml"),
-    Path("configs/tasks/validation/oecr.yaml"),
-]
+TASKS = sys.argv[1:] or ["cdkr", "oecr"]
+TASK_CONFIG_PATHS = [Path(f"configs/tasks/validation/{task}.yaml") for task in TASKS]
 
-VALIDATION_OUT_DIR = Path("outputs") / RUN_ID / "validation"
+VALIDATION_OUT_DIR = Path("outputs") / RUN_ID / f"validation_{'_'.join(TASKS)}"
 VALIDATION_OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

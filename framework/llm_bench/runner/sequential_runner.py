@@ -172,22 +172,16 @@ class SequentialRunner:
                 pending.append(result)
 
                 if len(pending) >= self._flush_every:
-                    if write_json_array:
-                        save_results(results, self._output_path)
-                    else:
-                        save_results(pending, self._output_path)
+                    save_results(results if write_json_array else pending, self._output_path)
                     pending = []
                     print(f"Flushed results at sample {local_i + 1}/{len(samples)}")
         finally:
+            # Also on an abort, so the results gathered so far are kept.
+            if pending:
+                save_results(results if write_json_array else pending, self._output_path)
             run_summary = self._telemetry_collector.stop_run(run_context)
             if run_summary:
                 print(f"Telemetry run summary: {run_summary}")
-
-        if pending:
-            if write_json_array:
-                save_results(results, self._output_path)
-            else:
-                save_results(pending, self._output_path)
 
         print(
             f"Run complete. {len(results)}/{len(samples)} samples succeeded "
@@ -223,8 +217,7 @@ class SequentialRunner:
             fields = {"answer": sample.answer}
             if sample.ref_reasoning is not None:
                 fields["ref_reasoning"] = sample.ref_reasoning
-            # Numeric-range bounds (e.g. MedCalc-Bench's lower/upper limits)
-            # are forwarded from metadata when present.
+            # Numeric-range bounds, forwarded from metadata when present.
             for key in ("lower_limit", "upper_limit", "output_type"):
                 if key in sample.metadata:
                     fields[key] = sample.metadata[key]
