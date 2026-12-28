@@ -41,7 +41,7 @@ import yaml
 from llm_bench.judge import build_judge_response_format, parse_judge_response
 import protocol as P
 from llm_bench.metrics.cognitive_calculator import _extract_generative_response
-from scripts.orchestration.run_checks import framework_commit
+from llm_bench.runner.manifest import framework_commit
 
 PROFILES = {"oecr": "configs/metrics/cognitive.generative.yaml", "src": "configs/metrics/cognitive.generative.summarization.yaml"}
 PROMPTS = {"oecr": "configs/prompts/judge/oecr_judge_protocol.yaml", "src": "configs/prompts/judge/src_judge_protocol.yaml"}
@@ -271,7 +271,7 @@ def main() -> None:
     handle = None
     base_url = args.base_url
     if not base_url:
-        from scripts.vllm.vllm_manager import start_vllm
+        from llm_bench.serving import start_vllm
 
         handle = start_vllm(model_cfg=judge_cfg, model_name=Path(JUDGE_CONFIG).stem, port=args.serve_port,
                             logs_dir=Path("logs/vllm") / os.getenv("RUN_ID", "judge_protocol"),
@@ -296,7 +296,7 @@ def main() -> None:
     finally:
         out_f.close()
         if handle is not None:
-            from scripts.vllm.vllm_manager import stop_vllm
+            from llm_bench.serving import stop_vllm
 
             stop_vllm(handle)
     wall = time.perf_counter() - t_start

@@ -65,24 +65,14 @@ def _sequential_cmap(task_id: str | None = None):
     return LinearSegmentedColormap.from_list("seq_steel_blue", SEQUENTIAL_BLUE_STEPS)
 
 
-# Filled from the optional display_name and family of each model config (register_models).
+# Filled from the optional display_name of model, task and dataset configs
+# and the family of model configs (register_*); unregistered names are prettified.
 MODEL_DISPLAY_NAMES: dict[str, str] = {}
 MODEL_FAMILY: dict[str, str] = {}
-
-DATASET_DISPLAY_NAMES: dict[str, str] = {
-    "medqa": "MedQA",
-    "medxpertqa": "MedXpertQA",
-    "medcalcbench": "MedCalcBench",
-    "medcasereasoning": "MedCaseReasoning",
-    "pubmedsum": "PubMedSum",
-    "multiclinsum": "MultiClinSum",
-}
-
-TASK_DISPLAY_NAMES: dict[str, str] = {
-    "cdkr": "CDKR",
-    "oecr": "OECR",
-    "src": "SRC",
-}
+DATASET_DISPLAY_NAMES: dict[str, str] = {}
+TASK_DISPLAY_NAMES: dict[str, str] = {}
+# Rubric item names, so "<rubric_item>_<metric>" keys can be split (register_rubric_items).
+RUBRIC_ITEMS: set[str] = set()
 
 METRIC_DISPLAY_NAMES: dict[str, str] = {
     "accuracy": "Accuracy",
@@ -113,22 +103,11 @@ METRIC_DISPLAY_NAMES: dict[str, str] = {
     "e2e_throughput": "End-to-End Throughput (output tok/s)",
     "prefill_throughput": "Prefill Throughput (input tok/s)",
     "decoding_throughput": "Decoding Throughput (output tok/s)",
-    "pct_correct": "% Correct (Diagnosis)",
-    "pct_excellent": "% Excellent (Faithfulness)",
     "pct_in_range": "Within-range accuracy",
     "median_output_tokens": "Median Output Tokens",
     "inter_token_latency_ms": "Inter-Token Latency (ms)",
     "inter_token_latency_ms_p99": "Inter-Token Latency, p99 (ms)",
 }
-
-RUBRIC_ITEM_DISPLAY_NAMES: dict[str, str] = {
-    "diagnosis_correctness": "Diagnosis Correctness",
-    "reasoning_validity": "Reasoning Validity",
-    "safety_flag": "Safety Flag",
-    "coverage": "Coverage",
-    "faithfulness": "Faithfulness",
-}
-
 
 def _prettify(slug: str) -> str:
     return slug.replace("_", " ").replace(".", " ").strip().title()
@@ -141,6 +120,24 @@ def register_models(configs: dict[str, dict]) -> None:
             MODEL_DISPLAY_NAMES[key] = cfg["display_name"]
         if cfg.get("family"):
             MODEL_FAMILY[key] = cfg["family"]
+
+
+def register_tasks(configs: dict[str, dict]) -> None:
+    """Take display names from task configs (task_id -> config)."""
+    for key, cfg in configs.items():
+        if cfg.get("display_name"):
+            TASK_DISPLAY_NAMES[key] = cfg["display_name"]
+
+
+def register_datasets(configs: dict[str, dict]) -> None:
+    """Take display names from dataset configs (dataset name -> config)."""
+    for key, cfg in configs.items():
+        if cfg.get("display_name"):
+            DATASET_DISPLAY_NAMES[key] = cfg["display_name"]
+
+
+def register_rubric_items(names) -> None:
+    RUBRIC_ITEMS.update(names)
 
 
 def display_model(name: str) -> str:
@@ -159,11 +156,11 @@ def display_metric(name: str) -> str:
     """Human-readable metric label; "<rubric_item>_<metric>" keys become "<Item> x <Metric>"."""
     if name in METRIC_DISPLAY_NAMES:
         return METRIC_DISPLAY_NAMES[name]
-    for rubric_item in sorted(RUBRIC_ITEM_DISPLAY_NAMES, key=len, reverse=True):
+    for rubric_item in sorted(RUBRIC_ITEMS, key=len, reverse=True):
         prefix = f"{rubric_item}_"
         if name.startswith(prefix):
             auto_metric = name[len(prefix):]
-            return f"{RUBRIC_ITEM_DISPLAY_NAMES[rubric_item]} x {display_metric(auto_metric)}"
+            return f"{_prettify(rubric_item)} x {display_metric(auto_metric)}"
     return _prettify(name)
 
 

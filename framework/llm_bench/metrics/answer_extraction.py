@@ -77,11 +77,6 @@ def extract_mcq_answer_letter(text: str, patterns: list[str]) -> dict[str, Any]:
     }
 
 
-# Valid option letters per CDKR dataset, for the leading-letter rule below:
-# MedQA-USMLE-4-options has A-D, MedXpertQA A-J.
-LEADING_LETTER_OPTIONS = {"medqa": "ABCD", "medxpertqa": "ABCDEFGHIJ"}
-
-
 def extract_leading_letter(text: str, valid_letters: str) -> str | None:
     """Secondary MCQ score, used only where the primary extractor
     (extract_mcq_answer_letter) returns no letter.

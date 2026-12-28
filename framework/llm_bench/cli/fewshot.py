@@ -3,35 +3,34 @@
 For each enabled dataset of a task with num_fewshot > 0, loads the dataset
 (full eval list and few-shot pool, at the dataset config's pinned revision)
 and writes the file named by the dataset's `fewshot_assignment` key in the
-task config. Run once; the files are then read by the orchestrator.
+task config. Run once; the runner then reads the files.
 
-    python3 <framework>/scripts/orchestration/build_fewshot_assignments.py [--tasks cdkr oecr]
+    python -m llm_bench.cli.fewshot [--tasks <task> ...]
 
-Run from the experiment directory.
+Without --tasks, every task config in --tasks-dir. Run from the directory
+the configs' paths are relative to.
 """
 
 import argparse
 import json
 import logging
-import sys
 from pathlib import Path
 
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-
-from llm_bench.ingestion import YamlLoader  # noqa: E402
-from llm_bench.runner.fewshot_assignment import GENERATOR, build_assignment, file_sha256  # noqa: E402
+from llm_bench.ingestion import YamlLoader
+from llm_bench.runner.fewshot_assignment import GENERATOR, build_assignment, file_sha256
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--tasks", nargs="+", default=["cdkr", "oecr"])
+    parser.add_argument("--tasks", nargs="+", help="task config stems (default: all)")
     parser.add_argument("--tasks-dir", default="configs/tasks")
     args = parser.parse_args()
     logging.disable(logging.WARNING)
 
-    for task in args.tasks:
+    tasks = args.tasks or sorted(p.stem for p in Path(args.tasks_dir).glob("*.yaml") if p.stem != "template")
+    for task in tasks:
         task_cfg = yaml.safe_load(Path(args.tasks_dir, f"{task}.yaml").read_text(encoding="utf-8"))
         execution = task_cfg.get("execution", {})
         k = int(execution.get("num_fewshot", 0))

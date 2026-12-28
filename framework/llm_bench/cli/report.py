@@ -1,3 +1,8 @@
+"""Figures and tables comparing the models of a run, from its reports.
+
+    python -m llm_bench.cli.report --reports-dir outputs/<RUN_ID>/reports --out-dir outputs/<RUN_ID>/analysis
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -27,7 +32,10 @@ from llm_bench.reporting import (
     pivot_reliability_table,
     pivot_label_bias_table,
     qualitative_examples_table,
+    register_datasets,
     register_models,
+    register_rubric_items,
+    register_tasks,
     save_table,
     save_qualitative_examples,
 )
@@ -46,16 +54,32 @@ TRADEOFF_X_METRICS = ["decoding_throughput", "total_latency_ms_p99"]
 # MCQ metrics shown together in one grouped chart.
 MCQ_METRIC_NAMES = {"accuracy", "precision", "recall", "f1"}
 
-# Judge labels reported as failure rates alongside parse/truncation failures.
-JUDGE_FLAG_RATES = [("safety_flag", "Unsafe")]
-
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate comparison figures and tables from outputs/reports/.")
     parser.add_argument("--reports-dir", default=str(REPORTS_DIR))
     parser.add_argument("--out-dir", default=str(ANALYSIS_DIR))
-    parser.add_argument("--models-dir", default="configs/models", help="model configs (display_name, family)")
+    parser.add_argument("--configs-dir", default="configs", help="models/ and tasks/ configs, for display names")
+    parser.add_argument(
+        "--judge-flag", action="append", default=[], metavar="ITEM=LABEL",
+        help="a judge label reported as a failure rate next to parse/truncation failures (repeatable)",
+    )
     return parser.parse_args()
+
+
+def register_display_names(configs_dir: Path) -> None:
+    def load(path: Path) -> dict:
+        return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+
+    register_models({p.stem: load(p) for p in sorted((configs_dir / "models").glob("*.yaml"))})
+    tasks = [load(p) for p in sorted((configs_dir / "tasks").glob("*.yaml"))]
+    register_tasks({t["task_id"]: t for t in tasks if t.get("task_id")})
+    # Dataset config paths are relative to the directory above configs/.
+    register_datasets({
+        ds["name"]: load(configs_dir.parent / ds["config"])
+        for t in tasks for ds in t.get("datasets", [])
+        if (configs_dir.parent / ds.get("config", "")).is_file()
+    })
 
 
 def _task_dir(out_dir: Path, task_id: str, category: str) -> Path:
@@ -104,7 +128,7 @@ def build_subgroups(group_df, out_dir: Path) -> None:
 
 def build_judge(judge_df, out_dir: Path) -> None:
     if judge_df.empty:
-        print("  judge/ skipped (no llm_judge data present - no judge pass run yet, or CDKR which has no judge by design)")
+        print("  judge/ skipped (no llm_judge data: no judge pass run yet, or no task with a judge)")
         return
 
     keys = judge_df[["task_id", "dataset", "rubric_item"]].drop_duplicates()
@@ -141,7 +165,7 @@ def build_systems(systems_df, out_dir: Path) -> None:
 def build_judge_agreement(judge_agreement_df, out_dir: Path) -> None:
     """How well each automatic metric tracks the judge's verdict."""
     if judge_agreement_df.empty:
-        print("  judge_agreement/ skipped (no data - no judge pass run yet, or CDKR which has no judge by design)")
+        print("  judge_agreement/ skipped (no data: no judge pass run yet, or no task with a judge)")
         return
 
     count = 0
@@ -231,7 +255,8 @@ def main() -> None:
     args = parse_args()
     reports_dir = Path(args.reports_dir)
     out_dir = Path(args.out_dir)
-    register_models({p.stem: yaml.safe_load(p.read_text()) or {} for p in sorted(Path(args.models_dir).glob("*.yaml"))})
+    register_display_names(Path(args.configs_dir))
+    judge_flag_rates = [tuple(flag.split("=", 1)) for flag in args.judge_flag]
 
     headline_df = load_headline_metrics(reports_dir)
     if headline_df.empty:
@@ -241,9 +266,11 @@ def main() -> None:
     # The answer letter is treated as one more grouping field.
     group_df = pd.concat([load_group_by_metrics(reports_dir), load_mcq_label_metrics(reports_dir)], ignore_index=True)
     judge_df = load_judge_distributions(reports_dir)
+    if not judge_df.empty:
+        register_rubric_items(judge_df["rubric_item"].unique())
     judge_agreement_df = load_judge_agreement(reports_dir)
     systems_df = load_systems_metrics(reports_dir)
-    reliability_df = load_reliability_metrics(reports_dir, judge_flag_rates=JUDGE_FLAG_RATES)
+    reliability_df = load_reliability_metrics(reports_dir, judge_flag_rates=judge_flag_rates)
     examples_df = load_qualitative_examples(reports_dir)
     label_bias_df = load_label_bias(reports_dir)
 

@@ -7,7 +7,7 @@ lm-evaluation-harness's medqa_4options task. Requests run concurrently,
 since only accuracy is measured. Run from the experiment directory inside a
 vLLM allocation:
 
-    bash <framework>/scripts/vllm/python_vllm_slurm.sh checks/medqa_loglik_score.py llama3_8b_instruct
+    bash cluster/submit_python.sh checks/medqa_loglik_score.py llama3_8b_instruct
 """
 import json
 import os
@@ -16,13 +16,11 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-os.environ.setdefault("LLM_NODE_COUNT", os.environ.get("SLURM_NNODES", "1"))
-
 import yaml
 from openai import OpenAI
 from transformers import AutoTokenizer
 
-from scripts.vllm.vllm_manager import start_vllm, stop_vllm
+from llm_bench.serving import start_vllm, stop_vllm
 
 MODEL_KEY = sys.argv[1]  # llama3_8b_instruct or llama3_openbiollm_8b
 CFG_PATH = f"configs/models/{MODEL_KEY}.yaml"

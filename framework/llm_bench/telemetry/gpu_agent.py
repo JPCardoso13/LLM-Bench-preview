@@ -1,4 +1,8 @@
-#!/usr/bin/env python3
+"""Per-node GPU sampler (nvidia-smi) served over HTTP, read by
+RemoteHttpTelemetryCollector when the GPUs are on other hosts than the runner.
+
+    python -m llm_bench.telemetry.gpu_agent --port 9101
+"""
 from __future__ import annotations
 
 import argparse
@@ -218,7 +222,7 @@ def parse_gpu_indices(raw: Optional[str]) -> Optional[List[int]]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--host", default="0.0.0.0")
     parser.add_argument("--port", type=int, default=9101)
     parser.add_argument("--poll-interval-s", type=float, default=0.5)

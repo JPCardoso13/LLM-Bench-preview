@@ -1,21 +1,189 @@
-"""Serving checks and the run manifest.
-
-Startup assertions against the vLLM log and server (revision, prefix caching,
-end-of-turn token in the stop set), the prefix-cache counter check, and the
-pieces of outputs/<RUN_ID>/manifest.json.
+"""Launching a vLLM server per model, and checks against the server it
+started: startup-log assertions (revision, prefix caching), the end-of-turn
+token in the stop set, the prefix-cache counter and the KV-cache pool size.
 """
 
 from __future__ import annotations
 
-import hashlib
-import importlib.metadata
 import json
 import os
 import re
+import shlex
+import signal
 import subprocess
+import sys
+import time
 import urllib.request
 from pathlib import Path
-from typing import Any
+from typing import Any, Dict
+
+from .handle import ServerHandle
+
+
+def _terminate_process_tree(process: subprocess.Popen[Any], timeout_s: int = 20) -> None:
+    if process.poll() is not None:
+        return
+
+    try:
+        pgid = os.getpgid(process.pid)
+        os.killpg(pgid, signal.SIGTERM)
+        process.wait(timeout=timeout_s)
+        return
+    except Exception:
+        pass
+
+    try:
+        process.terminate()
+        process.wait(timeout=5)
+        return
+    except Exception:
+        pass
+
+    try:
+        pgid = os.getpgid(process.pid)
+        os.killpg(pgid, signal.SIGKILL)
+    except Exception:
+        try:
+            process.kill()
+        except Exception:
+            return
+
+    try:
+        process.wait(timeout=5)
+    except Exception:
+        pass
+
+
+def build_args(model_cfg: Dict[str, Any], port: int, distributed: bool) -> list[str]:
+    """vLLM server arguments for a model config."""
+    model_id = str(model_cfg.get("model_id"))
+    tp = int(model_cfg.get("tensor_parallel_size", 1))
+    max_model_len = int(model_cfg.get("max_model_len", 8192))
+    gpu_mem_util = float(model_cfg.get("gpu_memory_utilization", 0.8))
+    # CPU swap per TP rank; vLLM's 4GiB default can exceed node RAM at high TP.
+    # Override per model with swap_space_gb.
+    swap_space_gb = float(model_cfg.get("swap_space_gb", 2))
+    # vLLM's warm-up batch is sized by max_num_seqs and can run out of memory at
+    # the default 256; generation sends one request at a time.
+    max_num_seqs = int(model_cfg.get("max_num_seqs", 8))
+
+    args = [
+        "--model",
+        model_id,
+        "--served-model-name",
+        model_id,
+        "--host",
+        "0.0.0.0",
+        "--port",
+        str(port),
+        "--tensor-parallel-size",
+        str(max(1, tp)),
+        "--max-model-len",
+        str(max_model_len),
+        "--gpu-memory-utilization",
+        str(gpu_mem_util),
+        "--swap-space",
+        str(swap_space_gb),
+        "--max-num-seqs",
+        str(max_num_seqs),
+    ]
+
+    # Pins the Hub commit; vLLM loads the tokenizer at the same commit
+    # (tokenizer_revision defaults to revision).
+    revision = model_cfg.get("revision")
+    if revision:
+        args.extend(["--revision", str(revision)])
+
+    # Unset keeps vLLM's default (on wherever the model supports it).
+    enable_prefix_caching = model_cfg.get("enable_prefix_caching")
+    if enable_prefix_caching is not None:
+        args.append("--enable-prefix-caching" if enable_prefix_caching else "--no-enable-prefix-caching")
+
+    chat_template = model_cfg.get("chat_template")
+    if chat_template:
+        # A file path relative to the working directory, or a template string.
+        args.extend(["--chat-template", chat_template])
+
+    if model_cfg.get("enforce_eager", True):
+        args.append("--enforce-eager")
+
+    if model_cfg.get("trust_remote_code", False):
+        args.append("--trust-remote-code")
+
+    if distributed:
+        args.extend(["--distributed-executor-backend", "ray"])
+    elif tp > 1:
+        args.extend(["--distributed-executor-backend", "mp"])
+
+    return args
+
+
+def server_command() -> list[str]:
+    """The command that starts the server, before build_args. VLLM_SERVER_CMD
+    replaces vLLM's own OpenAI-compatible server, e.g. with a wrapper script
+    that prepares the environment and then runs it."""
+    custom = os.getenv("VLLM_SERVER_CMD")
+    return shlex.split(custom) if custom else [sys.executable, "-m", "vllm.entrypoints.openai.api_server"]
+
+
+def _wait_for_ready(base_url: str, process: subprocess.Popen[Any], timeout_s: int = 240) -> bool:
+    deadline = time.time() + timeout_s
+    probe = f"{base_url}/models"
+    while time.time() < deadline:
+        if process.poll() is not None:
+            return False
+        try:
+            r = urllib.request.urlopen(probe, timeout=3)
+            if r.status == 200:
+                return True
+        except Exception:
+            pass
+        time.sleep(1)
+    return False
+
+
+def start_vllm(model_cfg: Dict[str, Any], model_name: str, port: int = 8000, logs_dir: str | Path = "logs/vllm", timeout_s: int = 240) -> ServerHandle:
+    logs_dir = Path(logs_dir)
+    logs_dir.mkdir(parents=True, exist_ok=True)
+
+    # Ray's executor (tensor parallel across nodes) when a Ray cluster is
+    # given through RAY_ADDRESS; otherwise vLLM's single-node executor.
+    tp = int(model_cfg.get("tensor_parallel_size", 1))
+    distributed = bool(os.getenv("RAY_ADDRESS")) and tp > 1
+    mode = "distributed" if distributed else ("multi_gpu" if tp > 1 else "single")
+
+    cmd = server_command() + build_args(model_cfg, port, distributed)
+    log_path = logs_dir / f"vllm_{model_name}_{mode}.log"
+
+    env = os.environ.copy()
+
+    with open(log_path, "w", encoding="utf-8") as lf:
+        process = subprocess.Popen(
+            cmd,
+            stdout=lf,
+            stderr=subprocess.STDOUT,
+            env=env,
+            start_new_session=True,
+        )
+
+    host = os.getenv("VLLM_HOST_IP") or "127.0.0.1"
+    base_url = f"http://{host}:{port}/v1"
+
+    if not _wait_for_ready(base_url, process, timeout_s):
+        _terminate_process_tree(process)
+        raise RuntimeError(f"vLLM failed to become ready, see {log_path}")
+
+    return ServerHandle(base_url=base_url, mode=mode, kind="vllm", process=process, log_path=log_path)
+
+
+def stop_vllm(handle: ServerHandle | None) -> None:
+    if handle is None or handle.process is None:
+        return
+    proc = handle.process
+    if proc.poll() is not None:
+        return
+    _terminate_process_tree(proc)
+
 
 # Startup log lines recorded in the manifest (vLLM 0.17.0 wording).
 STARTUP_LINE_PATTERNS = {
@@ -26,10 +194,6 @@ STARTUP_LINE_PATTERNS = {
     "graph_capturing": r"Graph capturing finished in .*",
     "init_engine": r"init engine \(profile, create kv cache, warmup model\) took .*",
 }
-
-
-def sha256_file(path: str | Path) -> str:
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def _server_root(base_url: str) -> str:
@@ -169,70 +333,3 @@ def kv_cache_memory(base_url: str, model_cfg: dict[str, Any], startup: dict[str,
     except Exception as exc:  # noqa: BLE001
         out["error"] = f"{type(exc).__name__}: {exc}"
     return out
-
-
-def package_versions() -> dict[str, Any]:
-    versions: dict[str, Any] = {}
-    for pkg in ("vllm", "torch", "openai", "transformers", "datasets", "bert-score"):
-        try:
-            versions[pkg] = importlib.metadata.version(pkg)
-        except importlib.metadata.PackageNotFoundError:
-            versions[pkg] = None
-    try:
-        import torch
-
-        versions["cuda"] = torch.version.cuda
-    except Exception:
-        versions["cuda"] = None
-    return versions
-
-
-def framework_commit() -> dict[str, Any]:
-    def git(*args: str) -> str:
-        # rstrip only: porcelain lines start with a status column that may be a space.
-        return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout.rstrip()
-
-    try:
-        # sha256 of every modified or untracked file, so a run made on
-        # uncommitted code still identifies the exact code it used.
-        root = Path(git("rev-parse", "--show-toplevel"))
-        changed = {}
-        for line in git("status", "--porcelain", "--untracked-files=all").splitlines():
-            path = line[3:].split(" -> ")[-1]
-            changed[path] = sha256_file(root / path) if (root / path).is_file() else "deleted"
-        return {"commit": git("rev-parse", "HEAD"), "uncommitted_files": changed}
-    except Exception as exc:
-        return {"commit": None, "error": str(exc)}
-
-
-def host_info(run_dir: Path) -> dict[str, Any]:
-    """Hostnames, GPU ids and driver, as run_pipeline.sh recorded them per node."""
-    path = run_dir / "host_gpus.txt"
-    return {
-        "slurm_job_id": os.getenv("SLURM_JOB_ID"),
-        "slurm_nodelist": os.getenv("SLURM_JOB_NODELIST"),
-        "cuda_visible_devices": os.getenv("CUDA_VISIBLE_DEVICES"),
-        "per_node_gpus": path.read_text(encoding="utf-8").splitlines() if path.exists() else None,
-    }
-
-
-def dataset_revisions(dataset_config_paths: list[str]) -> dict[str, Any]:
-    import yaml
-
-    out = {}
-    for path in dataset_config_paths:
-        cfg = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-        source = cfg.get("source", {})
-        entry: dict[str, Any] = {"config": path, "config_sha256": sha256_file(path)}
-        if source.get("hub_path"):
-            entry.update(hub_path=source["hub_path"], revision=source.get("revision"))
-        files = source.get("data_files")
-        if isinstance(files, dict):
-            entry["data_files"] = {k: {"path": v, "sha256": sha256_file(v)} for k, v in files.items()}
-        out[source.get("name", path)] = entry
-    return out
-
-
-def write_manifest(path: Path, manifest: dict[str, Any]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(manifest, indent=2, default=str) + "\n", encoding="utf-8")

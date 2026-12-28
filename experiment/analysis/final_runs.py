@@ -62,6 +62,9 @@ FINAL: dict[tuple[str, str], str] = {
 
 _cache: dict[Path, dict] = {}
 
+# Valid option letters per CDKR dataset: MedQA-USMLE-4-options has A-D, MedXpertQA A-J.
+LEADING_LETTER_OPTIONS = {"medqa": "ABCD", "medxpertqa": "ABCDEFGHIJ"}
+
 OECR_MARKER = "Now answer the following case."
 
 

@@ -1,4 +1,5 @@
 task_id: src
+display_name: SRC
 task_type: generative
 
 prompt:
@@ -23,7 +24,7 @@ execution:
   fewshot_seed: 42
 
 runtime:
-  telemetry_config: configs/runtime/telemetry.auto.yaml
+  telemetry_config: configs/runtime/telemetry.yaml
 
 metrics:
   systems_profile: configs/metrics/systems.yaml

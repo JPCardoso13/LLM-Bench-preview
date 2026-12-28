@@ -1,0 +1,10 @@
+# GPU sampling on the host running the benchmark, plus vLLM's /metrics. For
+# GPUs on other hosts, use collector: remote_http with the endpoints of
+# llm_bench.telemetry.gpu_agent.
+telemetry:
+  enabled: true
+  collector: nvidia_smi
+  poll_interval_s: 0.2
+  vllm_metrics:
+    enabled: true
+    poll_interval_s: 0.1

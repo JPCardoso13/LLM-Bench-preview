@@ -14,7 +14,7 @@ from pathlib import Path
 
 RUN_ID = os.environ.setdefault("RUN_ID", "vllm_metrics_validation")
 
-from scripts.orchestration.orchestrator import (
+from llm_bench.cli.run import (
     RAW_RESULTS_DIR,
     REPORTS_DIR,
     load_task_bundle,
@@ -22,7 +22,7 @@ from scripts.orchestration.orchestrator import (
     run_benchmark_for_model,
     compute_and_save_metrics,
 )
-from scripts.vllm.vllm_manager import start_vllm, stop_vllm
+from llm_bench.serving import start_vllm, stop_vllm
 
 MODEL_CONFIG_PATH = Path("configs/models/llama3_8b_instruct.yaml")
 TASK_CONFIG_PATHS = [
@@ -95,11 +95,13 @@ def main():
         (VALIDATION_OUT_DIR / "discovered_histogram_names.json").write_text(json.dumps(histogram_names, indent=2))
 
         raw_results = {}
+        server_state = {"requests_sent": 0, "kv_memory": None, "server_checks": True, "vllm_api": True}
         for bundle in task_bundles:
             task_id = bundle["task_id"]
             print(f"\n-- Running task {task_id} --")
             raw_results[task_id] = run_benchmark_for_model(
-                model_cfg, model_name, bundle["task_cfg"], bundle["runtime_cfg"], handle.base_url, task_id
+                model_cfg, model_name, bundle["task_cfg"], bundle["runtime_cfg"], handle.base_url, task_id,
+                {}, server_state,
             )
 
         after_text = scrape_metrics(handle.base_url)

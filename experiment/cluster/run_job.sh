@@ -1,6 +1,6 @@
 #!/bin/bash
 # SLURM job body: vLLM serving, generation, judge pass and report. Submitted by
-# slurm_orchestrator.sh, which passes the resource requests as sbatch flags and
+# submit_run.sh, which passes the resource requests as sbatch flags and
 # sets FRAMEWORK_DIR and WORKDIR (the experiment directory).
 
 set -euo pipefail
@@ -11,8 +11,8 @@ if [[ -z "$SINGULARITY_BIN" ]]; then
     exit 127
 fi
 
-FRAMEWORK_DIR="${FRAMEWORK_DIR:?FRAMEWORK_DIR is not set - submit through slurm_orchestrator.sh}"
-WORKDIR="${WORKDIR:?WORKDIR is not set - submit through slurm_orchestrator.sh}"
+FRAMEWORK_DIR="${FRAMEWORK_DIR:?FRAMEWORK_DIR is not set - submit through submit_run.sh}"
+WORKDIR="${WORKDIR:?WORKDIR is not set - submit through submit_run.sh}"
 SIF="${SIF:?SIF is not set - path to the container image}"
 cd "$WORKDIR"
 
@@ -46,8 +46,9 @@ HF_EVICT_BETWEEN_MODELS="${HF_EVICT_BETWEEN_MODELS:-0}"
 SERVE_PORT="${SERVE_PORT:-8000}"
 RAY_PORT="${RAY_PORT:-6379}"
 RUN_CONFIG="${RUN_CONFIG:-}"
-GENERATION_SCRIPT="${GENERATION_SCRIPT:-$FRAMEWORK_DIR/scripts/orchestration/orchestrator.py}"
-JUDGE_SCRIPT="${JUDGE_SCRIPT:-$FRAMEWORK_DIR/scripts/orchestration/llm_judge_run.py}"
+# A script path, or "-m <module>".
+GENERATION_SCRIPT="${GENERATION_SCRIPT:--m llm_bench.cli.run}"
+JUDGE_SCRIPT="${JUDGE_SCRIPT:--m llm_bench.cli.judge}"
 
 extract_first_int() {
     local value="$1"
@@ -99,7 +100,7 @@ trap cleanup EXIT
 
 # The container's environment, passed to every srun below.
 # HF_HUB_DISABLE_XET: the hf-xet download client failed or hung on some repos.
-singularity_exports="ALL,SINGULARITYENV_HF_HOME=$HF_HOME,SINGULARITYENV_HUGGINGFACE_HUB_CACHE=$HF_HOME/hub,SINGULARITYENV_HF_HUB_OFFLINE=$HF_HUB_OFFLINE,SINGULARITYENV_TRANSFORMERS_OFFLINE=$TRANSFORMERS_OFFLINE,SINGULARITYENV_HF_DATASETS_OFFLINE=$HF_DATASETS_OFFLINE,SINGULARITYENV_HF_OFFLINE=$HF_OFFLINE,SINGULARITYENV_HF_EVICT_BETWEEN_MODELS=$HF_EVICT_BETWEEN_MODELS,SINGULARITYENV_HF_HUB_DISABLE_XET=1,SINGULARITYENV_PYTORCH_ALLOC_CONF=expandable_segments:True,SINGULARITYENV_PYTHONPATH=$FRAMEWORK_DIR${PYTHONPATH:+:$PYTHONPATH},SINGULARITYENV_LLM_API_KEY=${LLM_API_KEY:-EMPTY},SINGULARITYENV_LLM_NODE_COUNT=$node_count,SINGULARITYENV_SERVE_PORT=$SERVE_PORT,SINGULARITYENV_RUN_CONFIG=$RUN_CONFIG,SINGULARITYENV_RUN_ID=$RUN_ID,SINGULARITYENV_RUN_MODELS=${RUN_MODELS:-},SINGULARITYENV_RUN_DATASETS=${RUN_DATASETS:-}${EVAL_OFFSET:+,SINGULARITYENV_EVAL_OFFSET=$EVAL_OFFSET},SINGULARITYENV_TELEMETRY_CONFIG=$TELEMETRY_CONFIG"
+singularity_exports="ALL,SINGULARITYENV_HF_HOME=$HF_HOME,SINGULARITYENV_HUGGINGFACE_HUB_CACHE=$HF_HOME/hub,SINGULARITYENV_HF_HUB_OFFLINE=$HF_HUB_OFFLINE,SINGULARITYENV_TRANSFORMERS_OFFLINE=$TRANSFORMERS_OFFLINE,SINGULARITYENV_HF_DATASETS_OFFLINE=$HF_DATASETS_OFFLINE,SINGULARITYENV_HF_OFFLINE=$HF_OFFLINE,SINGULARITYENV_HF_EVICT_BETWEEN_MODELS=$HF_EVICT_BETWEEN_MODELS,SINGULARITYENV_HF_HUB_DISABLE_XET=1,SINGULARITYENV_PYTORCH_ALLOC_CONF=expandable_segments:True,SINGULARITYENV_PYTHONPATH=$FRAMEWORK_DIR${PYTHONPATH:+:$PYTHONPATH},SINGULARITYENV_LLM_API_KEY=${LLM_API_KEY:-EMPTY},SINGULARITYENV_VLLM_SERVER_CMD=python3 $WORKDIR/cluster/vllm_launcher.py,SINGULARITYENV_SERVE_PORT=$SERVE_PORT,SINGULARITYENV_RUN_CONFIG=$RUN_CONFIG,SINGULARITYENV_RUN_ID=$RUN_ID,SINGULARITYENV_RUN_MODELS=${RUN_MODELS:-},SINGULARITYENV_RUN_DATASETS=${RUN_DATASETS:-}${EVAL_OFFSET:+,SINGULARITYENV_EVAL_OFFSET=$EVAL_OFFSET},SINGULARITYENV_TELEMETRY_CONFIG=$TELEMETRY_CONFIG"
 container=("$SINGULARITY_BIN" exec --nv -B "$FRAMEWORK_DIR" -B "$WORKDIR" --env-file .env "$SIF")
 
 echo "Job $SLURM_JOB_ID on node $(hostname), nodes=${node_count}, gpus_per_node=${gpus_per_node}"
@@ -150,7 +151,7 @@ for node in "${nodes_array[@]}"; do
     TELEMETRY_ENDPOINTS+=("http://${node_ip}:${telemetry_port}")
     srun --overlap --nodes=1 --ntasks=1 -w "$node" --export="${singularity_exports}" \
         "${container[@]}" \
-        python3 "$FRAMEWORK_DIR/scripts/telemetry/nvidia_smi_agent.py" --host 0.0.0.0 --port "$telemetry_port" --poll-interval-s 0.2 &
+        python3 -m llm_bench.telemetry.gpu_agent --host 0.0.0.0 --port "$telemetry_port" --poll-interval-s 0.2 &
     TELEMETRY_PIDS+=("$!")
     sleep 2
 done
@@ -186,7 +187,7 @@ if [[ "${SKIP_GENERATION:-0}" == "1" ]]; then
     echo "SKIP_GENERATION=1: skipping generation, judging existing outputs/${RUN_ID}/raw/"
     EXIT_CODE=0
 else
-    if [[ -z "$RUN_CONFIG" && "$GENERATION_SCRIPT" == "$FRAMEWORK_DIR/scripts/orchestration/orchestrator.py" ]]; then
+    if [[ -z "$RUN_CONFIG" && "$GENERATION_SCRIPT" == "-m llm_bench.cli.run" ]]; then
         echo "Error: RUN_CONFIG is not set" >&2
         exit 2
     fi
@@ -195,7 +196,7 @@ else
     srun --overlap --nodes=1 --ntasks=1 \
         --export="${singularity_exports}" \
         "${container[@]}" \
-        python3 -u "$GENERATION_SCRIPT" || EXIT_CODE=$?
+        python3 -u $GENERATION_SCRIPT || EXIT_CODE=$?
     echo "Generation exited with code: $EXIT_CODE"
 fi
 GENERATION_EXIT_CODE=$EXIT_CODE
@@ -209,7 +210,7 @@ elif [[ "$EXIT_CODE" -eq 0 ]]; then
     srun --overlap --nodes=1 --ntasks=1 \
         --export="${singularity_exports}" \
         "${container[@]}" \
-        python3 -u "$JUDGE_SCRIPT" ${JUDGE_ARGS} || JUDGE_EXIT_CODE=$?
+        python3 -u $JUDGE_SCRIPT ${JUDGE_ARGS} || JUDGE_EXIT_CODE=$?
     echo "Judge pass exited with code: $JUDGE_EXIT_CODE"
     EXIT_CODE=$JUDGE_EXIT_CODE
 else
@@ -223,8 +224,9 @@ if [[ "$GENERATION_EXIT_CODE" -eq 0 ]]; then
     srun --overlap --nodes=1 --ntasks=1 \
         --export="${singularity_exports}" \
         "${container[@]}" \
-        python3 -u "$FRAMEWORK_DIR/scripts/analysis/generate_report.py" \
-        --reports-dir "outputs/$RUN_ID/reports" --out-dir "outputs/$RUN_ID/analysis" || REPORT_EXIT_CODE=$?
+        python3 -u -m llm_bench.cli.report \
+        --reports-dir "outputs/$RUN_ID/reports" --out-dir "outputs/$RUN_ID/analysis" \
+        --judge-flag safety_flag=Unsafe || REPORT_EXIT_CODE=$?
     echo "Report generation exited with code: $REPORT_EXIT_CODE"
 else
     echo "Skipping report generation: generation did not exit cleanly"

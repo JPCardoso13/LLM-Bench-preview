@@ -1,3 +1,11 @@
+"""LLM-as-judge pass over a run's saved raw results.
+
+    RUN_CONFIG=configs/runs/<name>.yaml python -m llm_bench.cli.judge --judge-model <judge model config>
+
+Each task's cognitive profile names the rubric and judge prompt
+(llm_judge block); the verdicts are merged into the run's cognitive summaries.
+"""
+
 from __future__ import annotations
 
 import argparse
@@ -9,8 +17,7 @@ from typing import Any, Mapping
 
 from tqdm import tqdm
 
-from scripts.vllm.vllm_manager import start_vllm, stop_vllm
-from scripts.orchestration.orchestrator import (
+from llm_bench.cli.run import (
     RAW_RESULTS_DIR,
     REPORTS_DIR,
     RUN_ID,
@@ -26,6 +33,7 @@ from llm_bench.judge import JudgeClient, build_judge_messages, build_judge_respo
 from llm_bench.metrics import summarize_judge_group, summarize_judge_agreement
 from llm_bench.metrics.answer_extraction import clean_response_text, is_unfinished_reasoning
 from llm_bench.schemas import BenchmarkResult
+from llm_bench.serving import start_server, stop_server
 
 JUDGED_RESULTS_DIR = Path("outputs") / RUN_ID / "judged"
 DEFAULT_CONCURRENCY = 16
@@ -206,7 +214,7 @@ def main() -> None:
     startup_timeout_s = int(judge_cfg.get("startup_timeout_s", args.startup_timeout_s))
     concurrency = int(judge_cfg.get("concurrency", DEFAULT_CONCURRENCY))
 
-    handle = start_vllm(
+    handle = start_server(
         model_cfg=judge_cfg,
         model_name=judge_model_name,
         port=args.serve_port,
@@ -228,7 +236,7 @@ def main() -> None:
             print(f"\n{'='*80}\nTASK: {task_cfg_path.stem}\n{'='*80}")
             run_task(judge_client, task_cfg_path, concurrency)
     finally:
-        stop_vllm(handle)
+        stop_server(handle)
 
 
 if __name__ == "__main__":

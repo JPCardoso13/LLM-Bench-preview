@@ -1,3 +1,5 @@
+display_name: MedXpertQA
+
 source:
   name: "medxpertqa"
   hub_path: "TsinghuaC3I/MedXpertQA"

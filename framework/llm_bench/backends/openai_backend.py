@@ -21,14 +21,20 @@ class OpenAIBackend(BaseBackend):
         stop_token_ids: Optional[List[int]] = None,
         top_logprobs: int = 0,
         store_prompt_token_ids: bool = False,
+        vllm_api: bool = False,
     ):
         self._model_id = model_id
         self._base_url = base_url
         self._temperature = temperature
         self._max_tokens = max_tokens
         self._extra_params = extra_params or {}
-        # Sent with every request (vLLM adds them to the model's own EOS ids).
+        # vLLM's request extensions: the generated token IDs and stop_token_ids
+        # (which vLLM adds to the model's own EOS ids). Other servers may
+        # reject unknown fields, so they are sent only with vllm_api.
+        self._vllm_api = vllm_api
         self._stop_token_ids = list(stop_token_ids) if stop_token_ids else []
+        if self._stop_token_ids and not vllm_api:
+            raise ValueError("stop_token_ids is a vLLM request field; it needs vllm_api")
         # Diagnostics only: the top-k alternatives at the last generated
         # position, and the prompt's token IDs.
         self._top_logprobs = int(top_logprobs)
@@ -48,9 +54,9 @@ class OpenAIBackend(BaseBackend):
         return self._model_id
 
     def _create_stream(self, messages: List[Dict[str, str]], max_tokens: int):
-        # vLLM-specific request fields: return_token_ids streams the generated
-        # token IDs (and the prompt's, in the first chunk).
-        extra_body = {"return_token_ids": True}
+        # return_token_ids streams the generated token IDs (and the prompt's,
+        # in the first chunk).
+        extra_body: Dict[str, Any] = {"return_token_ids": True} if self._vllm_api else {}
         if self._stop_token_ids:
             extra_body["stop_token_ids"] = self._stop_token_ids
         optional = {"top_logprobs": self._top_logprobs} if self._top_logprobs else {}

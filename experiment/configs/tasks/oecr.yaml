@@ -1,4 +1,5 @@
 task_id: oecr
+display_name: OECR
 task_type: generative
 
 prompt:
@@ -22,12 +23,12 @@ execution:
   flush_every: 10
   # Room for reasoning models' chain of thought; model configs can override it.
   max_tokens: 8192
-  # Seed used by build_fewshot_assignments.py to build the fewshot_assignment
+  # Seed used by llm_bench.cli.fewshot to build the fewshot_assignment
   # files; the runner itself draws nothing.
   fewshot_seed: 42
 
 runtime:
-  telemetry_config: configs/runtime/telemetry.auto.yaml
+  telemetry_config: configs/runtime/telemetry.yaml
 
 metrics:
   systems_profile: configs/metrics/systems.yaml

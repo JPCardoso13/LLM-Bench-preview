@@ -1,3 +1,5 @@
+display_name: MedCalcBench
+
 source:
   name: "medcalcbench"
   hub_path: "nsk7153/MedCalc-Bench-Verified"

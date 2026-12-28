@@ -1,4 +1,5 @@
 task_id: oecr
+display_name: OECR
 task_type: generative
 
 prompt:
@@ -7,11 +8,13 @@ prompt:
 datasets:
   - name: medcalcbench
     config: configs/datasets/medcalcbench.yaml
+    fewshot_assignment: configs/fewshot_assignments/oecr__medcalcbench.json
     enabled: false
     eval_limit: null
 
   - name: medcasereasoning
     config: configs/datasets/medcasereasoning.yaml
+    fewshot_assignment: configs/fewshot_assignments/oecr__medcasereasoning.json
     enabled: true
     eval_limit: 200
 
@@ -23,7 +26,7 @@ execution:
   fewshot_seed: 42
 
 runtime:
-  telemetry_config: configs/runtime/telemetry.auto.yaml
+  telemetry_config: configs/runtime/telemetry.yaml
 
 metrics:
   systems_profile: configs/metrics/systems.yaml

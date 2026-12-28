@@ -1,3 +1,5 @@
+display_name: MedCaseReasoning
+
 source:
   name: "medcasereasoning"
   hub_path: "zou-lab/MedCaseReasoning"

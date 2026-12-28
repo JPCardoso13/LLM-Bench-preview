@@ -4,7 +4,7 @@ from typing import Any, Mapping
 
 
 def build_judge_response_format(task_id: str, rubric: Mapping[str, Any]) -> dict:
-    """Build a vLLM response_format (json_schema) from a profile's llm_judge.rubric block."""
+    """Build an OpenAI-style response_format (json_schema) from a profile's llm_judge.rubric block."""
     properties = {
         item_name: {"type": "string", "enum": list(item_cfg["labels"])}
         for item_name, item_cfg in rubric.items()

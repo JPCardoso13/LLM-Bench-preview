@@ -1,6 +1,6 @@
 #!/bin/bash
 # SLURM job body that runs a Python script in the container, with a Ray
-# cluster across the allocated nodes. Submitted by python_vllm_slurm.sh.
+# cluster across the allocated nodes. Submitted by submit_python.sh.
 
 set -euo pipefail
 
@@ -8,8 +8,8 @@ PYTHON_SCRIPT="$1"
 shift
 PYTHON_ARGS=("$@")
 
-FRAMEWORK_DIR="${FRAMEWORK_DIR:?FRAMEWORK_DIR is not set - submit through python_vllm_slurm.sh}"
-WORKDIR="${WORKDIR:?WORKDIR is not set - submit through python_vllm_slurm.sh}"
+FRAMEWORK_DIR="${FRAMEWORK_DIR:?FRAMEWORK_DIR is not set - submit through submit_python.sh}"
+WORKDIR="${WORKDIR:?WORKDIR is not set - submit through submit_python.sh}"
 SIF="${SIF:?SIF is not set - path to the container image}"
 cd "$WORKDIR"
 
@@ -29,13 +29,11 @@ export SINGULARITYENV_TRANSFORMERS_OFFLINE="$TRANSFORMERS_OFFLINE"
 export SINGULARITYENV_HF_DATASETS_OFFLINE="$HF_DATASETS_OFFLINE"
 export SINGULARITYENV_PYTORCH_ALLOC_CONF="expandable_segments:True"
 export SINGULARITYENV_PYTHONPATH="$FRAMEWORK_DIR${PYTHONPATH:+:$PYTHONPATH}"
+export SINGULARITYENV_VLLM_SERVER_CMD="python3 $WORKDIR/cluster/vllm_launcher.py"
 container=(singularity exec --nv -B "$FRAMEWORK_DIR" -B "$WORKDIR" --env-file .env "$SIF")
 
 RAY_PORT="${RAY_PORT:-6379}"
 node_count="${SLURM_NNODES:-1}"
-# vllm_manager.start_vllm() takes its multi-node path only when LLM_NODE_COUNT > 1.
-export LLM_NODE_COUNT="$node_count"
-export SINGULARITYENV_LLM_NODE_COUNT="$node_count"
 
 if [[ "$node_count" -gt 1 ]]; then
     mapfile -t nodes_array < <(scontrol show hostnames "$SLURM_JOB_NODELIST")

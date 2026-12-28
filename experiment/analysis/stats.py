@@ -21,9 +21,8 @@ from typing import Any
 import yaml
 
 import stat_tests as S
-from final_runs import fewshot_snippets
+from final_runs import LEADING_LETTER_OPTIONS, fewshot_snippets
 from llm_bench.metrics.answer_extraction import (
-    LEADING_LETTER_OPTIONS,
     extract_leading_letter,
     extract_mcq_answer_letter,
     is_unfinished_reasoning,

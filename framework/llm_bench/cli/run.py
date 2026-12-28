@@ -1,3 +1,11 @@
+"""Generation and metrics for every model and task of a run config.
+
+    RUN_CONFIG=configs/runs/<name>.yaml python -m llm_bench.cli.run
+
+Each model is served once (see llm_bench.serving), runs every task, and its
+metrics are computed after the server has stopped.
+"""
+
 from __future__ import annotations
 
 import gc
@@ -12,15 +20,16 @@ from typing import Any
 import torch
 import yaml
 
-from scripts.orchestration import run_checks
-from scripts.vllm.vllm_manager import _build_cmd, start_vllm, stop_vllm
 from llm_bench.backends import OpenAIBackend
 from llm_bench.formatters import GenerativeFormatter, MCQFormatter
 from llm_bench.ingestion import YamlLoader
 from llm_bench.metrics import calculate_cognitive_metrics, calculate_system_metrics
 from llm_bench.runner import SequentialRunner
 from llm_bench.runner.fewshot_assignment import load_assignment
+from llm_bench.runner import manifest
 from llm_bench.schemas import BenchmarkResult
+from llm_bench.serving import start_server, stop_server
+from llm_bench.serving import vllm as vllm_server
 from llm_bench.telemetry import (
     CompositeTelemetryCollector,
     NvidiaSmiTelemetryCollector,
@@ -49,9 +58,8 @@ REJECTED_DIR = OUTPUTS_DIR / "rejected"
 MANIFEST_PATH = OUTPUTS_DIR / "manifest.json"
 SERVE_LOG_DIR = Path("logs/vllm") / RUN_ID
 
-# Per-job narrowing of the run config, for one SLURM job per (model,
-# dataset): RUN_MODELS / RUN_DATASETS are comma-separated config stems /
-# dataset names. EVAL_OFFSET resumes the single selected dataset at that
+# Narrowing of the run config, e.g. one job per (model, dataset):
+# RUN_MODELS / RUN_DATASETS are comma-separated config stems / dataset names. EVAL_OFFSET resumes the single selected dataset at that
 # position of its full eval list.
 RUN_MODELS = [m for m in os.getenv("RUN_MODELS", "").split(",") if m]
 RUN_DATASETS = [d for d in os.getenv("RUN_DATASETS", "").split(",") if d]
@@ -110,7 +118,7 @@ def load_dotenv(path: str | Path = ".env") -> None:
 
 
 def resolve_runtime_config_path(task_cfg: dict[str, Any]) -> Path:
-    # run_pipeline.sh writes one per job and exports its path.
+    # TELEMETRY_CONFIG lets a launcher pass a config written for its job.
     return Path(os.getenv("TELEMETRY_CONFIG") or task_cfg["runtime"]["telemetry_config"])
 
 
@@ -162,7 +170,11 @@ def _build_node_collector(runtime_config: dict[str, Any]):
 
 
 def build_backend(
-    model_cfg: dict[str, Any], base_url: str, max_tokens: int = 1024, diagnostics: dict[str, Any] | None = None
+    model_cfg: dict[str, Any],
+    base_url: str,
+    max_tokens: int = 1024,
+    diagnostics: dict[str, Any] | None = None,
+    vllm_api: bool = False,
 ) -> OpenAIBackend:
     model_id = str(model_cfg["model_id"])
 
@@ -179,6 +191,7 @@ def build_backend(
         stop_token_ids=model_cfg.get("stop_token_ids"),
         top_logprobs=int(diagnostics.get("top_logprobs", 0)),
         store_prompt_token_ids=bool(diagnostics.get("store_prompt_token_ids", False)),
+        vllm_api=vllm_api,
     )
 
 
@@ -330,7 +343,10 @@ def run_benchmark_for_model(
 
             # Per-dataset generation budget, falling back to the task's.
             max_tokens = int(ds.get("max_tokens", default_max_tokens))
-            backend = build_backend(model_cfg, base_url, max_tokens=max_tokens, diagnostics=run_config.get("diagnostics"))
+            backend = build_backend(
+                model_cfg, base_url, max_tokens=max_tokens, diagnostics=run_config.get("diagnostics"),
+                vllm_api=server_state["vllm_api"],
+            )
 
             tmp_output_path = TMP_RESULTS_DIR / task_id / model_name / f"{dataset_name}.json"
             tmp_output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -353,7 +369,7 @@ def run_benchmark_for_model(
 
             results = runner.run(eval_samples)
             grouped_results[dataset_name] = [r.model_dump(mode="json") for r in results]
-            prefix_queries = run_checks.prefix_cache_queries(base_url)
+            prefix_queries = vllm_server.prefix_cache_queries(base_url) if server_state["server_checks"] else None
             dataset_status[dataset_name] = {
                 "attempted": len(eval_samples),
                 "succeeded": len(results),
@@ -472,16 +488,17 @@ def model_manifest_entry(model_cfg: dict[str, Any], task_bundles: list[dict[str,
         "tensor_parallel_size": model_cfg.get("tensor_parallel_size"),
         "enable_prefix_caching": model_cfg.get("enable_prefix_caching"),
         "chat_template": chat_template,
-        "chat_template_sha256": run_checks.sha256_file(chat_template) if chat_template else None,
+        "chat_template_sha256": manifest.sha256_file(chat_template) if chat_template else None,
         "stop_token_ids": model_cfg.get("stop_token_ids"),
         "temperature": float(model_cfg.get("temperature", 0.0)),
         "max_tokens": {
             b["task_id"]: int(model_cfg.get("max_tokens", {}).get(b["task_id"], b["task_cfg"].get("execution", {}).get("max_tokens", 1024)))
             for b in task_bundles
         },
-        # The launch command minus the distributed-executor flag, which
+        "base_url": model_cfg.get("base_url"),
+        # The launch arguments minus the distributed-executor flag, which
         # depends on the allocation (see serve_mode).
-        "vllm_args": _build_cmd(model_cfg, serve_port, distributed=False)[2:],
+        "vllm_args": None if model_cfg.get("base_url") else vllm_server.build_args(model_cfg, serve_port, distributed=False),
     }
 
 
@@ -502,15 +519,15 @@ def run_single_model(
     print(f"\n== Model: {model_name} ==")
     manifest_entry = model_manifest_entry(model_cfg, task_bundles, serve_port)
     MANIFEST["models"][model_name] = manifest_entry
-    run_checks.write_manifest(MANIFEST_PATH, MANIFEST)
+    manifest.write_manifest(MANIFEST_PATH, MANIFEST)
 
-    # Pass 1: generation, while vLLM is up. A task that failed here is
+    # Pass 1: generation, while the server is up. A task that failed here is
     # skipped in pass 2.
     raw_results: dict[str, tuple[Path, Any] | Exception] = {}
     handle = None
     try:
         model_startup_timeout_s = int(model_cfg.get("startup_timeout_s", startup_timeout_s))
-        handle = start_vllm(
+        handle = start_server(
             model_cfg=model_cfg,
             model_name=model_name,
             port=serve_port,
@@ -520,19 +537,26 @@ def run_single_model(
         print(f"  Serving at {handle.base_url} (mode={handle.mode})")
         os.environ["LLM_BASE_URL"] = handle.base_url
 
-        # Startup assertions: any failure aborts this model before a request is sent.
         manifest_entry["serve_mode"] = handle.mode
-        manifest_entry["vllm_log"] = str(handle.log_path)
-        manifest_entry["startup"] = run_checks.startup_log_checks(handle.log_path, model_cfg)
-        manifest_entry["end_of_turn"] = run_checks.end_of_turn_check(handle.base_url, model_cfg)
-        manifest_entry["prefix_cache_queries_at_start"] = run_checks.prefix_cache_queries(handle.base_url)
-        manifest_entry["kv_memory"] = run_checks.kv_cache_memory(handle.base_url, model_cfg, manifest_entry["startup"])
-        run_checks.write_manifest(MANIFEST_PATH, MANIFEST)
-        print(f"  Startup checks passed: {json.dumps({k: v for k, v in manifest_entry['startup'].items() if k != 'startup_lines'})}")
+        server_checks = handle.kind == "vllm"
+        if server_checks:
+            # Startup assertions: any failure aborts this model before a request is sent.
+            manifest_entry["vllm_log"] = str(handle.log_path)
+            manifest_entry["startup"] = vllm_server.startup_log_checks(handle.log_path, model_cfg)
+            manifest_entry["end_of_turn"] = vllm_server.end_of_turn_check(handle.base_url, model_cfg)
+            manifest_entry["prefix_cache_queries_at_start"] = vllm_server.prefix_cache_queries(handle.base_url)
+            manifest_entry["kv_memory"] = vllm_server.kv_cache_memory(handle.base_url, model_cfg, manifest_entry["startup"])
+            manifest.write_manifest(MANIFEST_PATH, MANIFEST)
+            print(f"  Startup checks passed: {json.dumps({k: v for k, v in manifest_entry['startup'].items() if k != 'startup_lines'})}")
 
         # One per server start, shared by every dataset's runner, so only the
         # very first request sent to this server is flagged is_first_request.
-        server_state: dict[str, Any] = {"requests_sent": 0, "kv_memory": manifest_entry.get("kv_memory")}
+        server_state: dict[str, Any] = {
+            "requests_sent": 0,
+            "kv_memory": manifest_entry.get("kv_memory"),
+            "server_checks": server_checks,
+            "vllm_api": bool(model_cfg.get("vllm_api", server_checks)),
+        }
 
         for bundle in task_bundles:
             task_id = bundle["task_id"]
@@ -545,7 +569,7 @@ def run_single_model(
                 manifest_entry.setdefault("datasets", {}).update(
                     {f"{task_id}/{name}": status for name, status in raw_results[task_id][1].items()}
                 )
-                run_checks.write_manifest(MANIFEST_PATH, MANIFEST)
+                manifest.write_manifest(MANIFEST_PATH, MANIFEST)
             except Exception as exc:
                 print(f"  ERROR generating {model_name} on task {task_id}: {exc}")
                 raw_results[task_id] = exc
@@ -555,8 +579,9 @@ def run_single_model(
             raw_results[bundle["task_id"]] = exc
     finally:
         serve_mode = handle.mode if handle is not None else "unknown"
-        stop_vllm(handle)
-        time.sleep(8)
+        stop_server(handle)
+        if handle is not None and handle.kind == "vllm":
+            time.sleep(8)
         maybe_evict_hf_cache_between_models()
 
     # Pass 2: metrics computation, now that the GPU is free.
@@ -610,13 +635,13 @@ def run_manifest(run_config: dict[str, Any], task_bundles: list[dict[str, Any]])
             if int(b["task_cfg"].get("execution", {}).get("num_fewshot", 0)) > 0:
                 fewshot[f"{b['task_id']}/{ds['name']}"] = {
                     "path": ds["fewshot_assignment"],
-                    "sha256": run_checks.sha256_file(ds["fewshot_assignment"]),
+                    "sha256": manifest.sha256_file(ds["fewshot_assignment"]),
                 }
     local_files = {}
     for path in run_config.get("local_data_files", []):
         if not Path(path).exists():
             raise RuntimeError(f"local data file {path} (run config local_data_files) does not exist")
-        local_files[path] = run_checks.sha256_file(path)
+        local_files[path] = manifest.sha256_file(path)
     bertscore = [
         {k: v for k, v in m.items() if k != "enabled"}
         for b in task_bundles
@@ -627,10 +652,10 @@ def run_manifest(run_config: dict[str, Any], task_bundles: list[dict[str, Any]])
         "run_config": os.environ.get("RUN_CONFIG"),
         "run_config_contents": run_config,
         "selection": {"RUN_MODELS": RUN_MODELS, "RUN_DATASETS": RUN_DATASETS, "EVAL_OFFSET": EVAL_OFFSET},
-        "framework": run_checks.framework_commit(),
-        "versions": run_checks.package_versions(),
-        "hosts": run_checks.host_info(OUTPUTS_DIR),
-        "datasets": run_checks.dataset_revisions([ds["config"] for ds in datasets]),
+        "framework": manifest.framework_commit(),
+        "versions": manifest.package_versions(),
+        "hosts": manifest.host_info(OUTPUTS_DIR),
+        "datasets": manifest.dataset_revisions([ds["config"] for ds in datasets]),
         "fewshot_assignments": fewshot,
         "local_data_files": local_files,
         "bertscore": bertscore,
@@ -673,7 +698,7 @@ def main() -> None:
     task_models: dict[str, list[dict[str, Any]]] = {b["task_id"]: [] for b in task_bundles}
 
     MANIFEST.update(run_manifest(run_config, task_bundles))
-    run_checks.write_manifest(MANIFEST_PATH, MANIFEST)
+    manifest.write_manifest(MANIFEST_PATH, MANIFEST)
 
     for model_config_path in model_configs:
         entries_by_task = run_single_model(model_config_path, task_bundles, serve_port, startup_timeout_s, run_config)
